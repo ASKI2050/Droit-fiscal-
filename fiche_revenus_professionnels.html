@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit Fiscal — Cours 5 & 6 : Revenus Professionnels</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f0;
+  --surface: #e4ebe4;
+  --card: #ffffff;
+  --accent: #1a6b3a;
+  --accent2: #e67e22;
+  --accent3: #c0392b;
+  --accent4: #2471a3;
+  --text: #0e1f12;
+  --muted: #5a7060;
+  --border: #c2d4c5;
+  --dark: #0e2318;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+header {
+  background: var(--dark);
+  padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: #f0f4f0; font-style: italic; }
+.course-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #5a7060; background: rgba(255,255,255,0.08); padding: 0.3rem 0.7rem; border-radius: 20px; }
+
+.hero {
+  background: var(--dark);
+  padding: 2.5rem 2rem 3rem;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 40px; background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #4caf70; margin-bottom: 0.7rem; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); color: #f0f4f0; line-height: 1.1; margin-bottom: 0.5rem; }
+.hero h1 em { color: var(--accent2); font-style: italic; }
+.hero-sub { color: #5a7060; font-size: 0.85rem; font-weight: 300; }
+
+.link-banner {
+  background: linear-gradient(135deg, var(--accent) 0%, #2e8b57 100%);
+  margin: 1.5rem 2rem; border-radius: 12px;
+  padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.78rem; color: white; font-weight: 500;
+}
+.link-banner .icon { font-size: 1.2rem; }
+
+.nav-wrap { padding: 0 2rem 1.2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pill {
+  background: var(--surface); border: 1.5px solid var(--border); color: var(--muted);
+  font-size: 0.74rem; padding: 0.4rem 0.9rem; border-radius: 20px;
+  cursor: pointer; transition: all 0.2s; font-family: 'IBM Plex Sans', sans-serif; white-space: nowrap;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
+
+.main { padding: 0 1.5rem 4rem; }
+
+.section-block { display: none; animation: fadeUp 0.3s ease; }
+.section-block.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900;
+  color: var(--dark); margin-bottom: 1rem; padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 0.6rem;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 1.3rem; position: relative; overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--c, var(--accent)); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+.card-icon { font-size: 1.5rem; }
+.badge { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 8px; font-weight: 600; background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); color: var(--c, var(--accent)); }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.25; color: var(--dark); }
+.card p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+.card strong { color: var(--dark); }
+
+.ilist { list-style: none; margin-top: 0.6rem; }
+.ilist li { display: flex; gap: 0.55rem; font-size: 0.78rem; padding: 0.4rem 0; border-bottom: 1px solid #edf3ee; line-height: 1.5; color: var(--text); }
+.ilist li:last-child { border-bottom: none; }
+.ilist li::before { content: '›'; color: var(--c, var(--accent)); font-weight: 700; flex-shrink: 0; }
+
+.tcard { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+.tcard-head { padding: 1rem 1.3rem; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.7rem; }
+.tcard-head h3 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+th { background: var(--surface); color: var(--muted); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.55rem 1rem; text-align: left; font-weight: 600; }
+td { padding: 0.65rem 1rem; border-bottom: 1px solid #edf3ee; color: var(--text); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f5f9f6; }
+.ta { color: var(--accent3); font-weight: 600; }
+.tg { color: var(--accent); font-weight: 600; }
+.tb { color: var(--accent4); font-weight: 600; }
+.to { color: var(--accent2); font-weight: 600; }
+
+.hl { background: #f5fbf6; border: 1.5px solid #a8d5b0; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.78rem; line-height: 1.65; margin-bottom: 0.8rem; color: var(--text); }
+.hl strong { color: var(--accent); }
+.warn { background: #fff5f5; border-left: 3px solid var(--accent3); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.warn strong { color: var(--accent3); }
+.tip { background: #f5fbf6; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.tip strong { color: var(--accent); }
+.info { background: #f0f6ff; border-left: 3px solid var(--accent4); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.info strong { color: var(--accent4); }
+.orange-box { background: #fffaf0; border-left: 3px solid var(--accent2); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.orange-box strong { color: var(--accent2); }
+
+.exam-box { background: var(--dark); border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 0.9rem; }
+.exam-box .exam-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+.exam-box .exam-q { font-size: 0.82rem; color: #f0f4f0; line-height: 1.6; margin-bottom: 0.6rem; }
+.exam-box .exam-a { font-size: 0.78rem; color: #9ab89f; line-height: 1.6; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.1); display: none; }
+.exam-box .exam-a.show { display: block; }
+.reveal-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #9ab89f; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; transition: all 0.2s; }
+.reveal-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+.formula { background: #0e2318; color: #f0f4f0; border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 0.8rem; line-height: 1.8; margin-bottom: 0.8rem; }
+.formula .fline { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 0; }
+.formula .fline.total { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.5rem; margin-top: 0.3rem; font-weight: 600; color: #4caf70; }
+.formula .flabel { color: #9ab89f; }
+.formula .fval { color: #4caf70; font-weight: 600; }
+
+.schema { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.3rem; margin-bottom: 1rem; }
+.schema h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark); }
+.flow { display: flex; flex-direction: column; }
+.flow-item { display: flex; gap: 1rem; align-items: flex-start; }
+.flow-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; }
+.flow-dot.blue { background: var(--accent4); }
+.flow-dot.red { background: var(--accent3); }
+.flow-dot.orange { background: var(--accent2); }
+.flow-line { width: 2px; background: var(--border); height: 20px; margin-left: 13px; }
+.flow-content { padding-bottom: 1rem; }
+.flow-content strong { font-size: 0.82rem; color: var(--dark); }
+.flow-content p { font-size: 0.75rem; color: var(--muted); line-height: 1.5; margin-top: 0.2rem; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+.stat { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.9rem 0.7rem; text-align: center; }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 0.25rem; }
+.stat-l { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+hr.sep { border: none; border-top: 2px solid var(--border); margin: 2rem 1.5rem; }
+
+footer { background: var(--dark); padding: 1.5rem 2rem; text-align: center; font-size: 0.68rem; color: #5a7060; }
+
+@media (max-width: 600px) {
+  .hero, header { padding-left: 1rem; padding-right: 1rem; }
+  .nav-wrap, .main { padding-left: 1rem; padding-right: 1rem; }
+  .link-banner { margin: 1rem; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section-block { display: block !important; }
+  .nav-wrap, .reveal-btn { display: none; }
+  .exam-a { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Droit Fiscal — Cours 5 & 6</div>
+  <span class="course-tag">DROIS3001 · 2025–2026</span>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Fiches de révision complètes — zéro base requise</div>
+  <h1>Revenus<br><em>Professionnels</em></h1>
+  <p class="hero-sub">Bénéfices · Rémunérations · Profits · Dirigeants · Pensions · Plus-values · Exonérations</p>
+</div>
+
+<div class="link-banner">
+  <span class="icon">🔗</span>
+  <span><strong>Lien Cours 1 :</strong> Les revenus professionnels = <strong>3ème catégorie</strong> sur 4 (Art. 23 CIR). C'est la catégorie la plus importante en volume — elle couvre toutes les activités économiques des personnes physiques. Soumise au <strong>barème progressif</strong> (25–50 %) sauf exceptions.</span>
+</div>
+
+<div class="nav-wrap">
+  <button class="pill active" onclick="show('intro', this)">① Intro & Principes</button>
+  <button class="pill" onclick="show('benefices', this)">② Bénéfices</button>
+  <button class="pill" onclick="show('salaries', this)">③ Rém. Travailleurs</button>
+  <button class="pill" onclick="show('dirigeants', this)">④ Rém. Dirigeants</button>
+  <button class="pill" onclick="show('profits', this)">⑤ Profits</button>
+  <button class="pill" onclick="show('pensions', this)">⑥ Pensions & Rentes</button>
+  <button class="pill" onclick="show('plusvalues', this)">⑦ Plus-values</button>
+  <button class="pill" onclick="show('exonerations', this)">⑧ Exonérations</button>
+  <button class="pill" onclick="show('exam', this)">⑨ Questions d'examen</button>
+</div>
+
+<div class="main">
+
+<!-- ===== 1. INTRO ===== -->
+<div class="section-block active" id="s-intro">
+  <div class="section-title">📌 Introduction & Principes fondamentaux</div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Sous-catégories de revenus pro</div></div>
+    <div class="stat"><div class="stat-n">Art.23</div><div class="stat-l">Article clé CIR</div></div>
+    <div class="stat"><div class="stat-n">25–50%</div><div class="stat-l">Taux progressif IPP</div></div>
+  </div>
+
+  <div class="hl">
+    <strong>Définition essentielle :</strong> Les revenus professionnels sont tous les revenus qui proviennent, <strong>directement ou indirectement</strong>, de l'exercice d'une <strong>activité professionnelle</strong> (Art. 23 CIR).<br><br>
+    <strong>Activité professionnelle</strong> = ensemble d'opérations <strong>suffisamment fréquentes et liées entre elles</strong> pour constituer une <strong>occupation continue et habituelle</strong>. C'est une question de <em>fait</em> (jurisprudence Cass. 1969).
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Les 5 sous-catégories de revenus professionnels (Art. 23 CIR)</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Catégorie</th><th>Qui est concerné ?</th><th>Art. CIR</th></tr></thead>
+      <tbody>
+        <tr><td class="tg">1</td><td><strong>Bénéfices</strong></td><td>Commerçants, industriels, agriculteurs, artisans</td><td>Art. 24–25</td></tr>
+        <tr><td class="tb">2</td><td><strong>Rémunérations des travailleurs</strong></td><td>Salariés, fonctionnaires, contractuels</td><td>Art. 30–31</td></tr>
+        <tr><td class="tb">3</td><td><strong>Rémunérations des dirigeants d'entreprise</strong></td><td>Admins, gérants, directeurs hors contrat de travail</td><td>Art. 32</td></tr>
+        <tr><td class="to">4</td><td><strong>Profits</strong></td><td>Professions libérales (médecins, avocats…), parlementaires</td><td>Art. 27</td></tr>
+        <tr><td class="ta">5</td><td><strong>Pensions, rentes & allocations</strong></td><td>Retraités, invalides, chômeurs indemnisés</td><td>Art. 34</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚖️</div><span class="badge">Principe clé</span></div>
+      <h3>Revenu net = Brut – Frais pro</h3>
+      <p style="margin-bottom:0.5rem">L'IPP ne frappe que les <strong>revenus nets</strong>.</p>
+      <ul class="ilist">
+        <li><strong>Brut</strong> – frais professionnels (Art. 49–66bis CIR)</li>
+        <li>– pertes d'autres activités ou d'années antérieures (Art. 78–80)</li>
+        <li>= <strong>Revenu professionnel net imposable</strong></li>
+        <li>Forfait de charges pour salariés ET pour certains bénéfices (depuis EI 2019)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">🚫</div><span class="badge" style="--c: var(--accent3)">Activité vs Occasionnel</span></div>
+      <h3>Ce qui n'est PAS professionnel</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Activité <strong>purement occasionnelle</strong> → revenus divers (Art. 90 CIR) ou non taxables</li>
+        <li>Ex. : couple propriétaire de 21 chambres étudiantes, fonds propres utilisés, pas de gros risques → gestion normale (Gand, 2016) = pas pro</li>
+        <li>Ex. contraire : 26 chambres meublées avec entretien 2×/semaine → PRO</li>
+        <li>Critère = <strong>fréquence + lien + habitude</strong></li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">🌍</div><span class="badge" style="--c: var(--accent4)">Revenus illicites</span></div>
+      <h3>Même les revenus illicites sont imposés !</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Le fisc se fonde sur des <strong>réalités économiques</strong>, pas sur la morale</li>
+        <li>Peu importe que l'activité soit licite ou illicite</li>
+        <li>Ex. : trafic de drogue, détournement de fonds → imposables !</li>
+        <li>Même si les revenus sont confisqués ou restitués à la victime</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Piège examen — Revenus directs vs indirects :</strong> Le texte vise les revenus qui proviennent <em>directement OU indirectement</em> de l'activité. Ex. : pension de veuve d'un travailleur décédé = revenu indirect → imposable. Indemnité pour perte de revenus professionnels = aussi imposable.</div>
+
+  <div class="schema">
+    <h4>🏗️ Structure logique — Comment identifier la bonne sous-catégorie ?</h4>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot">1</div>
+        <div class="flow-content">
+          <strong>L'activité est-elle "professionnelle" ? (continue + habituelle)</strong>
+          <p>Si oui → on continue. Si non → revenu divers ou non taxable.</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-item">
+        <div class="flow-dot blue">2</div>
+        <div class="flow-content">
+          <strong>Exercée en société ? → ISOC. En personne physique → IPP</strong>
+          <p>Pour les PP, on cherche la sous-catégorie (bénéfices, rémunérations, profits…)</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-item">
+        <div class="flow-dot orange">3</div>
+        <div class="flow-content">
+          <strong>Nature de l'activité → détermine la sous-catégorie</strong>
+          <p>Commerce/industrie = bénéfices · Profession libérale = profits · Salarié = rémunération travailleur · Admin société = rémunération dirigeant</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-item">
+        <div class="flow-dot red">4</div>
+        <div class="flow-content">
+          <strong>Calculer le revenu NET (brut – frais pro)</strong>
+          <p>Puis globaliser avec les autres revenus → barème progressif IPP (25–50 %)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. BÉNÉFICES ===== -->
+<div class="section-block" id="s-benefices">
+  <div class="section-title">🏭 Les Bénéfices (Art. 24–25 CIR)</div>
+
+  <div class="hl">
+    <strong>Qui est concerné ?</strong> Les <strong>commerçants, industriels, agriculteurs et artisans</strong> qui exercent leur activité en personne physique (et non en société). Si l'activité est exercée en société → ISOC, pas IPP.
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">🏢</div><span class="badge">Notion d'entreprise</span></div>
+      <h3>Qu'est-ce qu'une "entreprise" ?</h3>
+      <p style="margin-bottom:0.5rem">Art. 24 CIR : entité économique indépendante affectée à :</p>
+      <ul class="ilist">
+        <li>la production ou vente de biens</li>
+        <li>la prestation de services</li>
+        <li>pouvant comprendre un ou plusieurs établissements</li>
+        <li>⚠️ Les <strong>professions libérales</strong> (médecins, avocats) ne sont PAS des "entreprises" → elles génèrent des <em>profits</em>, pas des bénéfices</li>
+        <li>Exemple : dentiste → profits, pas bénéfices</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📚</div><span class="badge" style="--c: var(--accent4)">Règle comptable</span></div>
+      <h3>Primauté du droit comptable (Art. 24 al. 3)</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Les bénéfices imposables sont déterminés <strong>conformément à la législation comptable belge</strong></li>
+        <li>Sauf si la loi fiscale déroge expressément</li>
+        <li>Principe établi par la Cass. 1997 et codifié dans le CIR</li>
+        <li>Conséquence : ce qui est comptabilisé comme produit est en principe taxable</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">🔒</div><span class="badge" style="--c: var(--accent2)">Deux patrimoines</span></div>
+      <h3>Patrimoine privé vs professionnel</h3>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li>Le commerçant PP coexiste avec un <strong>patrimoine privé ET professionnel</strong></li>
+        <li>Les revenus des biens affectés à l'activité pro = revenus professionnels (Art. 37 CIR)</li>
+        <li>Exception : droits d'auteur ≤ 75.360 € (EI 2026) → pas revenus pro</li>
+        <li>La rémunération que le commerçant s'attribue = simplement une affectation de bénéfices, pas une charge déductible</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Les 4 catégories de bénéfices imposables</h3></div>
+    <table>
+      <thead><tr><th>Catégorie</th><th>Description</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Opérations ordinaires</strong></td>
+          <td>Produits directs de l'activité : ventes, prestations, subsides…</td>
+          <td>Recettes d'un boulanger, chiffre d'affaires d'un commerce</td>
+        </tr>
+        <tr>
+          <td><strong>2. Plus-values réalisées / exprimées</strong></td>
+          <td>Réalisée = aliénation d'un bien. Exprimée = réévaluation comptable sans vente.</td>
+          <td>Vente d'une machine de l'entreprise à profit</td>
+        </tr>
+        <tr>
+          <td><strong>3. Plus-values latentes</strong></td>
+          <td>Valeur > valeur comptable mais non exprimée dans la comptabilité (rare)</td>
+          <td>Immobilier qui a pris de la valeur mais non réévalué</td>
+        </tr>
+        <tr>
+          <td><strong>4. Réserves occultes</strong></td>
+          <td>Dettes fictives, amortissements excessifs, réductions de valeur non déductibles…</td>
+          <td>Facture fictive gonflant les charges pour réduire le bénéfice</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>⚡</span><h3>Avantages anormaux ou bénévoles (AAB) — notion piège</h3></div>
+    <table>
+      <thead><tr><th>Terme</th><th>Définition (Cass.)</th><th>Conséquence fiscale</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Avantage anormal</strong></td>
+          <td>Contraire à l'ordre habituel des choses, aux règles ou usages commerciaux (Cass. 2000)</td>
+          <td rowspan="2">Réintégration dans la base imposable du donneur (Art. 26 CIR)</td>
+        </tr>
+        <tr>
+          <td><strong>Avantage bénévole</strong></td>
+          <td>Accordé sans obligation légale/contractuelle, sans contrepartie effective (Cass. 1979)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Exemple AAB à bien comprendre :</strong> Un commerçant vend des actions (actif pro) à un proche pour 1.000 € alors qu'elles valent 10.000 €. L'avantage de 9.000 € peut être réintégré dans ses bénéfices imposables. Pourquoi ? Car l'avantage n'intervient probablement pas dans la base imposable du bénéficiaire (les plus-values sur actions étaient souvent exonérées à l'IPP).</div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#9ab89f;margin-bottom:0.8rem">Calcul bénéfice net imposable — Schéma général</div>
+    <div class="fline"><span class="flabel">Recettes / chiffre d'affaires</span><span class="fval">100.000 €</span></div>
+    <div class="fline"><span class="flabel">– Frais professionnels réels (Art. 49 CIR)</span><span class="fval">– 40.000 €</span></div>
+    <div class="fline"><span class="flabel">– Amortissements admis</span><span class="fval">– 10.000 €</span></div>
+    <div class="fline"><span class="flabel">– Pertes reportées d'années antérieures</span><span class="fval">– 5.000 €</span></div>
+    <div class="fline total"><span>Bénéfice net imposable</span><span>45.000 €</span></div>
+    <div style="font-size:0.68rem;color:#9ab89f;margin-top:0.6rem">Ce montant est ensuite globalisé avec les autres revenus et soumis au barème progressif 25–50 %</div>
+  </div>
+</div>
+
+<!-- ===== 3. SALARIÉS ===== -->
+<div class="section-block" id="s-salaries">
+  <div class="section-title">👔 Les Rémunérations des Travailleurs (Art. 30–31 CIR)</div>
+
+  <div class="hl">
+    <strong>Principe clé :</strong> Comprend <strong>tout ce qui est le produit direct ou indirect du travail au service d'un employeur</strong> (Art. 31 CIR). L'employeur est interprété largement — un certain rapport de dépendance suffit, pas nécessairement un lien de subordination strict.
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Les 6 composantes de la rémunération imposable (Art. 30–31 CIR)</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Composante</th><th>Points clés</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tg">1</td>
+          <td><strong>Traitements & Salaires</strong></td>
+          <td>Toutes rétributions : commissions, gratifications, primes, pourboires… Paiement indu restitué = pas une rétribution (Cass. 2002).</td>
+        </tr>
+        <tr>
+          <td class="tg">2</td>
+          <td><strong>Avantages de toute nature (ATN)</strong></td>
+          <td>Tout avantage non-espèces lié à l'activité pro. Évalué à la valeur réelle <strong>ou forfaitairement</strong> (Art. 36 + Art. 18 AR/CIR).</td>
+        </tr>
+        <tr>
+          <td class="tg">3</td>
+          <td><strong>Indemnités de rupture / cessation</strong></td>
+          <td>Indemnités de licenciement, dommage moral lié au travail, clause de non-concurrence. Taux atténué (Art. 171, 5° a CIR).</td>
+        </tr>
+        <tr>
+          <td class="tg">4</td>
+          <td><strong>Revenus de remplacement temporaires</strong></td>
+          <td>Allocations chômage, indemnités incapacité temporaire (maladie, accident), indemnités payées par un tiers.</td>
+        </tr>
+        <tr>
+          <td class="tg">5</td>
+          <td><strong>Rémunérations proméritées</strong></td>
+          <td>Payées après cessation complète et définitive d'activité (ou aux ayants cause après décès).</td>
+        </tr>
+        <tr>
+          <td class="tg">6</td>
+          <td><strong>Frais propres à l'employeur</strong></td>
+          <td>⚠️ <strong>Exception !</strong> Les remboursements de frais propres à l'employeur ne sont PAS des revenus imposables pour l'employé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">🎁</div><span class="badge" style="--c: var(--accent2)">ATN forfaitaires</span></div>
+      <h3>Évaluation forfaitaire des ATN — Montants clés</h3>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li><strong>PC fixe ou portable :</strong> 72 €/an</li>
+        <li><strong>Tablette ou GSM :</strong> 36 €/an</li>
+        <li><strong>Connexion internet :</strong> 60 €/an</li>
+        <li><strong>Abonnement téléphonie :</strong> 48 €/an</li>
+        <li><strong>Voiture de société :</strong> calculé sur % CO2 × valeur catalogue × 6/7</li>
+        <li><strong>Immeuble mis à disposition :</strong> valeur réelle</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">🧾</div><span class="badge">Frais propres à l'employeur</span></div>
+      <h3>Remboursement frais : quand c'est exonéré ?</h3>
+      <p style="margin-bottom:0.5rem">Frais que l'employé <strong>supporte pour le compte</strong> de son employeur :</p>
+      <ul class="ilist">
+        <li>Déductibles pour l'employeur</li>
+        <li><strong>Non taxables</strong> pour l'employé</li>
+        <li>Remboursement réel (pièces) ou <strong>forfaitaire</strong></li>
+        <li>Ex. : frais télétravail max. 129,48 €/mois, internet privé pro : 20 €, PC privé usage pro : 20 €</li>
+        <li>Présomption de non-imposabilité → l'admin doit prouver que c'est une rémunération déguisée</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">⚡</div><span class="badge" style="--c: var(--accent3)">Piège examen</span></div>
+      <h3>Charge de la preuve — Frais vs Rémunération</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Présomption : remboursements de frais = <strong>non imposables</strong> chez l'employé</li>
+        <li>L'employé n'a pas à justifier l'emploi des sommes</li>
+        <li>Mais l'<strong>administration peut renverser</strong> cette présomption</li>
+        <li>Si l'admin prouve que c'est une rémunération déguisée → taxée chez l'employé</li>
+        <li>Cass. 1962 et 1987 : double jurisprudence à retenir</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="orange-box">💡 <strong>Rulings et frais forfaitaires :</strong> L'administration fiscale accepte des forfaits mensuels par catégorie de fonctions (entre 95 et 350 €/mois selon les rulings publiés). Ces montants couvrent : frais de bureau à domicile, internet, frais de voiture, représentation. Important en pratique pour les PME qui souhaitent optimiser la rémunération nette de leurs cadres.</div>
+</div>
+
+<!-- ===== 4. DIRIGEANTS ===== -->
+<div class="section-block" id="s-dirigeants">
+  <div class="section-title">👑 Les Rémunérations des Dirigeants d'Entreprise (Art. 32 CIR)</div>
+
+  <div class="hl">
+    <strong>Différence clé avec un travailleur salarié :</strong> Le dirigeant d'entreprise n'a pas de contrat de travail avec la société — il exerce un <em>mandat</em> ou une <em>fonction dirigeante</em>. Il est donc imposé différemment, notamment via le <strong>principe d'attraction</strong>.
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>👤</span><h3>Deux catégories de dirigeants (Art. 32 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Catégorie</th><th>Qui ?</th><th>Conditions spécifiques</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tg"><strong>Catégorie 1</strong></td>
+          <td>Personnes qui exercent un <strong>mandat d'administrateur, gérant, liquidateur</strong> ou fonction analogue</td>
+          <td>"Fonction analogue" = dépasse la simple gestion journalière + attributions normalement propres aux admins. PAS besoin de mandat formel de l'AG.</td>
+        </tr>
+        <tr>
+          <td class="tb"><strong>Catégorie 2</strong></td>
+          <td>Personnes qui exercent une <strong>fonction dirigeante hors contrat de travail</strong> (gestion journalière commerciale, financière ou technique)</td>
+          <td>4 conditions cumulatives : (1) fonction dirigeante, (2) gestion journalière/commerciale/financière/technique, (3) hors contrat de travail, (4) au sein de la société</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">💰</div><span class="badge">Composantes</span></div>
+      <h3>Ce que comprend la rémunération d'un dirigeant</h3>
+      <ul class="ilist">
+        <li><strong>Tantièmes</strong> (répartition du bénéfice social)</li>
+        <li><strong>Jetons de présence</strong> (conseils d'administration)</li>
+        <li><strong>Émoluments</strong> et autres sommes fixes ou variables</li>
+        <li>Avantages de toute nature (ATN) — mêmes règles que pour les salariés</li>
+        <li>Indemnités de rupture</li>
+        <li>⚠️ + <strong>Loyers requalifiés</strong> (Cat. 1 seulement)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">🔄</div><span class="badge" style="--c: var(--accent3)">Principe d'attraction</span></div>
+      <h3>Principe d'attraction — TRÈS important</h3>
+      <p style="margin-bottom:0.5rem">Toutes les sommes versées par la société à son dirigeant sont considérées comme rémunérations de dirigeant, <strong>même si elles rémunèrent d'autres tâches</strong>.</p>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Ex. : dirigeant + contrat de travail dans la même société → tout est "rémunération de dirigeant"</li>
+        <li>Ne vise que les revenus de <strong>nature professionnelle</strong></li>
+        <li>Exception : mandat non rémunéré dans une ASBL + fonctions salariées → pas d'attraction</li>
+        <li>Exception : idem si les revenus immo perçus de la société ne déclenchent pas la requalification</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">🏠</div><span class="badge" style="--c: var(--accent4)">Loyers requalifiés</span></div>
+      <h3>Requalification de loyers (Art. 32 al.2, 3°)</h3>
+      <p style="margin-bottom:0.5rem">Concerne les dirigeants <strong>Cat. 1</strong> qui louent un immeuble à leur propre société :</p>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Seuil = <strong>5/3 × RC revalorisé</strong></li>
+        <li>Loyer ≤ seuil → revenu immobilier normal</li>
+        <li>Loyer > seuil → excédent = <strong>revenu professionnel</strong> du dirigeant</li>
+        <li>Raison : éviter l'abus (loyer excessif déductible à l'ISOC mais léger en immobilier pour le dirigeant)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📈</span><h3>Stock Option Plans (SOP) — Loi du 26 mars 1999</h3></div>
+    <table>
+      <thead><tr><th>Aspect</th><th>Règle</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Principe</strong></td><td>Droit d'acheter des actions à un prix fixé à l'avance, pendant une période déterminée</td></tr>
+        <tr><td><strong>Moment d'imposition</strong></td><td>À l'<strong>acceptation écrite</strong> de l'option (pas à l'exercice !)</td></tr>
+        <tr><td><strong>Évaluation forfaitaire</strong></td><td><strong>18 %</strong> de la valeur des actions sous-jacentes à la date d'offre</td></tr>
+        <tr><td><strong>Taux réduit (9 %)</strong></td><td>Si 5 conditions cumulatives : prix certain, délai d'exercice 3–10 ans, non cessible, pas de couverture de risque, actions de l'entreprise employeuse</td></tr>
+        <tr><td><strong>Plus-value à la vente</strong></td><td>En principe <strong>non taxée</strong> (gestion normale du patrimoine privé) — sauf réforme 2026 !</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Piège examen SOP :</strong> L'imposition est à l'<em>acceptation</em> (entrée), pas à l'exercice. Si les actions ne valent plus rien dans 5 ans → l'employé a quand même payé l'impôt sur la valeur initiale. C'est une perte sèche. La plus-value éventuelle à la revente était en principe exonérée, mais la réforme 2026 change ce régime.</div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#9ab89f;margin-bottom:0.8rem">Exemple SOP — Taux réduit applicable</div>
+    <div class="fline"><span class="flabel">Valeur des actions sous-jacentes à l'offre</span><span class="fval">8.000 €</span></div>
+    <div class="fline"><span class="flabel">× Taux forfaitaire réduit</span><span class="fval">9 %</span></div>
+    <div class="fline"><span class="flabel">= ATN imposable à l'acceptation</span><span class="fval">720 €</span></div>
+    <div class="fline"><span class="flabel">IPP estimé (40 % via PrProf)</span><span class="fval">≈ 288 €</span></div>
+    <div class="fline total"><span>Si actions valent 15.000 € dans 5 ans → PV exonérée</span><span>7.000 € nets</span></div>
+    <div style="font-size:0.68rem;color:#9ab89f;margin-top:0.6rem">⚠️ Si actions valent 6.000 € → options non exercées, mais impôt de 288 € déjà payé = perte sèche</div>
+  </div>
+</div>
+
+<!-- ===== 5. PROFITS ===== -->
+<div class="section-block" id="s-profits">
+  <div class="section-title">⚕️ Les Profits (Art. 27 CIR)</div>
+
+  <div class="hl">
+    <strong>Définition :</strong> Les profits sont tous les revenus d'une <strong>profession libérale, charge ou office</strong>, et tous les revenus d'une <strong>occupation lucrative</strong> qui ne sont pas considérés comme des bénéfices ou des rémunérations (Art. 27 CIR). C'est une <strong>catégorie résiduelle</strong>.
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚕️</div><span class="badge">Professions libérales</span></div>
+      <h3>Qui génère des profits ?</h3>
+      <ul class="ilist">
+        <li>Activité <strong>intellectuelle</strong>, exercée en indépendant, <strong>sans activité commerciale/industrielle/agricole</strong></li>
+        <li>Ex. : avocats, médecins, dentistes, vétérinaires, architectes, kinés, pharmaciens…</li>
+        <li><strong>Charges et offices :</strong> notaires, huissiers, mandataires politiques, parlementaires, conseillers provinciaux</li>
+        <li><strong>Autres occupations lucratives :</strong> toute activité pro non couverte par une autre catégorie (ex. : achat + restauration d'immeubles en série)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">⏰</div><span class="badge" style="--c: var(--accent2)">Timing crucial</span></div>
+      <h3>Taxation sur les recettes (≠ créances)</h3>
+      <p style="margin-bottom:0.5rem">⚠️ Les profits sont imposables au moment où ils sont <strong>effectivement perçus</strong>, pas quand ils sont facturés !</p>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li>Bénéfices = taxation à la réalisation (comptabilisation)</li>
+        <li>Profits = taxation à la <strong>perception réelle des recettes</strong></li>
+        <li>Ex. : facture émise en décembre 2019, payée en janvier 2020 → imposable en 2020 (EI 2021)</li>
+        <li>Distinction fondamentale à retenir pour l'examen !</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📊</div><span class="badge" style="--c: var(--accent4)">Composantes des profits</span></div>
+      <h3>Ce qui constitue les profits</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li><strong>Recettes</strong> (encaissements réels)</li>
+        <li>Avantages de toute nature obtenus en raison de l'activité</li>
+        <li>Plus-values réalisées sur biens affectés à la profession</li>
+        <li>Indemnités compensatrices (réduction d'activité) et de remplacement (perte temporaire)</li>
+        <li>Indemnités des parlementaires et conseillers provinciaux</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🔑</span><h3>Bénéfices vs Profits — Comparaison directe (TRÈS examiné)</h3></div>
+    <table>
+      <thead><tr><th>Critère</th><th>Bénéfices</th><th>Profits</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Qui ?</strong></td><td class="tg">Commerçants, industriels, agriculteurs, artisans</td><td class="tb">Professions libérales, charges, offices, occupations lucratives résiduelles</td></tr>
+        <tr><td><strong>Nature activité</strong></td><td class="tg">Commerciale, industrielle, agricole, artisanale</td><td class="tb">Intellectuelle (non commerciale)</td></tr>
+        <tr><td><strong>Moment d'imposition</strong></td><td class="tg">Réalisation / comptabilisation</td><td class="tb">Encaissement effectif</td></tr>
+        <tr><td><strong>Droit comptable</strong></td><td class="tg">Applicable (Art. 24 al. 3)</td><td class="tb">Non applicable (pas de comptabilité obligatoire)</td></tr>
+        <tr><td><strong>Exemple</strong></td><td class="tg">Boulanger, épicier, agriculteur</td><td class="tb">Médecin, avocat, architecte</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Piège classique — "Autres occupations lucratives" :</strong> C'est la catégorie <em>attrape-tout</em>. Si une activité est professionnelle mais ne rentre dans aucune autre catégorie → c'est un profit. Ex. : un particulier qui achète systématiquement des appartements à rénover pour les revendre → profits (art. 27 residual), pas bénéfices commerciaux, pas revenus divers.</div>
+</div>
+
+<!-- ===== 6. PENSIONS ===== -->
+<div class="section-block" id="s-pensions">
+  <div class="section-title">🎗️ Pensions, Rentes & Allocations (Art. 34 CIR)</div>
+
+  <div class="hl">
+    <strong>Principe :</strong> Cette catégorie couvre les revenus de remplacement ou de continuité liés à une activité professionnelle passée (retraite, invalidité, chômage) ainsi que les capitaux constitués via des régimes de pension complémentaire. Elle comprend 3 sous-catégories principales.
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Les 3 catégories de pensions imposables (Art. 34 §1 CIR)</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Catégorie</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tg">1</td>
+          <td><strong>Pensions rattachées à une activité professionnelle</strong> (Art. 34 §1, 1° et 1°bis)</td>
+          <td>Pensions légales (retraite, survie) des salariés et indépendants · Pensions complémentaires patronales · Indemnités pour perte <em>permanente</em> de revenus (accident du travail)</td>
+        </tr>
+        <tr>
+          <td class="tb">2</td>
+          <td><strong>Capitaux constitués avec avantage fiscal</strong> (Art. 34 §1, 2°)</td>
+          <td>Assurance-vie complémentaire (cotisations personnelles) · Pension complémentaire via l'entreprise (engagement individuel de pension) · PLCI (pension libre complémentaire indépendant) · EIP (engagement individuel de pension)</td>
+        </tr>
+        <tr>
+          <td class="to">3</td>
+          <td><strong>Épargne-pension</strong> (Art. 34 §1, 3°)</td>
+          <td>Compte épargne-pension ou assurance épargne-pension ayant donné lieu à une réduction d'impôt régionale ou fédérale</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">✅</div><span class="badge">Dans le champ</span></div>
+      <h3>Ce qui EST imposable</h3>
+      <ul class="ilist">
+        <li>Pension légale de retraite ou de survie (salarié, fonctionnaire, indépendant)</li>
+        <li>Pensions complémentaires versées par l'employeur (2e pilier)</li>
+        <li>Allocations chômage et indemnités maladie/invalidité → mais là c'est Art. 31 !</li>
+        <li>Indemnités réparant une perte <strong>permanente</strong> de revenus (accident du travail)</li>
+        <li>Capitaux d'assurance-vie si primes ont bénéficié d'un avantage fiscal</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">🚫</div><span class="badge" style="--c: var(--accent3)">Hors champ</span></div>
+      <h3>Ce qui N'est PAS imposable dans cette catégorie</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Indemnités pour dommage <strong>moral ou matériel</strong> (accident de voiture, RC)</li>
+        <li>Remboursement de frais médicaux</li>
+        <li>Rente viagère alimentaire (obligation alimentaire)</li>
+        <li>Rente allouée aux ayants droit en cas de décès suite à accident du travail (car ne répare pas une perte de revenus)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">💲</div><span class="badge" style="--c: var(--accent4)">Taux d'imposition</span></div>
+      <h3>Imposition à taux distincts</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li><strong>10 %</strong> : capitaux pension complémentaire versés après 65 ans avec carrière complète</li>
+        <li><strong>16,5 %</strong> : capitaux pension complémentaire versés avant 65 ans (sous conditions)</li>
+        <li><strong>18 %</strong> : certains cas spécifiques</li>
+        <li><strong>33 %</strong> : autres cas moins favorables</li>
+        <li>Ou imposition globale avec réduction d'impôt (Art. 146 CIR)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="orange-box">💡 <strong>Logique fiscale des pensions complémentaires (pilier 2) :</strong> Les cotisations versées <em>maintenant</em> donnent lieu à une réduction d'impôt ou déduction → avantage fiscal à l'entrée. En contrepartie, le capital ou la rente versé à la retraite est <strong>imposé à la sortie</strong>. C'est le principe "déduire maintenant, taxer plus tard" (principe EET : Exempté – Exempté – Taxé).</div>
+</div>
+
+<!-- ===== 7. PLUS-VALUES ===== -->
+<div class="section-block" id="s-plusvalues">
+  <div class="section-title">📈 Les Plus-values Professionnelles (Art. 41–47 CIR)</div>
+
+  <div class="hl">
+    <strong>Principe général :</strong> Les plus-values sur des <strong>biens affectés à l'activité professionnelle</strong> sont imposables comme revenus professionnels (Art. 24 pour les bénéfices, Art. 27 pour les profits). À distinguer des plus-values sur patrimoine privé (en principe <strong>exonérées</strong> à l'IPP, sauf Art. 90 CIR).
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🔢</span><h3>Types de plus-values et leur régime fiscal</h3></div>
+    <table>
+      <thead><tr><th>Type</th><th>Définition</th><th>Régime fiscal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>PV réalisée (volontaire)</strong></td>
+          <td>Bien aliéné volontairement (vente, échange, apport). PV = prix vente – (valeur d'acquisition – amortissements admis).</td>
+          <td>Imposable — sauf exonérations spécifiques ou remploi (Art. 47)</td>
+        </tr>
+        <tr>
+          <td><strong>PV réalisée (forcée)</strong></td>
+          <td>Suite à sinistre, expropriation, réquisition ou événement analogue</td>
+          <td>Imposable — mais régime de remploi plus favorable (3 ans)</td>
+        </tr>
+        <tr>
+          <td><strong>PV exprimée</strong></td>
+          <td>Réévaluation comptable sans aliénation du bien</td>
+          <td><strong>Immunisée</strong> (Art. 44 §1, 1°) — sauf stocks et commandes en cours</td>
+        </tr>
+        <tr>
+          <td><strong>PV latente</strong></td>
+          <td>Valeur réelle > valeur comptable, non exprimée dans la comptabilité</td>
+          <td>En principe imposable (Art. 24 al. 1, 3° CIR) — mais rarement constatée</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#9ab89f;margin-bottom:0.8rem">Calcul plus-value réalisée (Art. 43 CIR)</div>
+    <div class="fline"><span class="flabel">Prix de vente (ou indemnité perçue)</span><span class="fval">7.500 €</span></div>
+    <div class="fline"><span class="flabel">– Frais de réalisation</span><span class="fval">– 0 €</span></div>
+    <div class="fline"><span class="flabel">– Valeur d'acquisition</span><span class="fval">– 10.000 €</span></div>
+    <div class="fline"><span class="flabel">+ Amortissements admis (2 × 2.000 €)</span><span class="fval">+ 4.000 €</span></div>
+    <div class="fline total"><span>Plus-value imposable</span><span>1.500 €</span></div>
+    <div style="font-size:0.68rem;color:#9ab89f;margin-top:0.6rem">Machine achetée à 10.000 €, amortie sur 5 ans, vendue après 2 ans à 7.500 € → VNC = 6.000 € → PV = 1.500 €</div>
+  </div>
+
+  <div class="tcard" style="margin-top: 1rem">
+    <div class="tcard-head"><span>⏳</span><h3>Régime de remploi — Taxation reportée (Art. 47 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Condition</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Qui peut en bénéficier ?</strong></td><td>Contribuables qui perçoivent des bénéfices ou profits (pas les salariés)</td></tr>
+        <tr><td><strong>Quels biens ?</strong></td><td>Immobilisations corporelles ou incorporelles <strong>depuis + de 5 ans</strong> (aliénation volontaire) ou sans condition de durée (forcée)</td></tr>
+        <tr><td><strong>Mécanisme</strong></td><td>La PV est temporairement immunisée, puis taxée <strong>proportionnellement aux amortissements</strong> du bien acquis en remploi</td></tr>
+        <tr><td><strong>Délais remploi</strong></td><td>PV forcée : <strong>3 ans</strong> après la fin de la période de perception · PV volontaire : <strong>3 ans</strong> à partir du début de la période de réalisation (5 ans si immeuble bâti)</td></tr>
+        <tr><td><strong>Remploi en quoi ?</strong></td><td>Obligatoirement en <strong>immobilisations amortissables</strong> dans l'EEE. Pas de terrains ni d'actions (non amortissables).</td></tr>
+        <tr><td><strong>Si pas de remploi</strong></td><td>PV imposable à l'expiration du délai + <strong>intérêt de retard</strong> (Art. 416 CIR)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="schema">
+    <h4>🔄 Schéma du régime de remploi (Art. 47 CIR) — exemple du cours</h4>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot">1</div>
+        <div class="flow-content">
+          <strong>Vente d'une machine (juillet 2019) → PV = 20.000 €</strong>
+          <p>VA : 100.000 € | VNC : 60.000 € | Prix de vente : 80.000 €</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-item">
+        <div class="flow-dot blue">2</div>
+        <div class="flow-content">
+          <strong>PV temporairement immunisée (2019–2021)</strong>
+          <p>Délai de remploi : 3 ans à partir du 1er jour de la période de réalisation</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-item">
+        <div class="flow-dot orange">3</div>
+        <div class="flow-content">
+          <strong>Achat d'une nouvelle machine à 150.000 € (mars 2021)</strong>
+          <p>Amortissement : 10 % / an → PV taxée à raison de 10 % × 20.000 € = 2.000 €/an</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-item">
+        <div class="flow-dot red">4</div>
+        <div class="flow-content">
+          <strong>Cessation d'activité ou vente en 2029 → solde 4.000 € taxé</strong>
+          <p>Quand le bien de remploi quitte l'actif pro, le solde de PV non encore taxé devient immédiatement imposable</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Piège examen — Terrain et remploi :</strong> Un terrain peut BÉNÉFICIER du régime de remploi (comme bien vendu) mais ne peut PAS servir de remploi car un terrain n'est pas amortissable. Un immeuble bâti, lui, peut servir de remploi (amortissable sur la partie construction) avec un délai prolongé à 5 ans.</div>
+</div>
+
+<!-- ===== 8. EXONÉRATIONS ===== -->
+<div class="section-block" id="s-exonerations">
+  <div class="section-title">🛡️ Exonérations Sociales & Économiques (Art. 38–77 CIR)</div>
+
+  <div class="hl">
+    <strong>Deux types d'exonérations :</strong> (1) Exonérations à caractère <strong>social ou culturel</strong> (Art. 38–38/1 CIR) — protègent des revenus de nature sociale. (2) Exonérations à caractère <strong>économique</strong> (Art. 67–77 CIR) — stimulent l'investissement et l'emploi.
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🤝</span><h3>Exonérations sociales — Points clés (Art. 38 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Exonération</th><th>Montant / Condition</th><th>Bénéficiaire</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Allocations familiales & naissance</strong></td>
+          <td>Totalement exonérées</td>
+          <td>Tous</td>
+        </tr>
+        <tr>
+          <td><strong>Indemnité vélo</strong></td>
+          <td>0,36 €/km (EI 2026) · Max 3.610 €/an</td>
+          <td>Travailleurs (domicile → travail en vélo)</td>
+        </tr>
+        <tr>
+          <td><strong>Indemnité transport en commun</strong></td>
+          <td>Totalité de l'indemnité employeur</td>
+          <td>Travailleurs (forfait charges)</td>
+        </tr>
+        <tr>
+          <td><strong>Autres transports (voiture privée…)</strong></td>
+          <td>Max 500 €/an indexés (EI 2026)</td>
+          <td>Travailleurs (forfait charges uniquement)</td>
+        </tr>
+        <tr>
+          <td><strong>Titres-repas</strong></td>
+          <td>Max 8,91 €/titre (à partir 1/1/2026)</td>
+          <td>Salariés et dirigeants d'entreprise</td>
+        </tr>
+        <tr>
+          <td><strong>Avantages non récurrents (CCT 90)</strong></td>
+          <td>Max 3.622 € indexés/an (EI 2026)</td>
+          <td>Salariés</td>
+        </tr>
+        <tr>
+          <td><strong>Éco-chèques</strong></td>
+          <td>Max 250 €/an</td>
+          <td>Salariés et dirigeants</td>
+        </tr>
+        <tr>
+          <td><strong>Chèques sport/culture</strong></td>
+          <td>Max 100 €/an · Validité 15 mois</td>
+          <td>Salariés et dirigeants</td>
+        </tr>
+        <tr>
+          <td><strong>Flexi-salaire (flexi-job)</strong></td>
+          <td>Exonéré si cotisation spéciale 25 % payée</td>
+          <td>Travailleurs flexi-job</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">🍽️</div><span class="badge">Titres-repas</span></div>
+      <h3>Conditions pour que les titres-repas soient exonérés</h3>
+      <p style="font-size:0.75rem;margin-bottom:0.5rem">Toutes les conditions doivent être cumulativement remplies :</p>
+      <ul class="ilist">
+        <li>Pas de remplacement de rémunération existante</li>
+        <li>Prévu par CCT sectorielle/d'entreprise ou convention individuelle</li>
+        <li>1 titre par jour de travail effectif</li>
+        <li>Délivré au nom du bénéficiaire</li>
+        <li>Validité limitée à 12 mois, uniquement pour repas/aliments</li>
+        <li>Intervention employeur ≤ 8,91 € (2026) · Employé ≥ 1,09 €</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">⚠️</div><span class="badge" style="--c: var(--accent3)">Réforme en cours</span></div>
+      <h3>Éco-chèques & chèques sport/culture : suppression annoncée</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Note politique générale du 23 janvier 2026 : "suppression progressive en concertation avec les partenaires sociaux"</li>
+        <li>Accord de gouvernement Arizona : réduire le nombre de types de chèques</li>
+        <li>Pas encore de décision prise — à surveiller pour l'examen</li>
+        <li>Actuellement encore en vigueur mais risque de suppression à court terme</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">👥</div><span class="badge" style="--c: var(--accent4)">Avantages sociaux</span></div>
+      <h3>3 catégories d'avantages sociaux immunisés (Art. 38 §1, 11°)</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li><strong>Indéterminables :</strong> avantages dont on ne peut pas déterminer le montant par bénéficiaire (ex. voyage collectif du personnel)</li>
+        <li><strong>Non-rémunération :</strong> avantages personnalisables mais sans caractère de vraie rémunération (ex. aide au décès d'un proche)</li>
+        <li><strong>Menus cadeaux :</strong> cadeaux d'usage à des occasions sans lien direct avec l'activité (naissance, mariage)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>💼</span><h3>Exonérations économiques — Déduction pour investissement (Art. 68–77 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Type de déduction</th><th>Taux</th><th>Pour quels investissements ?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Déduction de base</strong></td>
+          <td class="tg">10 % (20 % pour actifs numériques)</td>
+          <td>Toutes immobilisations corporelles ou incorporelles neuves, amortissables sur ≥ 3 ans, affectées à l'activité pro en Belgique</td>
+        </tr>
+        <tr>
+          <td><strong>Déduction majorée thématique</strong></td>
+          <td class="to">40 %</td>
+          <td>Investissements sur listes AR du 20/12/2024 : énergie renouvelable, transport sans CO2, environnement, soutien numérique</td>
+        </tr>
+        <tr>
+          <td><strong>Déduction technologique</strong></td>
+          <td class="tb">13,5 % (unique) ou 20,5 % (étalée)</td>
+          <td>Brevets + immobilisations R&D de produits nouveaux/technologies avancées sans effets négatifs sur l'environnement</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">💡 <strong>Logique de la déduction pour investissement :</strong> C'est une <em>exonération en plus de l'amortissement</em>. Ex. : achat d'une machine à 100.000 € amortie sur 5 ans. L'amortissement déduit = 20.000 €/an. La DPI (10 %) = 10.000 € <em>en plus</em>, déductible l'année d'acquisition. Ce n'est pas une vraie dépense — c'est un avantage fiscal pur pour encourager les investissements.</div>
+
+  <div class="warn">⚠️ <strong>Exclusions importantes de la DPI :</strong> Pas applicable aux voitures de société (sauf taxis/auto-école), aux terrains (non amortissables), aux biens non affectés exclusivement à l'activité pro, aux immobilisations amortissables sur moins de 3 ans, ni aux biens dont le droit d'usage est cédé à un tiers (anti-abus).</div>
+</div>
+
+<!-- ===== 9. EXAM ===== -->
+<div class="section-block" id="s-exam">
+  <div class="section-title">🎯 Questions types d'examen</div>
+
+  <div class="tip">💡 Clique sur <strong>"Révéler la réponse"</strong> pour t'auto-évaluer. Format examen : questions ouvertes, vrai/faux, QCM/QRM.</div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1rem 0 0.5rem">— Vrai / Faux —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un médecin indépendant qui perçoit 10.000 € de consultations en décembre 2024, payées par ses patients en janvier 2025, doit déclarer ces revenus pour l'exercice d'imposition 2025 (revenus 2024).</div>
+    <div class="exam-a" id="a1"><strong>FAUX.</strong> Les revenus des professions libérales = <strong>profits</strong> (Art. 27 CIR), taxables à la <strong>perception réelle</strong> et non à la date de facturation. Ces honoraires étant encaissés en janvier 2025, ils sont imposables pour l'exercice d'imposition 2026 (revenus 2025). C'est la différence fondamentale avec les bénéfices des commerçants (taxés à la réalisation/comptabilisation).</div>
+    <button class="reveal-btn" onclick="toggle('a1', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Le principe d'attraction s'applique à toutes les personnes qui exercent un mandat dans une société, qu'il soit rémunéré ou non.</div>
+    <div class="exam-a" id="a2"><strong>FAUX.</strong> Le principe d'attraction <strong>ne s'applique pas</strong> aux personnes qui exercent un mandat <em>non rémunéré</em> d'administrateur, gérant, liquidateur ou fonction analogue dans des ASBL ou autres personnes morales visées à l'Art. 220, 3° CIR. De même, les personnes qui exercent des fonctions salariées dans une société où elles ont un mandat non rémunéré ne voient pas leurs revenus salariaux attirés vers la catégorie des revenus de dirigeant.</div>
+    <button class="reveal-btn" onclick="toggle('a2', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un travailleur qui reçoit un titre-repas de 8 € de son employeur (avec une intervention personnelle de 1,09 €) bénéficie d'un avantage exonéré d'IPP, et l'employeur peut déduire l'intégralité de sa participation comme frais professionnel.</div>
+    <div class="exam-a" id="a3"><strong>FAUX pour la partie "intégralité".</strong> Le titre-repas (8 €) est bien exonéré dans le chef du travailleur (si toutes les conditions Art. 38/1 CIR sont remplies). Mais dans le chef de l'employeur, seuls <strong>4 € par titre-repas sont déductibles</strong> (à partir du 1er janvier 2026, Art. 53, 14° CIR). La partie non déductible pour l'employeur est donc de 8 – 4 = 4 €. C'est une déductibilité <em>partielle</em>, pas intégrale.</div>
+    <button class="reveal-btn" onclick="toggle('a3', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Les revenus d'une activité illicite (trafic de stupéfiants par exemple) ne sont pas imposables à l'IPP car ils ne peuvent pas constituer une activité professionnelle licite.</div>
+    <div class="exam-a" id="a4"><strong>FAUX.</strong> En droit fiscal belge, la règle est que <strong>"le fisc se fonde sur des réalités"</strong>. Il est indifférent que les revenus professionnels proviennent d'une activité licite ou illicite — l'activité doit simplement présenter le caractère d'une activité professionnelle (Cass. 1976, 1982). Les revenus d'un trafic de drogue ou d'un détournement de fonds sont donc imposables à l'IPP, même en cas de confiscation. La fiscalité ne juge pas la morale des activités.</div>
+    <button class="reveal-btn" onclick="toggle('a4', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Dans le cadre d'un stock option plan (loi 1999), l'imposition de l'avantage a lieu au moment où l'employé exerce ses options et achète effectivement les actions.</div>
+    <div class="exam-a" id="a5"><strong>FAUX.</strong> Le moment imposable dans la loi du 26 mars 1999 est l'<strong>acceptation expresse par écrit</strong> de l'offre d'options par le bénéficiaire — c'est-à-dire à l'entrée, pas à l'exercice. L'avantage imposable est évalué de façon forfaitaire (18 % ou 9 % selon les conditions) sur la valeur des actions à la date d'offre. Conséquence importante : si les actions ne valent plus rien au moment d'exercer les options, l'employé a quand même payé l'impôt — c'est une perte sèche irréversible.</div>
+    <button class="reveal-btn" onclick="toggle('a5', this)">Révéler la réponse</button>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Questions ouvertes —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Expliquez la différence entre les "rémunérations des travailleurs" (Art. 31 CIR) et les "rémunérations des dirigeants d'entreprise" (Art. 32 CIR). Quelles sont les 3 différences pratiques majeures ?</div>
+    <div class="exam-a" id="a6">
+      <strong>1. Nature du lien juridique avec la société</strong><br>
+      Le travailleur a un <em>contrat de travail</em> avec l'entreprise (lien de subordination). Le dirigeant d'entreprise exerce un <em>mandat</em> (administrateur, gérant) ou une <em>fonction dirigeante hors contrat de travail</em>. Art. 32 al. 1 distingue deux catégories : mandat d'admin/gérant (cat. 1) et fonction dirigeante de gestion journalière hors contrat (cat. 2).<br><br>
+      <strong>2. Principe d'attraction (uniquement pour les dirigeants)</strong><br>
+      Pour un dirigeant qui cumule mandat + activités diverses dans la même société, <em>toutes</em> les sommes versées par la société sont automatiquement requalifiées en rémunérations de dirigeant. Ce principe n'existe pas pour les travailleurs salariés.<br><br>
+      <strong>3. Requalification des loyers (uniquement dirigeants cat. 1)</strong><br>
+      Si un dirigeant de catégorie 1 loue un immeuble à sa propre société à un loyer excessif (> 5/3 du RC revalorisé), l'excédent est requalifié en revenu professionnel. Cette règle anti-abus n'existe pas pour les salariés ordinaires.
+    </div>
+    <button class="reveal-btn" onclick="toggle('a6', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Qu'est-ce que la "Taxe Caïman" (Art. 5/1 CIR) ? Quel est son objectif et comment fonctionne-t-elle ?</div>
+    <div class="exam-a" id="a7">
+      <strong>Objectif :</strong> Taxer les revenus issus de <em>constructions juridiques étrangères</em> dans le chef de personnes physiques résidentes belges qui en sont les fondateurs. Le terme "fondateur" est interprété largement. La taxe vise à éviter qu'un Belge utilise une structure étrangère opaque pour échapper à l'IPP belge.<br><br>
+      <strong>Mécanisme :</strong> Régime de quasi-transparence fiscale. Les revenus de ces structures étrangères sont imposés <em>directement</em> chez le fondateur belge, comme si la structure n'existait pas — et ce, <em>indépendamment de toute distribution</em>.<br><br>
+      <strong>3 catégories de constructions visées :</strong><br>
+      1. Trusts et assimilés<br>
+      2. Structures dotées de la personnalité juridique bénéficiant d'un régime fiscal notablement plus avantageux (ex. société aux Bermudes)<br>
+      3. Contrats (ex. assurance-vie branche 23 avec rendement lié à un trust Caïman)<br><br>
+      <strong>Exception substance :</strong> Si la structure a une substance économique réelle et substantielle (personnel, locaux, activité économique), elle peut échapper à la qualification de "construction juridique". Mais la réforme de 2023 a durci ces conditions et la Cour Constitutionnelle a récemment condamné certaines de ces mesures.
+    </div>
+    <button class="reveal-btn" onclick="toggle('a7', this)">Révéler la réponse</button>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Cas pratiques —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique</div>
+    <div class="exam-q">❓ Julie est architecte indépendante (profession libérale). Elle envoie une facture de 5.000 € le 20 décembre 2025 pour un projet réalisé entre octobre et décembre 2025. Son client paie le 15 janvier 2026. (a) Dans quelle catégorie de revenus professionnels se situent ces 5.000 € ? (b) Pour quel exercice d'imposition sont-ils imposables ?</div>
+    <div class="exam-a" id="a8">
+      <strong>(a) Catégorie :</strong> Julie exerce une profession libérale → ses revenus sont des <strong>profits</strong> au sens de l'Art. 27 CIR (pas des bénéfices, pas des rémunérations).<br><br>
+      <strong>(b) Exercice d'imposition :</strong> Les profits sont imposables au moment de leur <strong>encaissement effectif</strong> (pas à la facturation). Le paiement ayant lieu le 15 janvier 2026, les 5.000 € sont imposables pour la <strong>période imposable 2026</strong>, soit l'<strong>exercice d'imposition 2027</strong>.<br><br>
+      <strong>Morale :</strong> Si Julie avait demandé un paiement anticipé avant le 31 décembre 2025, ces revenus auraient été taxés un an plus tôt (EI 2026). La date d'encaissement est donc un vrai outil de planning fiscal pour les professions libérales.
+    </div>
+    <button class="reveal-btn" onclick="toggle('a8', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique</div>
+    <div class="exam-q">❓ Thomas est administrateur de SA Beta (dirigeant cat. 1). Il loue un immeuble bâti à SA Beta pour 1.500 €/mois. RC non indexé = 800 €. Coefficient de revalorisation = 4,57. (a) Y a-t-il requalification ? (b) Calculez le revenu immobilier net après forfait de 40 %.</div>
+    <div class="exam-a" id="a9">
+      <strong>(a) Vérification de la requalification (Art. 32 al.2, 3° CIR) :</strong><br>
+      Seuil = 5/3 × RC non indexé × coeff. revalorisation<br>
+      = 5/3 × 800 × 4,57 = <strong>6.093 €/an</strong><br>
+      Loyer annuel réel = 1.500 × 12 = <strong>18.000 €/an</strong><br>
+      Excédent requalifié en revenus professionnels = 18.000 – 6.093 = <strong>11.907 €</strong><br><br>
+      <strong>(b) Calcul revenu immobilier net :</strong><br>
+      Base = loyer dans la limite du seuil = 6.093 €<br>
+      – Forfait 40 % = 6.093 × 40 % = 2.437 €<br>
+      Vérification plafond = 2/3 × 800 × 4,57 = 2.437 € ✓ (plafond non dépassé)<br>
+      <strong>Revenu immobilier net = 6.093 – 2.437 = 3.656 €</strong><br><br>
+      <strong>Résumé :</strong> 3.656 € en revenus immobiliers + 11.907 € en revenus professionnels = 15.563 € sur les 18.000 € bruts (le reste = charges forfaitaires)
+    </div>
+    <button class="reveal-btn" onclick="toggle('a9', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique — Plus-value et remploi</div>
+    <div class="exam-q">❓ En janvier 2023, un commerçant vend volontairement un terrain professionnel (détenu depuis 8 ans) à 200.000 €. Prix d'acquisition : 150.000 €. PV = 50.000 €. Il envisage de remployer dans un nouveau terrain à 200.000 €. Est-ce possible ? Que se passe-t-il fiscalement si le remploi n'est pas effectué dans les délais ?</div>
+    <div class="exam-a" id="a10">
+      <strong>Calcul de la plus-value :</strong><br>
+      PV = 200.000 – 150.000 = <strong>50.000 €</strong> (terrain non amortissable → pas de déduction d'amortissements)<br><br>
+      <strong>Éligibilité au remploi (Art. 47 CIR) :</strong><br>
+      ✅ Bien détenu depuis > 5 ans au moment de l'aliénation<br>
+      ✅ Aliénation volontaire → condition remplie<br>
+      ✅ Terrain = bien immobilier → peut bénéficier du régime de remploi<br><br>
+      <strong>Remploi dans un nouveau terrain : IMPOSSIBLE !</strong><br>
+      Le remploi doit impérativement se faire dans des <strong>immobilisations amortissables</strong>. Or, un terrain n'est jamais amortissable. → Impossibilité de remploi dans un terrain → la PV de 50.000 € est intégralement imposable immédiatement (ou à l'expiration du délai de 3 ans).<br><br>
+      <strong>Si le commerçant ne remployait pas dans les délais :</strong><br>
+      Délai = 3 ans à partir du 1er janvier 2023 (début de la période imposable de réalisation), soit jusqu'au 31 décembre 2025. À défaut de remploi dans les formes et délais → la PV est considérée comme un revenu de l'<strong>exercice comptable pendant lequel le délai expire</strong> + un <strong>intérêt de retard</strong> (Art. 416 CIR) est dû à partir du 1er janvier de l'exercice où l'immunité a été accordée.
+    </div>
+    <button class="reveal-btn" onclick="toggle('a10', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">QCM — Plusieurs réponses possibles (QRM)</div>
+    <div class="exam-q">❓ Parmi les avantages suivants, lesquels sont exonérés d'IPP dans le chef du travailleur bénéficiaire ? (Plusieurs réponses possibles)<br><br>
+    A) 300 € de titres-repas de 8 €/titre avec toutes les conditions légales remplies<br>
+    B) 200 € d'éco-chèques accordés par CCT sectorielle<br>
+    C) Voiture de société utilisée privément (valeur catalogue 35.000 €, 110g CO2/km)<br>
+    D) 100 € de chèques sport/culture accordés dans le respect des conditions<br>
+    E) Remboursement de frais de déplacement domicile-travail en train (abonnement SNCB)<br>
+    F) Gratification de fin d'année de 500 €</div>
+    <div class="exam-a" id="a11">
+      <strong>Réponses correctes : A, B, D, E</strong><br><br>
+      <strong>A ✅</strong> — Titres-repas exonérés si toutes conditions Art. 38/1 remplies (max 8,91 € en 2026, mais 8 € reste dans les limites)<br>
+      <strong>B ✅</strong> — Éco-chèques : 200 € ≤ plafond de 250 €/an, accordés par CCT → exonérés<br>
+      <strong>C ❌</strong> — La voiture de société génère un <em>ATN imposable</em> calculé forfaitairement (% CO2 × valeur catalogue × 6/7). Ce n'est pas une exonération, c'est une imposition à taux forfaitaire réduit, pas une exonération totale.<br>
+      <strong>D ✅</strong> — Chèques sport/culture : 100 € = exactement le plafond annuel → exonérés (Art. 38/1 §3)<br>
+      <strong>E ✅</strong> — Remboursement transport public en commun : totalité exonérée (Art. 38 §1, 9°a CIR) pour les travailleurs au forfait de charges<br>
+      <strong>F ❌</strong> — La gratification de fin d'année est une rémunération ordinaire, taxable intégralement comme traitement/salaire (Art. 31 CIR)
+    </div>
+    <button class="reveal-btn" onclick="toggle('a11', this)">Révéler la réponse</button>
+  </div>
+
+  <div style="margin-top:1.2rem">
+    <div class="hl">
+      <strong>🎯 Checklist pour l'examen — Revenus Professionnels :</strong><br><br>
+      ✅ Identifier la sous-catégorie correcte (bénéfices / rém. travailleur / rém. dirigeant / profits / pensions)<br>
+      ✅ Distinguer bénéfices (commerçants) vs profits (professions libérales) — critère essentiel : nature de l'activité<br>
+      ✅ Pour profits : taxation à l'encaissement (≠ facturation !)<br>
+      ✅ Pour dirigeants : vérifier principe d'attraction + requalification loyers si Cat. 1<br>
+      ✅ ATN : évaluation forfaitaire pour les plus courants (PC, GSM, voiture…)<br>
+      ✅ Frais propres à l'employeur ≠ rémunération imposable (présomption de non-imposabilité)<br>
+      ✅ Plus-values pro : calculer via Art. 43 (prix vente – valeur d'acquisition + amortissements admis)<br>
+      ✅ Remploi : possible si immobilisation depuis > 5 ans + uniquement en biens amortissables<br>
+      ✅ SOP : imposition à l'acceptation (pas à l'exercice) + taux 18 % ou 9 %<br>
+      ✅ Exonérations sociales : connaître les plafonds (titres-repas, vélo, transports, CCT 90)<br>
+      ✅ DPI (déduction pour investissement) : 10 % / 40 % / 13,5 % selon le type d'actif<br>
+      ✅ Taxe Caïman : transparence fiscale sur constructions juridiques étrangères
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer>DROIS3001 · Patrice Delacroix · PwC Legal · 2025–2026 — Cours 5 & 6 : Revenus Professionnels</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggle(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  btn.textContent = el.classList.contains('show') ? 'Masquer la réponse' : 'Révéler la réponse';
+}
+</script>
+</body>
+</html>

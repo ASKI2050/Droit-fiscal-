@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit Fiscal — Fiches de révision</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --surface: #1a1916;
+    --card: #211f1b;
+    --accent: #e8632a;
+    --accent2: #f0a04b;
+    --text: #f0ece4;
+    --muted: #7a7568;
+    --border: #2e2b25;
+    --green: #6fcf6f;
+    --blue: #5ba4cf;
+    --purple: #b98ee4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 2rem 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .course-tag {
+    background: var(--border);
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 3rem 2rem 2rem;
+    position: relative;
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  /* NAV PILLS */
+  .nav-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0 2rem 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 0.45rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+
+  /* CARDS GRID */
+  .cards-section {
+    padding: 0 1.5rem 4rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+    padding-left: 0.5rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 0.8rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    display: none;
+  }
+
+  .card.visible { display: block; }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+    border-radius: 16px 16px 0 0;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-accent, var(--accent));
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .card-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .card-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--card-accent, var(--accent)) 15%, transparent);
+    color: var(--card-accent, var(--accent));
+    font-weight: 500;
+  }
+
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* FLIP CARD */
+  .flip-wrapper {
+    perspective: 1000px;
+    display: none;
+  }
+  .flip-wrapper.visible { display: block; }
+
+  .flip-inner {
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .flip-inner.flipped { transform: rotateY(180deg); }
+
+  .flip-front, .flip-back {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-back {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    transform: rotateY(180deg);
+    background: var(--surface);
+    border-color: var(--accent);
+  }
+
+  /* Sections */
+  .section-block {
+    display: none;
+  }
+  .section-block.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TABLE CARD */
+  .table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: none;
+  }
+  .table-card.visible { display: block; }
+
+  .table-card-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .table-card-header .icon { font-size: 1.4rem; }
+
+  .table-card-header h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  th {
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .td-accent { color: var(--accent); font-weight: 500; }
+  .td-green { color: var(--green); }
+  .td-blue { color: var(--blue); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .highlight-box.visible { display: block; }
+  .highlight-box strong { color: var(--accent2); }
+
+  .warn-box {
+    background: color-mix(in srgb, #e8632a 8%, var(--surface));
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-top: 0.6rem;
+    display: none;
+  }
+  .warn-box.visible { display: block; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    padding: 0 2rem 1rem;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .tag-orange { background: rgba(232,99,42,0.15); color: var(--accent); }
+  .tag-blue { background: rgba(91,164,207,0.15); color: var(--blue); }
+  .tag-green { background: rgba(111,207,111,0.15); color: var(--green); }
+  .tag-purple { background: rgba(185,142,228,0.15); color: var(--purple); }
+
+  /* FLIP HINT */
+  .flip-hint {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ITEM LIST */
+  .item-list {
+    list-style: none;
+    margin-top: 0.8rem;
+  }
+  .item-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .item-list li:last-child { border-bottom: none; }
+  .item-list li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    display: none;
+  }
+  .stats-row.visible { display: grid; }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 1rem; }
+    .hero { padding: 1.5rem 1rem 1rem; }
+    .nav-pills { padding: 0 1rem 1.2rem; }
+    .cards-section { padding: 0 1rem 3rem; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .stat-num { font-size: 1.2rem; }
+  }
+
+  /* FOOTER */
+  .footer-note {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .flip-hint { display:none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Droit Fiscal 📚</div>
+  <span class="course-tag">DROIS3001 · PwC Legal · 2025–2026</span>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Fiches de révision — Cours 1</div>
+  <h1>IPP &amp; <span>Contribuables</span></h1>
+  <p class="hero-sub">Introduction · Caractéristiques · Résidence fiscale · CPDI</p>
+</div>
+
+<div class="progress-bar-wrap" style="display:none">
+  <div class="progress-label">
+    <span>Progression</span>
+    <span id="progress-text">Fiche 1 / 5</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width: 20%"></div>
+  </div>
+</div>
+
+<div class="nav-pills" style="display:none">
+  <button class="pill active" onclick="showSection('intro')">① Vue d'ensemble</button>
+  <button class="pill" onclick="showSection('tranches')">② Tranches &amp; taux</button>
+  <button class="pill" onclick="showSection('residence')">③ Résidence fiscale</button>
+  <button class="pill" onclick="showSection('presomptions')">④ Présomptions</button>
+  <button class="pill" onclick="showSection('cpdi')">⑤ CPDI &amp; réformes</button>
+</div>
+
+<div class="cards-section">
+
+  <!-- ===== SECTION 1 : VUE D'ENSEMBLE ===== -->
+  <div class="section-block active" id="section-intro">
+    <div class="section-title">Vue d'ensemble de l'IPP</div>
+
+    <div class="stats-row visible">
+      <div class="stat-box">
+        <div class="stat-num">62,3 Md</div>
+        <div class="stat-label">Recettes IPP 2024</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">37 %</div>
+        <div class="stat-label">Des recettes fiscales</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">7,25 M</div>
+        <div class="stat-label">Contribuables IPP</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="card visible" style="--card-accent: var(--accent);">
+        <div class="card-header">
+          <div class="card-icon">🎯</div>
+          <span class="card-badge">Définition</span>
+        </div>
+        <h3>Qu'est-ce que l'IPP ?</h3>
+        <p>L'Impôt des Personnes Physiques frappe le <strong style="color:var(--text)">revenu global</strong> des habitants du Royaume. Base légale : <strong style="color:var(--accent)">Art. 1er CIR</strong>.</p>
+        <div class="item-list" style="margin-top:0.6rem">
+          <li>Perçu par le <strong style="color:var(--text)">SPF Finances</strong></li>
+          <li>Coexiste avec ISOC (sociétés) et IPM (ASBL)</li>
+        </div>
+      </div>
+
+      <div class="card visible" style="--card-accent: var(--blue);">
+        <div class="card-header">
+          <div class="card-icon">🧩</div>
+          <span class="card-badge" style="background:rgba(91,164,207,0.15);color:var(--blue)">6 Caractéristiques</span>
+        </div>
+        <h3>Les 6 caractéristiques clés</h3>
+        <ul class="item-list">
+          <li><strong style="color:var(--text)">Territorialité</strong> — habitants du Royaume</li>
+          <li><strong style="color:var(--text)">Globalisation</strong> — tous les revenus (sauf exceptions)</li>
+          <li><strong style="color:var(--text)">Subjectivité</strong> — situation personnelle du contribuable</li>
+          <li><strong style="color:var(--text)">Annualité</strong> — revenus d'une année civile</li>
+          <li><strong style="color:var(--text)">Non-déductibilité</strong> — l'IPP ne se déduit pas</li>
+          <li><strong style="color:var(--text)">Progressivité</strong> — 25 % → 50 %</li>
+        </ul>
+      </div>
+
+      <div class="card visible" style="--card-accent: var(--purple);">
+        <div class="card-header">
+          <div class="card-icon">🏛️</div>
+          <span class="card-badge" style="background:rgba(185,142,228,0.15);color:var(--purple)">Compétences</span>
+        </div>
+        <h3>Qui décide quoi ?</h3>
+        <ul class="item-list">
+          <li><strong style="color:var(--text)">Taux</strong> → Fédéral + Régional (centimes additionnels)</li>
+          <li><strong style="color:var(--text)">Base d'imposition</strong> → Fédéral uniquement</li>
+          <li><strong style="color:var(--text)">Exonérations</strong> → Fédéral + Régional</li>
+          <li><strong style="color:var(--text)">ISOC</strong> → tout fédéral</li>
+        </ul>
+      </div>
+
+      <div class="card visible" style="--card-accent: var(--green);">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <span class="card-badge" style="background:rgba(111,207,111,0.15);color:var(--green)">Particularité BE</span>
+        </div>
+        <h3>Progressivité — Belgique vs. voisins</h3>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.7rem">Taux max atteint à :</p>
+        <ul class="item-list">
+          <li><strong style="color:var(--accent)">Belgique : 50 % dès 48.320 €</strong> ← très rapide !</li>
+          <li>France : 45 % dès 177.000 €</li>
+          <li>Allemagne : 45 % dès 277.000 €</li>
+          <li>Luxembourg : 42 % dès 221.000 €</li>
+        </ul>
+        <div class="highlight-box visible">⚠️ <strong>+ additionnels communaux</strong> en Belgique (0–9 %) → charge réelle encore plus élevée</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2 : TRANCHES ===== -->
+  <hr style="border:none;border-top:2px solid #2e2b25;margin:2rem 1.5rem;">
+  <div class="section-block active" id="section-tranches">
+    <div class="section-title">Tranches &amp; calcul de l'impôt</div>
+
+    <div class="table-card visible">
+      <div class="table-card-header">
+        <span class="icon">📊</span>
+        <h3>Barème IPP — Exercice d'imposition 2025 (revenus 2024)</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tranche de revenu</th>
+            <th>Taux marginal</th>
+            <th>Impôt sur la tranche</th>
+            <th>Cumulé</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0 → 15.820 €</td>
+            <td class="td-green">25 %</td>
+            <td>3.955 €</td>
+            <td>3.955 €</td>
+          </tr>
+          <tr>
+            <td>15.820 → 27.920 €</td>
+            <td class="td-blue">40 %</td>
+            <td>4.840 €</td>
+            <td>8.795 €</td>
+          </tr>
+          <tr>
+            <td>27.920 → 48.320 €</td>
+            <td class="td-accent">45 %</td>
+            <td>9.180 €</td>
+            <td>17.975 €</td>
+          </tr>
+          <tr>
+            <td>&gt; 48.320 €</td>
+            <td style="color:#e84343;font-weight:600">50 %</td>
+            <td>— (selon revenu)</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box visible" style="margin-top:1rem">
+      <strong>Exemple concret :</strong> Pour un isolé avec 50.000 € de revenu imposable → impôt = <strong>14.446 €</strong> soit un <strong>taux moyen de 29 %</strong> (taux marginal 50 % ≠ taux moyen !).
+    </div>
+
+    <div class="warn-box visible" style="margin-top:0.8rem">
+      ⚠️ <strong>Depuis jan. 2018</strong> : suppression de la tranche à 30 %, intégrée dans la tranche à 25 %.
+    </div>
+
+    <div class="cards-grid" style="margin-top:1rem">
+      <div class="card visible" style="--card-accent: var(--blue);">
+        <div class="card-header">
+          <div class="card-icon">👨‍👩‍👧</div>
+          <span class="card-badge" style="background:rgba(91,164,207,0.15);color:var(--blue)">Impact</span>
+        </div>
+        <h3>Facteurs qui modifient l'impôt</h3>
+        <ul class="item-list">
+          <li>Nombre d'<strong style="color:var(--text)">enfants à charge</strong> → impact important</li>
+          <li>Type de revenus : <strong style="color:var(--text)">professionnels vs. mobiliers</strong></li>
+          <li>Isolé ou marié → neutre en soi</li>
+          <li>Additionnels communaux (0–9 %)</li>
+        </ul>
+      </div>
+      <div class="card visible" style="--card-accent: var(--purple);">
+        <div class="card-header">
+          <div class="card-icon">💡</div>
+          <span class="card-badge" style="background:rgba(185,142,228,0.15);color:var(--purple)">À retenir</span>
+        </div>
+        <h3>Taux marginal ≠ Taux effectif</h3>
+        <p>Le taux marginal (50 %) est appliqué uniquement à la <strong style="color:var(--text)">dernière tranche</strong>. Le taux effectif (moyen) est toujours inférieur. C'est l'argument-clé pour expliquer la progressivité.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3 : RÉSIDENCE ===== -->
+  <hr style="border:none;border-top:2px solid #2e2b25;margin:2rem 1.5rem;">
+  <div class="section-block active" id="section-residence">
+    <div class="section-title">Résidence fiscale — Qui est assujetti ?</div>
+
+    <div class="cards-grid">
+
+      <div class="flip-wrapper visible">
+        <div class="flip-inner" style="transform:none;cursor:default" onclick="this.classList.toggle('flipped')">
+          <div class="flip-front" style="border-top: 3px solid var(--accent);">
+            <div class="card-header">
+              <div class="card-icon">🏠</div>
+              <span class="card-badge">Art. 3 CIR</span>
+            </div>
+            <h3>Le critère légal</h3>
+            <p>Sont assujettis à l'IPP : les <strong style="color:var(--accent)">habitants du Royaume</strong>.</p>
+            <p style="margin-top:0.6rem">Défini par l'art. 2, §1er, 1° CIR : personnes physiques ayant leur <strong style="color:var(--text)">domicile</strong> ou, à défaut, le <strong style="color:var(--text)">siège de leur fortune</strong> en Belgique.</p>
+          </div>
+          <div class="flip-back" style="position:relative;top:auto;left:auto;right:auto;transform:none;margin-top:0.8rem">
+            <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem">✓ Ce qu'il faut retenir</div>
+            <ul class="item-list">
+              <li>2 critères <strong style="color:var(--text)">alternatifs</strong> (l'un suffit)</li>
+              <li>Appréciés sur des <strong style="color:var(--text)">éléments de fait</strong></li>
+              <li><strong style="color:var(--text)">Nationalité = aucun rôle</strong> (≠ USA)</li>
+              <li>Double résidence possible → réglée par CPDI</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flip-hint">↻ Cliquer pour retourner</div>
+      </div>
+
+      <div class="flip-wrapper visible">
+        <div class="flip-inner" style="transform:none;cursor:default" onclick="this.classList.toggle('flipped')">
+          <div class="flip-front" style="border-top: 3px solid var(--blue);">
+            <div class="card-header">
+              <div class="card-icon">📍</div>
+              <span class="card-badge" style="background:rgba(91,164,207,0.15);color:var(--blue)">Critère 1</span>
+            </div>
+            <h3>Le domicile fiscal</h3>
+            <p>Lieu de résidence permanente = centre de la <strong style="color:var(--text)">vie familiale, sociale et culturelle</strong>.</p>
+            <p style="margin-top:0.5rem;font-size:0.78rem;color:var(--muted)">≠ domicile en droit civil</p>
+          </div>
+          <div class="flip-back" style="position:relative;top:auto;left:auto;right:auto;transform:none;margin-top:0.8rem">
+            <div style="font-size:0.7rem;color:var(--blue);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem">Éléments de fait (faisceau d'indices)</div>
+            <ul class="item-list" style="font-size:0.78rem">
+              <li>Durée de présence + famille sur le territoire</li>
+              <li>Titre de propriété / contrat de bail en BE</li>
+              <li>Comptes bancaires, assurances</li>
+              <li>Consommation d'énergie</li>
+              <li>Adresse sur cartes de visite / emails</li>
+              <li>Retours réguliers en Belgique</li>
+            </ul>
+            <div style="margin-top:0.8rem;font-size:0.75rem;color:var(--accent)">⚠️ Min. 24 mois à l'étranger pour transfert valable</div>
+          </div>
+        </div>
+        <div class="flip-hint">↻ Cliquer pour retourner</div>
+      </div>
+
+      <div class="flip-wrapper visible">
+        <div class="flip-inner" style="transform:none;cursor:default" onclick="this.classList.toggle('flipped')">
+          <div class="flip-front" style="border-top: 3px solid var(--green);">
+            <div class="card-header">
+              <div class="card-icon">💰</div>
+              <span class="card-badge" style="background:rgba(111,207,111,0.15);color:var(--green)">Critère 2</span>
+            </div>
+            <h3>Le siège de la fortune</h3>
+            <p>Endroit d'où la fortune est <strong style="color:var(--text)">gérée et contrôlée</strong>.</p>
+            <p style="margin-top:0.5rem;font-size:0.78rem;color:var(--muted)">≠ lieu où les biens sont physiquement situés</p>
+          </div>
+          <div class="flip-back" style="position:relative;top:auto;left:auto;right:auto;transform:none;margin-top:0.8rem">
+            <div style="font-size:0.7rem;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem">Clé de compréhension</div>
+            <p style="font-size:0.82rem;line-height:1.6">Un compte dans une banque <strong style="color:var(--text)">étrangère</strong> n'implique pas que le siège de la fortune est à l'étranger.</p>
+            <p style="font-size:0.82rem;line-height:1.6;margin-top:0.6rem">Si les <strong style="color:var(--text)">instructions partent de Belgique</strong> → siège de la fortune = Belgique.</p>
+            <div style="margin-top:0.8rem;font-size:0.75rem;color:var(--green)">→ Centre des intérêts économiques et patrimoniaux</div>
+          </div>
+        </div>
+        <div class="flip-hint">↻ Cliquer pour retourner</div>
+      </div>
+
+    </div>
+
+    <div class="warn-box visible" style="margin-top:1rem">
+      ⚠️ <strong>Jurisprudence clé (Liège, 15/3/2007)</strong> : Un contribuable ayant simulé son départ en France puis Italie a été condamné. Raison : il continuait à gérer ses comptes depuis la Belgique, y avait son courrier, ses clubs sportifs, etc. → faisceau d'indices = maintien domicile fiscal belge.
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4 : PRÉSOMPTIONS ===== -->
+  <hr style="border:none;border-top:2px solid #2e2b25;margin:2rem 1.5rem;">
+  <div class="section-block active" id="section-presomptions">
+    <div class="section-title">Présomptions légales &amp; changement de statut</div>
+
+    <div class="table-card visible">
+      <div class="table-card-header">
+        <span class="icon">⚖️</span>
+        <h3>Les 2 présomptions légales (Art. 2, §1er, 1° CIR)</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Présomption</th>
+            <th>Réfragable ?</th>
+            <th>Ce que ça implique</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-accent"><strong>1ère</strong></td>
+            <td>Inscription au <strong>Registre national</strong> → présumé habitant du Royaume</td>
+            <td class="td-green">✅ Oui</td>
+            <td>L'admin n'a pas à prouver le domicile. La charge passe au contribuable.</td>
+          </tr>
+          <tr>
+            <td class="td-accent"><strong>2ème</strong></td>
+            <td>Personnes mariées / cohabitants légaux → domicile fiscal = là où est le <strong>ménage</strong></td>
+            <td style="color:#e84343">❌ Non</td>
+            <td>Irréfragable. Même si un époux travaille à l'étranger, il reste habitant du Royaume si sa famille est en BE.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box visible" style="margin-top:1rem">
+      <strong>À ne pas confondre :</strong> La radiation du registre de la population ne crée <strong>pas</strong> de présomption de non-résidence. Le départ doit s'appuyer sur des éléments de fait réels. (Liège, 28/3/2017 ; Cass. 14/2/2019)
+    </div>
+
+    <div class="cards-grid" style="margin-top:1rem">
+      <div class="card visible" style="--card-accent: var(--accent2);">
+        <div class="card-header">
+          <div class="card-icon">🔄</div>
+          <span class="card-badge" style="background:rgba(240,160,75,0.15);color:var(--accent2)">Changement</span>
+        </div>
+        <h3>Changement de statut en cours d'année</h3>
+        <ul class="item-list">
+          <li>IPP pour la <strong style="color:var(--text)">période de résidence belge</strong></li>
+          <li>INR/IPP pour la <strong style="color:var(--text)">période à l'étranger</strong> (si revenus de source belge)</li>
+          <li>En cas de <strong style="color:var(--text)">décès</strong> : IPP sur revenus de l'année + revenus encore dus au de cujus</li>
+        </ul>
+      </div>
+      <div class="card visible" style="--card-accent: var(--purple);">
+        <div class="card-header">
+          <div class="card-icon">📝</div>
+          <span class="card-badge" style="background:rgba(185,142,228,0.15);color:var(--purple)">Attention examen</span>
+        </div>
+        <h3>Cohabitants légaux</h3>
+        <p>Assimilés aux personnes mariées. Un cohabitant légal = un conjoint au sens fiscal.</p>
+        <div class="warn-box visible" style="margin-top:0.6rem">En cas de <strong>séparation de fait</strong> → il n'est plus question de ménage → fin de la 2ème présomption.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5 : CPDI & RÉFORMES ===== -->
+  <hr style="border:none;border-top:2px solid #2e2b25;margin:2rem 1.5rem;">
+  <div class="section-block active" id="section-cpdi">
+    <div class="section-title">CPDI &amp; Réformes fiscales récentes</div>
+
+    <div class="table-card visible">
+      <div class="table-card-header">
+        <span class="icon">🌍</span>
+        <h3>Tie-breaker rule CPDI — Art. 4 Modèle OCDE (cascade)</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Ordre</th>
+            <th>Critère</th>
+            <th>Définition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-accent"><strong>1</strong></td>
+            <td><strong>Foyer d'habitation permanent</strong></td>
+            <td>"Chez soi" mis à disposition de manière continue</td>
+          </tr>
+          <tr>
+            <td class="td-accent"><strong>2</strong></td>
+            <td><strong>Centre des intérêts vitaux</strong></td>
+            <td>Liens familiaux, sociaux et économiques les plus étroits</td>
+          </tr>
+          <tr>
+            <td class="td-accent"><strong>3</strong></td>
+            <td><strong>Résidence habituelle</strong></td>
+            <td>Pays où l'on réside le plus</td>
+          </tr>
+          <tr>
+            <td class="td-accent"><strong>4</strong></td>
+            <td><strong>Nationalité</strong></td>
+            <td>Critère de dernier recours</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn-box visible" style="margin-top:0.8rem">
+      ⚠️ En <strong>l'absence de CPDI</strong> → risque de <strong>double imposition</strong>. Pas de mécanisme automatique de résolution.
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem">Réformes récentes à connaître</div>
+
+    <div class="cards-grid">
+      <div class="card visible" style="--card-accent: var(--accent);">
+        <div class="card-header">
+          <div class="card-icon">📈</div>
+          <span class="card-badge">2026 — Majeur</span>
+        </div>
+        <h3>Impôt sur plus-values financières</h3>
+        <ul class="item-list" style="font-size:0.78rem">
+          <li>Taxe générale de <strong style="color:var(--accent)">10 %</strong> sur plus-values d'actifs financiers</li>
+          <li>Inclut : crypto, or, ETF, fonds d'investissement…</li>
+          <li>Exonération annuelle : <strong style="color:var(--text)">10.000 €</strong></li>
+          <li>Protection des plus-values avant le 31/12/2025</li>
+          <li>Participation substantielle (&gt;20 %) → taux dégressifs (1,25 % → 10 %)</li>
+        </ul>
+      </div>
+
+      <div class="card visible" style="--card-accent: var(--blue);">
+        <div class="card-header">
+          <div class="card-icon">💸</div>
+          <span class="card-badge" style="background:rgba(91,164,207,0.15);color:var(--blue)">Avril 2026</span>
+        </div>
+        <h3>VVPRbis &amp; Réserve de liquidation</h3>
+        <ul class="item-list" style="font-size:0.78rem">
+          <li>Taux relevé de <strong style="color:var(--text)">15 % → 18 %</strong> (décourager sociétés de management)</li>
+          <li>S'applique à <strong style="color:var(--text)">toutes les réserves</strong>, y compris celles déjà constituées</li>
+          <li>Possibilité de distribuer une réserve de liquidation après <strong style="color:var(--text)">3 ans</strong> (au lieu de 5)</li>
+        </ul>
+      </div>
+
+      <div class="card visible" style="--card-accent: var(--green);">
+        <div class="card-header">
+          <div class="card-icon">🏠</div>
+          <span class="card-badge" style="background:rgba(111,207,111,0.15);color:var(--green)">EI 2026</span>
+        </div>
+        <h3>Autres réformes clés</h3>
+        <ul class="item-list" style="font-size:0.78rem">
+          <li><strong style="color:var(--text)">Suppression déduction intérêts immobiliers</strong> → EI 2026</li>
+          <li>Taxe sur comptes-titres : <strong style="color:var(--text)">0,15 % → 0,30 %</strong></li>
+          <li>Rentes alimentaires déductibles : réduit progressivement à <strong style="color:var(--text)">50 %</strong></li>
+          <li>Quotité exemptée : relèvement reporté à <strong style="color:var(--text)">2030</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">DROIS3001 · Patrice Delacroix · PwC Legal · 2025–2026 — Basé sur les slides du cours</div>
+
+<script>
+  const sections = ['intro', 'tranches', 'residence', 'presomptions', 'cpdi'];
+  const labels = ['Fiche 1 / 5', 'Fiche 2 / 5', 'Fiche 3 / 5', 'Fiche 4 / 5', 'Fiche 5 / 5'];
+  let currentIndex = 0;
+
+  function showSection(name) {
+    // Hide all sections
+    document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active'));
+    // Show target
+    document.getElementById('section-' + name).classList.add('active');
+    // Update pills
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    // Update progress
+    currentIndex = sections.indexOf(name);
+    const pct = ((currentIndex + 1) / sections.length) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = labels[currentIndex];
+    // Scroll to top
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+
+</body>
+</html>

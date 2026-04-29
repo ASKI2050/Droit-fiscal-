@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit Fiscal — Cours 2 : Revenus Immobiliers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #ede6d6;
+  --card: #ffffff;
+  --accent: #c0392b;
+  --accent2: #e67e22;
+  --accent3: #27ae60;
+  --accent4: #2980b9;
+  --text: #1a1208;
+  --muted: #7a6e5f;
+  --border: #d4c9b0;
+  --dark: #2c1810;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--dark);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: #f5f0e8; font-style: italic; }
+.course-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #7a6e5f; background: rgba(255,255,255,0.08); padding: 0.3rem 0.7rem; border-radius: 20px; }
+
+/* HERO */
+.hero {
+  background: var(--dark);
+  padding: 2.5rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); color: #f5f0e8; line-height: 1.1; margin-bottom: 0.5rem; }
+.hero h1 em { color: var(--accent2); font-style: italic; }
+.hero-sub { color: #7a6e5f; font-size: 0.85rem; font-weight: 300; }
+
+/* LINK BANNER */
+.link-banner {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  margin: 1.5rem 2rem;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.78rem;
+  color: white;
+  font-weight: 500;
+}
+.link-banner .icon { font-size: 1.2rem; }
+
+/* NAV */
+.nav-wrap { padding: 0 2rem 1.2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pill {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-size: 0.74rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'IBM Plex Sans', sans-serif;
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
+
+/* MAIN */
+.main { padding: 0 1.5rem 4rem; }
+
+/* SECTION */
+.section-block { display: none; animation: fadeUp 0.3s ease; }
+.section-block.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* CARDS GRID */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.3rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--c, var(--accent)); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+.card-icon { font-size: 1.5rem; }
+.badge { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 8px; font-weight: 600; background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); color: var(--c, var(--accent)); }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.25; color: var(--dark); }
+.card p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+.card strong { color: var(--dark); }
+
+/* ITEM LIST */
+.ilist { list-style: none; margin-top: 0.6rem; }
+.ilist li { display: flex; gap: 0.55rem; font-size: 0.78rem; padding: 0.4rem 0; border-bottom: 1px solid #f0ece3; line-height: 1.5; color: var(--text); }
+.ilist li:last-child { border-bottom: none; }
+.ilist li::before { content: '›'; color: var(--c, var(--accent)); font-weight: 700; flex-shrink: 0; }
+
+/* TABLE CARD */
+.tcard { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+.tcard-head { padding: 1rem 1.3rem; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.7rem; }
+.tcard-head h3 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+th { background: var(--surface); color: var(--muted); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.55rem 1rem; text-align: left; font-weight: 600; }
+td { padding: 0.65rem 1rem; border-bottom: 1px solid #f0ece3; color: var(--text); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #faf8f3; }
+.ta { color: var(--accent); font-weight: 600; }
+.tg { color: var(--accent3); font-weight: 600; }
+.tb { color: var(--accent4); font-weight: 600; }
+
+/* HIGHLIGHT / WARN */
+.hl { background: #fef9f0; border: 1.5px solid #f0c07a; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.78rem; line-height: 1.65; margin-bottom: 0.8rem; color: var(--text); }
+.hl strong { color: var(--accent2); }
+.warn { background: #fff5f5; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.warn strong { color: var(--accent); }
+.tip { background: #f0faf4; border-left: 3px solid var(--accent3); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.tip strong { color: var(--accent3); }
+.info { background: #f0f6ff; border-left: 3px solid var(--accent4); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.info strong { color: var(--accent4); }
+
+/* EXAM BOX */
+.exam-box { background: var(--dark); border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 0.9rem; }
+.exam-box .exam-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+.exam-box .exam-q { font-size: 0.82rem; color: #f5f0e8; line-height: 1.6; margin-bottom: 0.6rem; }
+.exam-box .exam-a { font-size: 0.78rem; color: #b0a898; line-height: 1.6; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.1); display: none; }
+.exam-box .exam-a.show { display: block; }
+.reveal-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #b0a898; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; transition: all 0.2s; }
+.reveal-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+/* FORMULA BOX */
+.formula { background: #1a1208; color: #f5f0e8; border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 0.8rem; line-height: 1.8; margin-bottom: 0.8rem; font-family: 'IBM Plex Sans', monospace; }
+.formula .fline { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 0; }
+.formula .fline.total { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.5rem; margin-top: 0.3rem; font-weight: 600; color: var(--accent2); }
+.formula .flabel { color: #b0a898; }
+.formula .fval { color: var(--accent2); font-weight: 600; }
+
+/* SCHEMA */
+.schema { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.3rem; margin-bottom: 1rem; }
+.schema h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark); }
+.flow { display: flex; flex-direction: column; gap: 0; }
+.flow-item { display: flex; gap: 1rem; align-items: flex-start; }
+.flow-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; }
+.flow-dot.blue { background: var(--accent4); }
+.flow-dot.green { background: var(--accent3); }
+.flow-dot.orange { background: var(--accent2); }
+.flow-line { width: 2px; background: var(--border); height: 20px; margin-left: 13px; }
+.flow-content { padding-bottom: 1rem; }
+.flow-content strong { font-size: 0.82rem; color: var(--dark); }
+.flow-content p { font-size: 0.75rem; color: var(--muted); line-height: 1.5; margin-top: 0.2rem; }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+.stat { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.9rem 0.7rem; text-align: center; }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 0.25rem; }
+.stat-l { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+/* FOOTER */
+footer { background: var(--dark); padding: 1.5rem 2rem; text-align: center; font-size: 0.68rem; color: #7a6e5f; }
+
+@media (max-width: 600px) {
+  .hero, header { padding-left: 1rem; padding-right: 1rem; }
+  .nav-wrap, .main { padding-left: 1rem; padding-right: 1rem; }
+  .link-banner { margin: 1rem; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section-block { display: block !important; }
+  .nav-wrap, .reveal-btn { display: none; }
+  .exam-a { display: block !important; }
+}
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Droit Fiscal — Cours 2</div>
+  <span class="course-tag">DROIS3001 · 2025–2026</span>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Fiches de révision complètes</div>
+  <h1>Revenus<br><em>Immobiliers</em></h1>
+  <p class="hero-sub">Base imposable · RC · PrImmo · Régimes · Immunités · Liens avec l'IPP</p>
+</div>
+
+<div class="link-banner">
+  <span class="icon">🔗</span>
+  <span><strong>Lien Cours 1 :</strong> Les revenus immobiliers = 1 des 4 catégories de revenus imposables (Art. 6 CIR). Ils s'ajoutent aux autres revenus nets pour former la base IPP globale — sauf exceptions imposées distinctement.</span>
+</div>
+
+<div class="nav-wrap" style="display:none">
+  <button class="pill active" onclick="show('base')">① Base imposable</button>
+  <button class="pill" onclick="show('rc')">② Revenu Cadastral</button>
+  <button class="pill" onclick="show('primmo')">③ PrImmo</button>
+  <button class="pill" onclick="show('regimes')">④ Régimes d'imposition</button>
+  <button class="pill" onclick="show('frais')">⑤ Frais & Immunités</button>
+  <button class="pill" onclick="show('exam')">⑥ Questions d'examen</button>
+</div>
+
+<div class="main">
+
+<!-- ===== 1. BASE IMPOSABLE ===== -->
+<div class="section-block active" id="s-base">
+  <div class="section-title">📐 Base imposable & Structure IPP</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Les 4 catégories de revenus (Art. 6 CIR) — rappel Cours 1</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Catégorie</th><th>Exemples</th><th>Mode d'imposition</th></tr></thead>
+      <tbody>
+        <tr><td class="ta">1</td><td><strong>Revenus immobiliers</strong></td><td>RC, loyers nets</td><td>Globalisés (avec exceptions)</td></tr>
+        <tr><td class="tb">2</td><td>Revenus mobiliers</td><td>Dividendes, intérêts</td><td>Distinctement (30 % / 15 %...)</td></tr>
+        <tr><td class="tg">3</td><td>Revenus professionnels</td><td>Salaires, profits</td><td>Globalisés — barème progressif</td></tr>
+        <tr><td style="color:var(--accent2);font-weight:600">4</td><td>Revenus divers</td><td>Plus-values, sous-location</td><td>Distinctement (liste limitative)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl">
+    <strong>Formule générale (Art. 6 CIR) :</strong><br>
+    Revenu imposable = <strong>Σ revenus nets des 4 catégories</strong> – dépenses déductibles<br><br>
+    <strong>Art. 5 CIR :</strong> Les habitants du Royaume sont imposés sur <strong>tous leurs revenus mondiaux</strong>, même si produits à l'étranger → lien direct avec la notion de résidence fiscale vue au Cours 1.
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚖️</div><span class="badge">Principe</span></div>
+      <h3>Impôt direct vs indirect</h3>
+      <ul class="ilist">
+        <li><strong>Impôt direct</strong> → frappe une situation durable (revenus périodiques)</li>
+        <li><strong>Impôt indirect</strong> → frappe des opérations occasionnelles (ex. droits d'enregistrement à l'achat d'un immeuble)</li>
+        <li>Définition Cass. : revenu = <strong>produit périodique du travail ou d'un bien</strong></li>
+        <li>Pas de définition du "revenu" dans le CIR → liste limitative et exhaustive</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">🏦</div><span class="badge" style="--c: var(--accent4)">Précomptes</span></div>
+      <h3>Les 3 types de précomptes</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li><strong>PrImmo</strong> → propriétaires d'immeubles (impôt régional)</li>
+        <li><strong>PrMobilier</strong> → retenu par les intermédiaires financiers sur dividendes/intérêts</li>
+        <li><strong>PrProfessionnel</strong> → retenu par l'employeur sur salaires</li>
+        <li>En principe imputables et restituables — <strong>sauf PrImmo</strong> (ni imputable ni remboursable sur l'IPP !)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">📅</div><span class="badge" style="--c: var(--accent2)">Timing</span></div>
+      <h3>Période imposable vs Exercice d'imposition</h3>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li><strong>Période imposable</strong> = année de perception des revenus (ex. 2025)</li>
+        <li><strong>Exercice d'imposition (EI)</strong> = année suivante (ex. EI 2026 vise les revenus 2025)</li>
+        <li>Exception PrImmo : EI = année de revenus (EI 2026 = revenus 2026)</li>
+        <li>Précomptes et versements anticipés = avances payées en cours d'année</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Point piège examen :</strong> Le PrImmo <strong>n'est pas imputable sur l'IPP</strong> et crée donc une double imposition (impôt régional + impôt fédéral). C'est une particularité importante à mentionner dans une question ouverte sur les revenus immobiliers.</div>
+</div>
+
+<!-- ===== 2. REVENU CADASTRAL ===== -->
+<hr style="border:none;border-top:2px solid #d4c9b0;margin:2rem 1.5rem;">
+<div class="section-block active" id="s-rc">
+  <div class="section-title">🏠 Le Revenu Cadastral (RC)</div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">🎭</div><span class="badge">Définition clé</span></div>
+      <h3>Le RC est un revenu fictif</h3>
+      <p>Valeur qu'un bien immobilier <strong>devrait avoir sur le marché s'il était mis en location</strong>.</p>
+      <ul class="ilist">
+        <li>Un propriétaire qui habite son bien ne perçoit pas de loyer → mais il évite d'en payer un</li>
+        <li>Il est donc imposé sur ce <strong>revenu fictif forfaitaire</strong></li>
+        <li>Calculé par <strong>parcelle cadastrale</strong> = revenu net annuel moyen normal</li>
+        <li>Basé sur les valeurs locatives de <strong>1975</strong> (dernière péréquation : 1980)</li>
+        <li>Indexé chaque année depuis les années 90</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">📉</div><span class="badge" style="--c: var(--accent3)">Avantage fiscal</span></div>
+      <h3>RC bien inférieur aux loyers réels</h3>
+      <p>Même indexé, le RC est <strong>nettement inférieur</strong> aux valeurs locatives actuelles.</p>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Avantage énorme pour les propriétaires occupants ou bailleurs privés</li>
+        <li>La plus grande distorsion du système fiscal belge</li>
+        <li>Sujet de débat politique récurrent (voir slides actualité Cours 1)</li>
+        <li>Impossible de déduire des frais du RC (sauf exceptions)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">🌍</div><span class="badge" style="--c: var(--accent4)">Étranger</span></div>
+      <h3>RC pour biens à l'étranger (depuis EI 2022)</h3>
+      <p>Condamnation CJUE pour discrimination → nouvelle loi.</p>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Depuis revenus 2021 : même traitement pour biens belges et étrangers</li>
+        <li>Le contribuable déclare au SPF Finances → un RC est attribué</li>
+        <li>Déclaration dans les <strong>4 mois</strong> d'acquisition d'un bien étranger</li>
+        <li>Si CPDI : exonéré d'IPP belge <strong>mais sous réserve de progressivité</strong></li>
+        <li>Pas de PrImmo pour les biens à l'étranger</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Réserve de progressivité (Art. 155 CIR) — à bien comprendre</h3></div>
+    <table>
+      <thead><tr><th>Situation</th><th>Revenus exonérés ?</th><th>Impact sur le taux ?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Bien en Belgique (CPDI non pertinente)</td>
+          <td class="ta">Non — imposé</td>
+          <td>Inclus dans la base globale</td>
+        </tr>
+        <tr>
+          <td>Bien à l'étranger avec CPDI</td>
+          <td class="tg">Oui — exonéré</td>
+          <td class="ta">Oui — ajouté pour calculer le taux sur les autres revenus</td>
+        </tr>
+        <tr>
+          <td>Bien à l'étranger sans CPDI</td>
+          <td class="ta">Non — imposé</td>
+          <td>Réduction de moitié de l'impôt (Art. 156 CIR)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl"><strong>Exemple réserve de progressivité :</strong> Tu as 40.000 € de revenus belges + 10.000 € de revenus d'un immeuble en France (exonérés par CPDI). Le taux IPP est calculé sur 50.000 € mais appliqué uniquement aux 40.000 €. Tu paies plus que si tu n'avais que 40.000 €, mais moins que si tu étais imposé sur 50.000 €.</div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Calcul RC indexé — exemple résidence secondaire (EI 2021)</div>
+    <div class="fline"><span class="flabel">RC non indexé</span><span class="fval">2.600 €</span></div>
+    <div class="fline"><span class="flabel">× coefficient d'indexation (1,8492)</span><span class="fval">= 4.808 €</span></div>
+    <div class="fline"><span class="flabel">+ majoration 40 % (immeuble bâti)</span><span class="fval">+ 1.923 €</span></div>
+    <div class="fline total"><span>Base imposable IPP</span><span>6.731 €</span></div>
+    <div style="font-size:0.68rem;color:#7a6e5f;margin-top:0.6rem">⚠️ Ce montant est intégré dans les revenus globaux et soumis au barème progressif 25–50 %</div>
+  </div>
+</div>
+
+<!-- ===== 3. PRIMMO ===== -->
+<hr style="border:none;border-top:2px solid #d4c9b0;margin:2rem 1.5rem;">
+<div class="section-block active" id="s-primmo">
+  <div class="section-title">🏛️ Le Précompte Immobilier (PrImmo)</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Caractéristiques du PrImmo — vue d'ensemble</h3></div>
+    <table>
+      <thead><tr><th>Caractéristique</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Type</strong></td><td>Impôt <strong>régional</strong> annuel sur les immeubles</td></tr>
+        <tr><td><strong>Redevable</strong></td><td>Propriétaire, possesseur, emphytéote, superficiaire ou usufruitier (= titulaire d'un droit réel). Pas le locataire.</td></tr>
+        <tr><td><strong>Base imposable</strong></td><td>RC établi au <strong>1er janvier</strong> de l'exercice d'imposition</td></tr>
+        <tr><td><strong>EI du PrImmo</strong></td><td>Coïncide avec l'année de revenus (EI 2026 = revenus 2026) ≠ IPP où EI = année suivante</td></tr>
+        <tr><td><strong>Biens étrangers</strong></td><td>Pas de PrImmo pour les immeubles à l'étranger</td></tr>
+        <tr><td><strong>Imputable sur IPP ?</strong></td><td class="ta">NON — ni imputable ni remboursable → double imposition réelle</td></tr>
+        <tr><td><strong>Déductible à l'IPP ?</strong></td><td class="tg">OUI — si le bien est utilisé pour une activité professionnelle du contribuable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">💰</div><span class="badge">Taux</span></div>
+      <h3>Taux par Région</h3>
+      <ul class="ilist">
+        <li><strong>Principe :</strong> 1,25 % du RC indexé au 1er janvier</li>
+        <li><strong>Flandre :</strong> 3,97 %</li>
+        <li><strong>Wallonie + Bruxelles :</strong> 1,25 %</li>
+        <li>+ additionnels communaux et provinciaux très élevés</li>
+        <li>Ex. Ottignies : 1,25 % (RW) + 14,375 % (Province) + 26,25 % (Commune) = <strong>41,875 % total</strong></li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">✅</div><span class="badge" style="--c: var(--accent3)">Réductions</span></div>
+      <h3>Réductions & Exonérations PrImmo</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Habitation modeste</li>
+        <li>Invalidité ou handicap</li>
+        <li>Enfants à charge</li>
+        <li>Exonérés : hôpitaux, lieux de culte, homes de vacances, missions diplomatiques, prisons, tribunaux…</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">⚡</div><span class="badge" style="--c: var(--accent4)">Piège examen</span></div>
+      <h3>PrImmo ≠ IPP sur revenus immobiliers</h3>
+      <p style="margin-bottom:0.6rem">Ce sont deux impôts <strong>distincts et cumulatifs</strong> :</p>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>PrImmo = impôt régional (payé chaque année)</li>
+        <li>IPP = impôt fédéral sur les revenus immobiliers</li>
+        <li>Le PrImmo n'est pas une avance sur l'IPP</li>
+        <li>Ils coexistent et se cumulent → <strong>double imposition légale</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Calcul PrImmo — Exemple Bruxelles (issu du cours)</div>
+    <div class="fline"><span class="flabel">RC non indexé</span><span class="fval">954 €</span></div>
+    <div class="fline"><span class="flabel">RC indexé</span><span class="fval">1.739 €</span></div>
+    <div class="fline"><span class="flabel">Taux régional (1,25 %)</span><span class="fval">+ 12,3625 % agglo</span></div>
+    <div class="fline"><span class="flabel">+ Taux communal (39 %)</span><span class="fval">→ Taux global 52,6125 %</span></div>
+    <div class="fline total"><span>PrImmo dû</span><span>914,93 €</span></div>
+  </div>
+</div>
+
+<!-- ===== 4. RÉGIMES D'IMPOSITION ===== -->
+<hr style="border:none;border-top:2px solid #d4c9b0;margin:2rem 1.5rem;">
+<div class="section-block active" id="s-regimes">
+  <div class="section-title">⚖️ Régimes d'imposition IPP — Immeubles en Belgique</div>
+
+  <div class="info">ℹ️ <strong>6 critères clés (Art. 7 CIR)</strong> pour déterminer le revenu imposable : (1) situation du bien (BE/étranger), (2) nature (bâti/non bâti), (3) mis en location ou non, (4) qualité du locataire, (5) affectation du bien (privé/prof), (6) habitation propre ou non.</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🗺️</span><h3>Vue d'ensemble des régimes — Biens en Belgique</h3></div>
+    <table>
+      <thead><tr><th>Situation</th><th>Base imposable</th><th>Remarque</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>① Habitation propre</strong> (résidence principale)</td>
+          <td class="tg">EXONÉRÉE (Art. 12 §3 CIR)</td>
+          <td>1 seul bien au choix. PrImmo reste dû.</td>
+        </tr>
+        <tr>
+          <td><strong>② Résidence secondaire / non loué</strong></td>
+          <td>RC indexé × <strong>1,4</strong> (immeuble bâti)</td>
+          <td>RC indexé uniquement si non bâti</td>
+        </tr>
+        <tr>
+          <td><strong>③ Loué à personne physique — usage privé</strong></td>
+          <td>RC indexé × <strong>1,4</strong> (peu importe le loyer réel)</td>
+          <td>Très avantageux même si loyer élevé</td>
+        </tr>
+        <tr>
+          <td><strong>④ Loué à usage professionnel</strong> (société, dirigeant…)</td>
+          <td>Loyer réel <strong>net</strong> (– forfait 40 % ou 10 %)</td>
+          <td>Minimum = RC × 1,4. Attention requalification.</td>
+        </tr>
+        <tr>
+          <td><strong>⑤ Bail à ferme / usage agricole</strong></td>
+          <td>RC indexé <strong>non majoré</strong></td>
+          <td>Mesure de faveur secteur agricole</td>
+        </tr>
+        <tr>
+          <td><strong>⑥ Usage mixte (privé + professionnel)</strong></td>
+          <td>Ventilation si bail écrit + enregistré</td>
+          <td>Sinon tout traité comme professionnel</td>
+        </tr>
+        <tr>
+          <td><strong>⑦ Location meublée</strong></td>
+          <td>60 % immo (RC × 1,4) + 40 % mobilier (Rev. mobiliers)</td>
+          <td>Si pas de ventilation dans le bail</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">🔄</div><span class="badge">Requalification</span></div>
+      <h3>Requalification loyers excessifs (Art. 32 al.2, 3° CIR)</h3>
+      <p style="margin-bottom:0.5rem">S'applique aux <strong>dirigeants d'entreprise cat. 1</strong> (admins/gérants) qui louent à leur propre société.</p>
+      <ul class="ilist">
+        <li>Seuil = <strong>5/3 × RC revalorisé</strong></li>
+        <li>Si loyer > seuil → excédent requalifié en <strong>revenus professionnels</strong></li>
+        <li>But : éviter l'optimisation via loyers excessifs déductibles à l'ISOC</li>
+      </ul>
+      <div style="background:#fff5f5;border-radius:8px;padding:0.6rem;margin-top:0.6rem;font-size:0.74rem">
+        <strong>Exemple :</strong> RC = 1.500, loyer = 2.000€/mois<br>
+        Seuil = 5/3 × 1.500 × 4,57 = <strong>11.425 €</strong><br>
+        Loyer annuel = 24.000 € → excédent = <strong>12.575 € requalifiés</strong>
+      </div>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">🏢</div><span class="badge" style="--c: var(--accent2)">Société ↔ Employé</span></div>
+      <h3>Mise à disposition par une société à son employé</h3>
+      <p style="margin-bottom:0.5rem">Propriétaire A → loue à société B → société met à dispo de l'employé C</p>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li><strong>A</strong> : imposé sur loyer <strong>réel net</strong> (usage professionnel de B)</li>
+        <li><strong>C</strong> : imposé sur un <strong>avantage de toute nature forfaitaire</strong></li>
+        <li>⚠️ Si A loue directement à C : A imposé sur RC × 1,4 (plus avantageux)</li>
+        <li>Mais alors C paie le loyer à A et son employeur le lui rembourse → taxé comme rémunération</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">🔀</div><span class="badge" style="--c: var(--accent3)">Sous-location</span></div>
+      <h3>Schéma location / sous-location</h3>
+      <p style="margin-bottom:0.5rem">A (proprio) → loue à B → B sous-loue à C (usage prof.)</p>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>A imposé sur <strong>RC</strong> (pas sur loyer réel)</li>
+        <li>B : <strong>pas de revenus immobiliers</strong> (locataire, pas propriétaire)</li>
+        <li>B imposé sur la différence perçue (C – A) en <strong>revenus divers à 15 %</strong></li>
+        <li>Schéma avantageux mais l'admin peut invoquer la <strong>simulation ou l'abus fiscal</strong> (Art. 344 §1 CIR)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🧮</span><h3>Forfait charges déductibles (Art. 13 CIR) — location professionnelle</h3></div>
+    <table>
+      <thead><tr><th>Type de bien</th><th>Forfait charges</th><th>Plafond</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Immeuble <strong>bâti</strong></td>
+          <td class="tg">40 % du loyer brut</td>
+          <td>Maximum = 2/3 du RC revalorisé (coefficient Roi)</td>
+        </tr>
+        <tr>
+          <td>Immeuble <strong>non bâti</strong></td>
+          <td class="tb">10 % du loyer brut</td>
+          <td>Pas de plafond</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Piège : revalorisation ≠ indexation !</strong> Le plafond du forfait se calcule avec un <em>coefficient de revalorisation</em> (ex. 4,57 pour EI 2019) fixé par le Roi. C'est différent du coefficient d'indexation utilisé pour calculer la base IPP.</div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple usage mixte — bail écrit enregistré (RC = 3.000 €)</div>
+    <div class="fline"><span class="flabel">Part privée (60 %) : RC indexé majoré</span><span class="fval">4.659,56 €</span></div>
+    <div class="fline"><span class="flabel">Part pro (40 %) : loyer net (6.000 – 40%)</span><span class="fval">3.600 €</span></div>
+    <div class="fline total"><span>Base imposable totale</span><span>8.259,56 €</span></div>
+    <div style="font-size:0.68rem;color:#7a6e5f;margin-top:0.6rem">Sans bail enregistré → tout traité comme pro → base : 10.800 € (défavorable)</div>
+  </div>
+</div>
+
+<!-- ===== 5. FRAIS & IMMUNITÉS ===== -->
+<hr style="border:none;border-top:2px solid #d4c9b0;margin:2rem 1.5rem;">
+<div class="section-block active" id="s-frais">
+  <div class="section-title">🛡️ Frais déductibles, Immunités & Réductions</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📅</span><h3>Frais déductibles — Évolution récente critique</h3></div>
+    <table>
+      <thead><tr><th>Période</th><th>Régime</th><th>Condition</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Jusqu'à EI 2025</td>
+          <td class="tg"><strong>Intérêts déductibles</strong> des revenus immobiliers (Art. 14 CIR)</td>
+          <td>Lien de causalité <strong>direct</strong> avec acquisition/conservation de l'immeuble. Biens non affectés à usage pro.</td>
+        </tr>
+        <tr>
+          <td class="ta"><strong>À partir EI 2026</strong></td>
+          <td class="ta"><strong>Suppression</strong> de la déduction (loi 18 déc. 2025)</td>
+          <td>Vaut pour <strong>dettes nouvelles ET en cours</strong> — mesure rétroactive controversée</td>
+        </tr>
+        <tr>
+          <td>Toujours valable</td>
+          <td class="tg">Intérêts déductibles à l'<strong>ISOC</strong> pour sociétés</td>
+          <td>Avantage comparatif de détenir des immeubles en société depuis 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Réforme majeure EI 2026 :</strong> La suppression de la déduction s'applique même aux emprunts déjà contractés. Lien avec Cours 1 (réformes Arizona). Pas de règles transitoires → frustration contribuables. Cela peut avantager la détention en société vs personne physique.</div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🛡️</span><h3>Immunités du RC — Exonérations d'IPP</h3></div>
+    <table>
+      <thead><tr><th>Immunité</th><th>Conditions clés</th><th>PrImmo ?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Habitation propre</strong> (Art. 12 §3)</td>
+          <td>Bien occupé comme résidence. Si plusieurs biens → domicile fiscal = habitation propre. BE ou EEE.</td>
+          <td class="ta">Reste dû</td>
+        </tr>
+        <tr>
+          <td><strong>Affectation professionnelle</strong> (Art. 37)</td>
+          <td>Propriétaire utilise le bien pour son activité pro, sans déduire de loyer</td>
+          <td class="ta">Reste dû</td>
+        </tr>
+        <tr>
+          <td><strong>Bail de carrière</strong> (Art. 12 §2)</td>
+          <td>Durée min. 27 ans (jusqu'aux 65 ans du preneur). BE ou EEE.</td>
+          <td class="ta">Reste dû</td>
+        </tr>
+        <tr>
+          <td><strong>Bail à ferme</strong> (Art. 12 §2)</td>
+          <td>Terrain + 1ère période min. 18 ans à des fins agricoles</td>
+          <td class="ta">Reste dû</td>
+        </tr>
+        <tr>
+          <td><strong>Culte/enseignement/bienfaisance</strong> (Art. 12 §1)</td>
+          <td>Sans but de lucre (apprécié selon affectation, pas qualité de l'occupant)</td>
+          <td class="tg">Réduit</td>
+        </tr>
+        <tr>
+          <td><strong>État étranger</strong> (Art. 231 §1)</td>
+          <td>Mission diplomatique ou institution culturelle non lucrative. Sous condition de réciprocité.</td>
+          <td class="tg">Exonéré</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>📉</span><h3>Réduction pour improductivité (Art. 15 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Condition</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bien bâti, non meublé</strong></td><td>Inoccupé ET improductif</td></tr>
+        <tr><td><strong>Durée minimale</strong></td><td>90 jours au cours de l'année (180 jours en Région wallonne)</td></tr>
+        <tr><td><strong>Caractère involontaire</strong></td><td>Preuve à charge du propriétaire. Exclut : travaux de rénovation, chômage locatif par négligence</td></tr>
+        <tr><td><strong>Réduction accordée</strong></td><td>Proportionnelle à la durée et l'importance de l'improductivité</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🏆</span><h3>Avantages IPP vs ISOC pour les revenus immobiliers</h3></div>
+    <table>
+      <thead><tr><th>Aspect</th><th>Personne physique (IPP)</th><th>Société (ISOC)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Base imposable (usage privé)</td>
+          <td class="tg">RC (valeur 1975 indexée) — très faible</td>
+          <td class="ta">Loyer réel ou valeur de marché</td>
+        </tr>
+        <tr>
+          <td>Frais d'entretien (location pro)</td>
+          <td class="tg">Forfait 40 % (sans justification)</td>
+          <td class="ta">Uniquement frais réels prouvés</td>
+        </tr>
+        <tr>
+          <td>Plus-values (patrimoine privé)</td>
+          <td class="tg">Exonérées (sauf cas art. 90 CIR)</td>
+          <td class="ta">Imposables à l'ISOC</td>
+        </tr>
+        <tr>
+          <td>Intérêts emprunt (depuis 2026)</td>
+          <td class="ta">Plus déductibles à l'IPP</td>
+          <td class="tg">Toujours déductibles à l'ISOC</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 6. QUESTIONS EXAMEN ===== -->
+<hr style="border:none;border-top:2px solid #d4c9b0;margin:2rem 1.5rem;">
+<div class="section-block active" id="s-exam">
+  <div class="section-title">🎯 Questions types d'examen</div>
+
+  <div class="tip">💡 Clique sur <strong>"Révéler la réponse"</strong> pour t'auto-évaluer. Ces questions couvrent les formats vrai/faux, QCM, QO et cas pratiques mentionnés dans ton examen.</div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1rem 0 0.5rem">— Vrai / Faux —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un propriétaire qui habite son propre appartement n'est soumis à aucun impôt sur ce bien.</div>
+    <div class="exam-a show" id="a1"><strong>FAUX.</strong> Le revenu de l'habitation propre est exonéré d'IPP (Art. 12 §3 CIR), mais le <strong>précompte immobilier (PrImmo) reste dû</strong>. Il y a donc quand même un impôt à payer (impôt régional), même si l'IPP est nul sur ce bien.</div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a1', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Le PrImmo est une avance sur l'IPP : si vous avez payé le PrImmo, vous pouvez le déduire de votre IPP final.</div>
+    <div class="exam-a show" id="a2"><strong>FAUX.</strong> Contrairement aux autres précomptes (mobilier, professionnel), le PrImmo <strong>n'est ni imputable ni remboursable</strong> sur l'IPP. C'est un impôt régional autonome qui coexiste avec l'IPP fédéral — d'où la double imposition des revenus immobiliers.</div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a2', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Si un locataire utilise son appartement à des fins professionnelles à l'insu du bailleur, ce dernier sera quand même imposé sur le loyer réel.</div>
+    <div class="exam-a show" id="a3"><strong>VRAI en principe — mais nuancé.</strong> L'affectation professionnelle par le locataire déclenche l'imposition sur le loyer réel net dans le chef du propriétaire. Cependant, la Cour constitutionnelle (27/05/2008) a jugé qu'une taxation rétroactive du propriétaire sur le loyer réel portait atteinte au principe de prévisibilité. La jurisprudence est abondante et la taxation réelle peut être contestée.</div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a3', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un immeuble détenu à l'étranger dans un pays avec CPDI est totalement neutre fiscalement en Belgique.</div>
+    <div class="exam-a show" id="a4"><strong>FAUX.</strong> Il est bien exonéré d'IPP en Belgique, mais la <strong>réserve de progressivité</strong> (Art. 155 CIR) s'applique : le revenu étranger est pris en compte pour calculer le taux d'imposition applicable aux autres revenus belges. Donc il augmente indirectement l'impôt sur les revenus belges.</div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a4', this)">Révéler la réponse</button>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Questions ouvertes —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Expliquez pourquoi le système de taxation des revenus immobiliers est avantageux pour les personnes physiques par rapport aux sociétés. Donnez 3 arguments.</div>
+    <div class="exam-a show" id="a5">
+      <strong>1. Base imposable forfaitaire (RC)</strong><br>
+      Propriétaire occupant ou bailleur privé → imposé sur le RC (valeurs 1975 indexées), bien inférieur aux loyers réels actuels. Une société serait imposée sur la valeur de marché réelle.<br><br>
+      <strong>2. Forfait charges 40 % sans justification</strong><br>
+      Pour les locations professionnelles, le propriétaire peut déduire 40 % du loyer brut comme frais d'entretien sans devoir prouver ces frais. Une société ne peut déduire que les frais réellement supportés et justifiés.<br><br>
+      <strong>3. Plus-values exonérées</strong><br>
+      La plus-value sur immeuble détenu en patrimoine privé est en principe exonérée (sauf cas limitatifs art. 90 CIR). Pour une société, toute plus-value est imposable à l'ISOC.<br><br>
+      <strong>Nuance depuis 2026 :</strong> La suppression de la déduction des intérêts à l'IPP réduit cet avantage et peut désormais rendre la détention en société plus avantageuse pour les biens à financement.
+    </div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a5', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Quelle est la différence entre revalorisation et indexation du RC ? Pourquoi cette distinction est-elle importante dans le calcul des revenus immobiliers ?</div>
+    <div class="exam-a show" id="a6">
+      <strong>Indexation :</strong> Coefficient appliqué chaque année pour adapter le RC à l'évolution des prix à la consommation. Utilisé pour calculer la <strong>base imposable à l'IPP</strong> (RC indexé, éventuellement majoré de 40 %).<br><br>
+      <strong>Revalorisation :</strong> Coefficient déterminé par arrêté royal, distinct de l'indexation, qui sert à calculer deux plafonds spécifiques :<br>
+      → Le plafond du forfait de 40 % (max = 2/3 du RC revalorisé)<br>
+      → Le seuil de requalification des loyers excessifs (5/3 du RC revalorisé)<br><br>
+      <strong>Importance pratique :</strong> Confondre les deux entraîne une erreur de calcul dans les cas pratiques. Le coefficient de revalorisation est beaucoup plus élevé (ex. 4,57) et sert à limiter les abus fiscaux (loyers gonflés entre dirigeant et société).
+    </div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a6', this)">Révéler la réponse</button>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Cas pratiques —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique</div>
+    <div class="exam-q">❓ Paul est propriétaire d'une maison en Belgique avec un RC non indexé de 3.000 €. Il la loue 2.000 €/mois à Jean, qui l'utilise exclusivement comme habitation privée. Quelle est la base imposable à l'IPP pour Paul ?</div>
+    <div class="exam-a show" id="a7">
+      <strong>Situation :</strong> Location à personne physique, usage exclusivement privé → Art. 7 §1er, 2°a CIR.<br><br>
+      <strong>Règle :</strong> Base = RC indexé majoré de 40 %, peu importe le loyer réel.<br><br>
+      <strong>Calcul :</strong><br>
+      RC indexé = 3.000 × 1,8492 = <strong>5.547,60 €</strong><br>
+      + 40 % = 5.547,60 × 1,4 = <strong>7.766,64 €</strong><br><br>
+      <strong>Conclusion :</strong> Paul est imposé sur <strong>7.766,64 €</strong> même si son loyer annuel réel est de 24.000 € (2.000 × 12). C'est un avantage considérable du système belge pour les bailleurs privés.
+    </div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a7', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique</div>
+    <div class="exam-q">❓ Marc est administrateur de SA Acme. Il loue à SA Acme un immeuble dont le RC non indexé est de 1.500 €, pour un loyer mensuel de 2.000 €. Calculez le revenu immobilier imposable et identifiez l'éventuelle requalification. (Coefficient revalorisation = 4,57)</div>
+    <div class="exam-a show" id="a8">
+      <strong>Étape 1 — Vérification requalification (Art. 32 al.2, 3° CIR)</strong><br>
+      Seuil = 5/3 × RC × coef. = 5/3 × 1.500 × 4,57 = <strong>11.425 €</strong><br>
+      Loyer annuel = 2.000 × 12 = <strong>24.000 €</strong><br>
+      Excédent requalifié en revenus professionnels = 24.000 – 11.425 = <strong>12.575 €</strong><br><br>
+      <strong>Étape 2 — Revenus immobiliers</strong><br>
+      Base = 11.425 €<br>
+      – Forfait 40 % charges = 11.425 × 40 % = 4.570 €<br>
+      Vérification plafond 2/3 RC revalorisé = 2/3 × 1.500 × 4,57 = 4.570 € ✓<br>
+      Revenu immobilier net = 11.425 – 4.570 = <strong>6.855 €</strong><br><br>
+      <strong>Résumé :</strong> 6.855 € en revenus immobiliers + 12.575 € en revenus professionnels = 24.000 € imposés en tout.
+    </div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a8', this)">Révéler la réponse</button>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Lien Cours 1 → Cours 2</div>
+    <div class="exam-q">❓ Sophie est résidente fiscale belge (vue au Cours 1). Elle possède un appartement à Paris (CPDI Belgique-France). Elle y vit en semaine pour son travail, mais rentre à Bruxelles chaque week-end où vit sa famille. (a) Reste-t-elle résidente belge ? (b) Comment son appartement parisien est-il traité fiscalement ?</div>
+    <div class="exam-a show" id="a9">
+      <strong>(a) Résidence fiscale :</strong><br>
+      Oui, Sophie reste très probablement résidente belge. CPDI → tie-breaker : foyer permanent dans les deux pays (Paris + Bruxelles). Centre des intérêts vitaux → famille à Bruxelles, finances en Belgique = <strong>résidence fiscale belge</strong>. Le travail en France est un indice insuffisant pour basculer si la famille reste en Belgique (jurisprudence constante).<br><br>
+      <strong>(b) Traitement fiscal de l'appartement parisien :</strong><br>
+      → Depuis EI 2022 : le bien étranger reçoit un RC attribué par le SPF Finances.<br>
+      → CPDI Belgique-France → le revenu immobilier est <strong>exonéré d'IPP belge</strong>.<br>
+      → Mais <strong>réserve de progressivité</strong> (Art. 155 CIR) : le RC de l'appartement parisien est ajouté aux autres revenus belges pour calculer le taux d'imposition applicable.<br>
+      → Pas de PrImmo belge sur ce bien.
+    </div>
+    <button class="reveal-btn" style="display:none" onclick="toggle('a9', this)">Révéler la réponse</button>
+  </div>
+
+  <div style="margin-top:1.2rem">
+    <div class="hl">
+      <strong>🎯 Checklist pour l'examen — Revenus immobiliers :</strong><br><br>
+      ✅ Identifier la situation (bâti/non bâti, loué/non loué, qualité locataire, affectation)<br>
+      ✅ Appliquer le bon article (Art. 7 CIR — chaque sous-cas)<br>
+      ✅ Vérifier la requalification si dirigeant d'entreprise + location à sa société<br>
+      ✅ Calculer le forfait de charges 40 % et vérifier le plafond (2/3 RC revalorisé)<br>
+      ✅ Distinguer RC indexé vs RC revalorisé<br>
+      ✅ Vérifier si habitation propre → exonération IPP (mais PrImmo reste dû)<br>
+      ✅ Pour biens étrangers : CPDI → exonéré mais réserve de progressivité<br>
+      ✅ Rappeler la double imposition PrImmo + IPP et son caractère non imputable
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer>DROIS3001 · Patrice Delacroix · PwC Legal · 2025–2026 — Cours 2 : Revenus Immobiliers</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggle(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  btn.textContent = el.classList.contains('show') ? 'Masquer la réponse' : 'Révéler la réponse';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit Fiscal — Cours 3 : Revenus Mobiliers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #ede6d6;
+  --card: #ffffff;
+  --accent: #c0392b;
+  --accent2: #e67e22;
+  --accent3: #27ae60;
+  --accent4: #2980b9;
+  --text: #1a1208;
+  --muted: #7a6e5f;
+  --border: #d4c9b0;
+  --dark: #2c1810;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  background: var(--dark);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: #f5f0e8; font-style: italic; }
+.course-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #7a6e5f; background: rgba(255,255,255,0.08); padding: 0.3rem 0.7rem; border-radius: 20px; }
+
+.hero {
+  background: var(--dark);
+  padding: 2.5rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); color: #f5f0e8; line-height: 1.1; margin-bottom: 0.5rem; }
+.hero h1 em { color: var(--accent2); font-style: italic; }
+.hero-sub { color: #7a6e5f; font-size: 0.85rem; font-weight: 300; }
+
+.link-banner {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  margin: 1.5rem 2rem;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.78rem;
+  color: white;
+  font-weight: 500;
+}
+.link-banner .icon { font-size: 1.2rem; }
+
+.main { padding: 0 1.5rem 4rem; }
+
+.section-block { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.3rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--c, var(--accent)); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+.card-icon { font-size: 1.5rem; }
+.badge { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 8px; font-weight: 600; background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); color: var(--c, var(--accent)); }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.25; color: var(--dark); }
+.card p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+.card strong { color: var(--dark); }
+
+.ilist { list-style: none; margin-top: 0.6rem; }
+.ilist li { display: flex; gap: 0.55rem; font-size: 0.78rem; padding: 0.4rem 0; border-bottom: 1px solid #f0ece3; line-height: 1.5; color: var(--text); }
+.ilist li:last-child { border-bottom: none; }
+.ilist li::before { content: '›'; color: var(--c, var(--accent)); font-weight: 700; flex-shrink: 0; }
+
+.tcard { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+.tcard-head { padding: 1rem 1.3rem; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.7rem; }
+.tcard-head h3 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+th { background: var(--surface); color: var(--muted); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.55rem 1rem; text-align: left; font-weight: 600; }
+td { padding: 0.65rem 1rem; border-bottom: 1px solid #f0ece3; color: var(--text); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #faf8f3; }
+.ta { color: var(--accent); font-weight: 600; }
+.tg { color: var(--accent3); font-weight: 600; }
+.tb { color: var(--accent4); font-weight: 600; }
+.to { color: var(--accent2); font-weight: 600; }
+
+.hl { background: #fef9f0; border: 1.5px solid #f0c07a; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.78rem; line-height: 1.65; margin-bottom: 0.8rem; color: var(--text); }
+.hl strong { color: var(--accent2); }
+.warn { background: #fff5f5; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.warn strong { color: var(--accent); }
+.tip { background: #f0faf4; border-left: 3px solid var(--accent3); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.tip strong { color: var(--accent3); }
+.info { background: #f0f6ff; border-left: 3px solid var(--accent4); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.info strong { color: var(--accent4); }
+
+.exam-box { background: var(--dark); border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 0.9rem; }
+.exam-box .exam-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+.exam-box .exam-q { font-size: 0.82rem; color: #f5f0e8; line-height: 1.6; margin-bottom: 0.6rem; }
+.exam-box .exam-a { font-size: 0.78rem; color: #b0a898; line-height: 1.6; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.1); display: none; }
+.exam-box .exam-a.show { display: block; }
+.reveal-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #b0a898; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; transition: all 0.2s; }
+.reveal-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+.formula { background: #1a1208; color: #f5f0e8; border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 0.8rem; line-height: 1.8; margin-bottom: 0.8rem; font-family: 'IBM Plex Sans', monospace; }
+.formula .fline { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 0; }
+.formula .fline.total { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.5rem; margin-top: 0.3rem; font-weight: 600; color: var(--accent2); }
+.formula .flabel { color: #b0a898; }
+.formula .fval { color: var(--accent2); font-weight: 600; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+.stat { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.9rem 0.7rem; text-align: center; }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 0.25rem; }
+.stat-l { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+footer { background: var(--dark); padding: 1.5rem 2rem; text-align: center; font-size: 0.68rem; color: #7a6e5f; }
+
+hr.sep { border: none; border-top: 2px solid #d4c9b0; margin: 2rem 0; }
+
+@media (max-width: 600px) {
+  .hero, header { padding-left: 1rem; padding-right: 1rem; }
+  .main { padding-left: 1rem; padding-right: 1rem; }
+  .link-banner { margin: 1rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .reveal-btn { display: none; }
+  .exam-a { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Droit Fiscal — Cours 3</div>
+  <span class="course-tag">DROIS3001 · 2025–2026</span>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Fiches de révision complètes</div>
+  <h1>Revenus<br><em>Mobiliers</em></h1>
+  <p class="hero-sub">Art. 17 CIR · Précompte mobilier · Dividendes · VVPRbis · Réserve de liquidation</p>
+</div>
+
+<div class="link-banner">
+  <span class="icon">🔗</span>
+  <span><strong>Lien Cours 1 &amp; 2 :</strong> Les revenus mobiliers = 2ème catégorie de revenus (Art. 6 CIR). Contrairement aux revenus immobiliers (cours 2), ils sont imposés <strong>distinctement</strong> via le précompte mobilier libératoire — sauf exceptions où globalisation possible.</span>
+</div>
+
+<div class="main">
+
+<!-- ===== 1. GÉNÉRALITÉS ===== -->
+<div class="section-block" id="s-base">
+  <div class="section-title">📐 Définitions & Base imposable</div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">30%</div><div class="stat-l">Taux PM standard</div></div>
+    <div class="stat"><div class="stat-n">15%</div><div class="stat-l">Taux PM réduit</div></div>
+    <div class="stat"><div class="stat-n">980€</div><div class="stat-l">Exo. livrets épargne</div></div>
+    <div class="stat"><div class="stat-n" style="font-size:1.1rem">75 360€</div><div class="stat-l">Plafond droits auteur</div></div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Art. 17 CIR — Catégories limitatives de revenus mobiliers</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Catégorie</th><th>Exemples</th><th>PM ?</th></tr></thead>
+      <tbody>
+        <tr><td class="ta">1</td><td><strong>Dividendes</strong></td><td>Distribution de bénéfices, boni de liquidation</td><td class="ta">30 % (général)</td></tr>
+        <tr><td class="tb">2</td><td><strong>Intérêts</strong></td><td>Obligations, dépôts, prêts</td><td class="ta">30 % / 15 % épargne</td></tr>
+        <tr><td class="tg">3</td><td><strong>Location / concession biens mobiliers</strong></td><td>Location d'équipement, de droits</td><td class="tg">PM ou imposition distincte</td></tr>
+        <tr><td class="to">4</td><td><strong>Droits d'auteur &amp; droits voisins</strong></td><td>Redevances, licences d'œuvres</td><td class="to">15 % (tranche ≤ 75.360 €)</td></tr>
+        <tr><td class="tb">5</td><td><strong>Rentes viagères/temporaires</strong></td><td>À titre onéreux, à charge de sociétés</td><td class="tb">Imposition distincte</td></tr>
+        <tr><td class="tg">6</td><td><strong>Carried interest</strong> (NEW)</td><td>Intéressements aux plus-values</td><td class="tg">25 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Caractère limitatif :</strong> L'art. 17 CIR énumère les catégories de manière <strong>limitative</strong> — contrairement au Code civil qui vise "tous" les revenus mobiliers. Les plus-values sur titres mobiliers ne sont en principe <strong>pas imposables</strong> comme revenus mobiliers (sauf exceptions : fonds d'investissement obligataires, art. 19bis CIR).</div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚙️</div><span class="badge">Condition</span></div>
+      <h3>Engagement d'un bien meuble</h3>
+      <p>Condition sine qua non : une convention qui procure au débiteur le droit d'utiliser / jouir d'un bien meuble contre paiement d'un prix.</p>
+      <ul class="ilist">
+        <li><strong>Exclus :</strong> intérêts judiciaires ou moratoires (caractère indemnitaire, pas de placement)</li>
+        <li>Pas besoin que le revenu soit perçu en Belgique</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">💼</div><span class="badge" style="--c: var(--accent4)">Art. 37 CIR</span></div>
+      <h3>Affectation à une activité professionnelle</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Avoirs mobiliers affectés à l'exercice pro → revenus <strong>requalifiés en revenus professionnels</strong> (IPP)</li>
+        <li>Conservent leur nature mobilière pour le <strong>précompte</strong></li>
+        <li>Dispense déclaration art. 313 CIR <strong>non applicable</strong></li>
+        <li>Exception droits d'auteur : requalification si > 37.500 € (indexé EI 2026 = 75.360 €)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">🧮</div><span class="badge" style="--c: var(--accent3)">Art. 22 CIR</span></div>
+      <h3>Revenu net imposable</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Revenu net = montant encaissé <strong>+ PM</strong> − frais d'encaissement/garde</li>
+        <li>⚠️ Le PM est <strong>inclus</strong> dans la base imposable</li>
+        <li>En principe : <strong>aucun frais déductible</strong> (intérêts de dettes non déductibles)</li>
+        <li>Exception : location meubles + droits intellectuels → forfait ou frais réels</li>
+        <li>Droits d'auteur : forfait <strong>50 % ≤ 10.000 €</strong>, 25 % de 10.000 à 20.000 €, 15 % au-delà</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Formule revenu net (Art. 22 CIR) :</strong><br>
+    Revenu net imposable = montant encaissé + PM retenu − frais d'encaissement et de garde<br><br>
+    <strong>Important :</strong> Contrairement aux revenus professionnels, il n'y a en principe <strong>pas de frais déductibles</strong> des revenus mobiliers. Les intérêts d'emprunts contractés pour acquérir des titres ne sont <strong>pas déductibles</strong> (Art. 22 §2 CIR).
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 2. PRÉCOMPTE MOBILIER ===== -->
+<div class="section-block" id="s-pm">
+  <div class="section-title">🏛️ Le Précompte Mobilier (PM)</div>
+
+  <div class="info">ℹ️ <strong>PM libératoire (Art. 313 CIR) :</strong> La règle générale est que les revenus soumis au PM ne doivent plus être déclarés à l'IPP. Le PM est <strong>le seul impôt</strong> auquel ces revenus sont soumis. Mais il existe des exceptions importantes.</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Redevables du PM — Qui doit retenir et verser ?</h3></div>
+    <table>
+      <thead><tr><th>Redevable</th><th>Situation</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Débiteur belge du revenu</strong></td><td>Règle générale (Art. 261 CIR)</td><td>Banque sur intérêts, société sur dividendes, État sur bons d'État</td></tr>
+        <tr><td><strong>Intermédiaire belge</strong></td><td>Paiement de revenus d'origine étrangère (sauf si PM déjà retenu)</td><td>Banque belge qui paie des dividendes étrangers</td></tr>
+        <tr><td><strong>Bénéficiaire du revenu</strong></td><td>Art. 262 CIR — cas limitatifs</td><td>Essentiellement assujettis à l'IPM (ASBL, etc.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Revenus étrangers encaissés directement à l'étranger :</strong> Pas soumis au PM belge (pas de redevable possible — un débiteur étranger ne peut être contraint). Mais ils doivent <strong>obligatoirement être déclarés</strong> à l'IPP pour une imposition distincte au taux équivalent. La taxe communale additionnelle s'applique alors → contraire à la libre circulation des capitaux (arrêt Dijkman, CJUE 01/07/2010).</div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⏰</div><span class="badge">Exigibilité</span></div>
+      <h3>Quand le PM devient-il dû ? (Art. 267 CIR)</h3>
+      <ul class="ilist">
+        <li>Lors de <strong>l'attribution ou la mise en paiement</strong> du revenu (en espèces ou en nature)</li>
+        <li>Inscription au compte du bénéficiaire = attribution</li>
+        <li>Simple vote de l'AG d'un dividende ≠ attribution (nécessite décision du CA)</li>
+        <li>PM payable dans les <strong>15 jours</strong> de l'attribution (Art. 412 CIR)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📋</div><span class="badge" style="--c: var(--accent4)">Déclaration obligatoire</span></div>
+      <h3>Revenus qui DOIVENT être déclarés à l'IPP</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Revenus mobiliers <strong>étrangers encaissés directement</strong> à l'étranger</li>
+        <li><strong>Droits d'auteur</strong> et droits voisins</li>
+        <li>Revenus de location de biens mobiliers</li>
+        <li>Revenus compris dans des rentes viagères ou temporaires</li>
+        <li>Créances hypothécaires sur immeubles belges</li>
+        <li>Intérêts prêts <strong>crowdfunding PME débutantes</strong> excédant la limite</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">🔄</div><span class="badge" style="--c: var(--accent3)">Globalisation</span></div>
+      <h3>Quand opter pour la globalisation ?</h3>
+      <p style="margin-bottom:0.5rem">Le PM libératoire peut être "abandonné" au profit de la globalisation (optionnel).</p>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Avantageuse uniquement si revenus globaux <strong>≤ quotité exemptée</strong></li>
+        <li>Cas pratique : contribuable en pertes ou revenus totaux très faibles</li>
+        <li>PM alors <strong>imputable sur l'IPP</strong> + excédent remboursé par l'État</li>
+        <li>Cas assez rare en pratique</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Taux principaux du précompte mobilier</h3></div>
+    <table>
+      <thead><tr><th>Taux</th><th>Revenus visés</th><th>Base légale</th></tr></thead>
+      <tbody>
+        <tr><td class="ta">30 %</td><td>Taux standard depuis le 01/01/2017 — dividendes, intérêts, redevances…</td><td>Art. 269 CIR</td></tr>
+        <tr><td class="to">20 %</td><td>VVPRbis : dividende du 2ème exercice après apport (avant 01/01/2026)</td><td>Art. 269 §2 CIR</td></tr>
+        <tr><td class="to">20 %</td><td>Réserve de liquidation : distribution dans les 3 ans (avant 01/01/2026)</td><td>Art. 269 §1, 8° CIR</td></tr>
+        <tr><td class="tb">15 %</td><td>Intérêts livrets d'épargne (tranche > 980 €). La tranche ≤ 980 € est exonérée.</td><td>Art. 21, 5° CIR</td></tr>
+        <tr><td class="tb">15 %</td><td>Droits d'auteur sur 1ère tranche de 75.360 €</td><td>Art. 269 §1, 2°bis CIR</td></tr>
+        <tr><td class="tb">15 %</td><td>VVPRbis : dividende à partir du 3ème exercice après apport</td><td>Art. 269 §2 CIR</td></tr>
+        <tr><td class="tg">6,5 %</td><td>Réserve de liquidation : distribution entre 3 et 5 ans</td><td>Art. 269 §1, 8° CIR</td></tr>
+        <tr><td class="tg">5 %</td><td>Réserve de liquidation (avant 01/01/2026) : distribution après 5 ans</td><td>Art. 269 §1, 8° CIR</td></tr>
+        <tr><td class="tg">0 %</td><td>Réserve de liquidation : distribution lors de la liquidation de la société</td><td>Art. 269 §1, 8° CIR</td></tr>
+        <tr><td class="tg">0 %</td><td>Nombreuses exonérations (art. 264–266 CIR, art. 105–119 AR/CIR)</td><td>Art. 264 CIR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>⚙️</span><h3>PM supporté à la décharge du bénéficiaire — Brutage (Art. 268 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Situation</th><th>Règle</th></tr></thead>
+      <tbody>
+        <tr><td>Le débiteur paie le PM à la place du bénéficiaire</td><td>Le PM est ajouté au revenu → <strong>brutage</strong> obligatoire</td></tr>
+        <tr><td>Formule</td><td class="to">Revenu brut = revenu net / (1 − taux PM)</td></tr>
+        <tr><td>Exemple : dividende net 600 €, PM non retenu (taux 30 %)</td><td>Brut = 600 / 0,70 = <strong>857,14 €</strong> → PM = 857,14 × 30 % = <strong>257,14 €</strong> (au lieu de 180 €)</td></tr>
+        <tr><td>Déductibilité (Art. 53, 2° CIR)</td><td class="ta">Le supplément de revenu payé ne peut PAS être déduit comme frais professionnels</td></tr>
+        <tr><td>Exception</td><td>Sans importance pour les dividendes (non déductibles de toute façon). Important pour les intérêts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple globalisation — contribuable à faibles revenus</div>
+    <div class="fline"><span class="flabel">Dividendes belges bruts (PM 30 % retenu)</span><span class="fval">4.000 €</span></div>
+    <div class="fline"><span class="flabel">Intérêts épargne bruts (PM 15 % retenu)</span><span class="fval">3.000 €</span></div>
+    <div class="fline"><span class="flabel">Total revenus mobiliers imposables</span><span class="fval">7.000 €</span></div>
+    <div class="fline"><span class="flabel">– Exonération intérêts (Art. 21, 5°)</span><span class="fval">– 980 €</span></div>
+    <div class="fline"><span class="flabel">– Exonération dividendes (Art. 21, 14°)</span><span class="fval">– 800 €</span></div>
+    <div class="fline"><span class="flabel">Base imposable</span><span class="fval">5.220 €</span></div>
+    <div class="fline"><span class="flabel">Impôt de base (25 % 1ère tranche)</span><span class="fval">1.305 €</span></div>
+    <div class="fline"><span class="flabel">– Réduction sur quotité exemptée</span><span class="fval">– 1.305 €</span></div>
+    <div class="fline total"><span>IPP dû = 0 € → État rembourse PM total</span><span>1.650 €</span></div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 3. DIVIDENDES ===== -->
+<div class="section-block" id="s-div">
+  <div class="section-title">💰 Les Dividendes</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📖</span><h3>Définition fiscale très large — Art. 18 al. 1er, 1° CIR</h3></div>
+    <table>
+      <thead><tr><th>Critère</th><th>Contenu</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Définition</strong></td><td>"Tous les avantages attribués par une société aux <strong>actions, parts et parts bénéficiaires</strong>, quelle que soit leur dénomination, obtenus à quelque titre et sous quelque forme que ce soit"</td></tr>
+        <tr><td><strong>Critère principal</strong></td><td>La <strong>cause du paiement = qualité d'actionnaire</strong>. Peu importe la dénomination : "dividende ordinaire", "super-dividende", "dividende intercalaire"…</td></tr>
+        <tr><td><strong>Forme</strong></td><td>En espèces <strong>ou en nature</strong></td></tr>
+        <tr><td><strong>Société</strong></td><td>Belge ou étrangère, société de capitaux ou de personnes — sans distinction</td></tr>
+        <tr><td><strong>Licéité</strong></td><td>Peu importe si licite ou non. Le droit fiscal se fonde sur des réalités. Un dividende illicite est imposable s'il enrichit l'actionnaire.</td></tr>
+        <tr><td><strong>Exception</strong></td><td>Paiement à un actionnaire pour une autre cause (prêt, rémunération) ≠ dividende</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚖️</div><span class="badge">Double imposition</span></div>
+      <h3>IPP + ISOC — Double imposition économique</h3>
+      <ul class="ilist">
+        <li><strong>1ère taxation (ISOC) :</strong> Les dividendes font partie des bénéfices imposables de la société (non déductibles, ≠ intérêts)</li>
+        <li><strong>2ème taxation (IPP) :</strong> PM sur le dividende reçu par l'actionnaire personne physique</li>
+        <li>Exemple sur 200.000 € : ISOC 25 % = 50.000 € → dividende net 150.000 € → PM 30 % = 45.000 € → taux effectif = <strong>47,5 %</strong></li>
+        <li>Cela explique l'intérêt fiscal de l'endettement (intérêts déductibles)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📈</div><span class="badge" style="--c: var(--accent4)">Attribution d'actions</span></div>
+      <h3>Attribution d'actions — Imposable ou non ?</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li><span class="ta">✗</span> <strong>Non imposable :</strong> Attribution d'actions en cas d'incorporation de réserves au capital → pas d'enrichissement (valeur totale identique avant/après)</li>
+        <li><span class="tg">✓</span> <strong>Imposable :</strong> Attribution d'actions d'une filiale (spin-off) = dividende en nature → valeur vénale à la date d'attribution</li>
+        <li>Titres cotés : valeur ≥ valeur boursière</li>
+        <li>Titres non cotés : contribuable déclare valeur vénale (contrôle admin)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">🔄</div><span class="badge" style="--c: var(--accent2)">Remboursement capital</span></div>
+      <h3>Remboursement de capital — Règle proportionnelle</h3>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li><strong>Principe :</strong> tout remboursement de capital = dividende imposable (Art. 18, 2° CIR)</li>
+        <li><strong>Exception :</strong> remboursement de <em>capital libéré</em> conforme au CSA = exonéré</li>
+        <li><strong>Règle proportionnelle</strong> si coexistence capital libéré + réserves</li>
+      </ul>
+      <div style="background:#fef9f0;border-radius:8px;padding:0.6rem;margin-top:0.6rem;font-size:0.74rem">
+        Part non imposable = Réduction × (capital libéré / total fonds propres)<br>
+        Part imposable (dividende) = Réduction × (réserves / total fonds propres)
+      </div>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🔀</span><h3>Assimilation d'intérêts en dividendes — Art. 18, 4° CIR</h3></div>
+    <table>
+      <thead><tr><th>Critère</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Qui est visé ?</strong></td><td>Avances consenties par des <strong>dirigeants 1ère catégorie</strong> (art. 32, al.1, 1°) : administrateurs, gérants, liquidateurs. <span class="ta">PAS les CEO/CFO (2ème catégorie).</span></td></tr>
+        <tr><td><strong>Entre deux sociétés belges ?</strong></td><td class="ta">Règle inapplicable</td></tr>
+        <tr><td><strong>Limite 1 — Taux excessif</strong></td><td>Taux d'intérêt > taux de marché normal → excédent requalifié en dividende</td></tr>
+        <tr><td><strong>Limite 2 — Sous-capitalisation (ratio 1/1)</strong></td><td>Avances totales > réserves taxées début PI + capital libéré fin PI → excédent requalifié</td></tr>
+        <tr><td><strong>Portée</strong></td><td>Seule la partie <strong>dépassant</strong> l'une ou l'autre limite est requalifiée. En-deçà : intérêts déductibles + PM 30 %.</td></tr>
+        <tr><td><strong>Exception</strong></td><td>Obligations et autres titres émis par <strong>appel public à l'épargne</strong> → pas d'assimilation</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>💥</span><h3>Boni de liquidation &amp; Boni d'acquisition</h3></div>
+    <table>
+      <thead><tr><th>Concept</th><th>Définition</th><th>Traitement fiscal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Boni de liquidation</strong><br>(Art. 18, 2°ter CIR)</td>
+          <td>Différence entre sommes réparties aux actionnaires et capital effectivement apporté, lors de la liquidation de la société</td>
+          <td class="ta">Dividende → PM <strong>30 %</strong>. Avant 2014 : 10 %. Réserve de liquidation = mécanisme de compensation.</td>
+        </tr>
+        <tr>
+          <td><strong>Boni d'acquisition</strong><br>(Art. 186 CIR)</td>
+          <td>Excédent du prix d'acquisition d'actions propres sur la quote-part du capital libéré représentée par ces actions</td>
+          <td>Si non conforme CSA → <strong>PM 30 % immédiat</strong>. Si conforme → PM au moment du risque de déperdition (réduction de valeur, aliénation, annulation, dissolution)</td>
+        </tr>
+        <tr>
+          <td><strong>Partage partiel</strong><br>(Art. 187 CIR)</td>
+          <td>Associé exclu, démissionnaire ou décédé — sommes attribuées excédant sa quote-part de capital libéré</td>
+          <td class="ta">Dividende → PM <strong>30 %</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>👤</span><h3>Dividende ou rémunération ? — Associé actif (Art. 32 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Situation</th><th>Qualification</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Associé non actif</strong></td><td class="to">Tout ce qu'il reçoit = <strong>dividende</strong></td></tr>
+        <tr><td><strong>Associé dirigeant d'entreprise</strong> avec clé de répartition</td><td class="tb">Ventilation selon la clé (partie dividende + partie rémunération pro)</td></tr>
+        <tr><td><strong>Associé dirigeant sans clé de répartition</strong></td><td class="ta">Principe d'attraction → tout = <strong>rémunération de dirigeant</strong> (revenus professionnels)</td></tr>
+        <tr><td><strong>Associé sous contrat de travail</strong></td><td class="tg">Rémunération de travailleur (revenus professionnels)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 4. VVPRBIS & RÉSERVE DE LIQUIDATION ===== -->
+<div class="section-block" id="s-regimes">
+  <div class="section-title">🚀 VVPRbis &amp; Réserve de liquidation</div>
+
+  <div class="hl">
+    <strong>Contexte :</strong> Depuis 2014, le taux du boni de liquidation est passé de 10 % à 30 %. Pour compenser, deux mécanismes permettent aux PME d'atteindre un taux effectif de <strong>15 % sur les dividendes</strong> : le régime VVPRbis et la réserve de liquidation. Suite à l'accord budgétaire du 24 novembre 2025, ces taux seront portés à <strong>18 %</strong> (projet de loi en attente).
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Réserve de liquidation — Art. 184quater CIR — Synthèse taux</h3></div>
+    <table>
+      <thead>
+        <tr><th>Date allocation réserve</th><th>Cotisation initiale</th><th>Distrib. &lt; 3 ans</th><th>Entre 3 et 5 ans</th><th>Après 5 ans</th><th>À la liquidation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Avant 01/01/2026</strong></td>
+          <td class="to">10 %</td>
+          <td class="ta">20 % → coût 27,27 %</td>
+          <td class="tg">6,5 % → coût 15 %</td>
+          <td class="tg">5 % → coût 13,64 %</td>
+          <td class="tg">0 % → coût 9,09 %</td>
+        </tr>
+        <tr>
+          <td><strong>À partir 01/01/2026</strong></td>
+          <td class="to">10 %</td>
+          <td class="ta">30 % → coût 36,36 %</td>
+          <td class="tg">6,5 % → coût 15 %</td>
+          <td class="tg">6,5 % → coût 15 %</td>
+          <td class="tg">0 % → coût 9,09 %</td>
+        </tr>
+        <tr style="background:#fef9f0">
+          <td><strong>Modifications attendues (18 %)</strong></td>
+          <td class="to">10 %</td>
+          <td class="ta">20–30 % → coût 27–36 %</td>
+          <td colspan="2" class="ta">9,8 % → coût 18 %</td>
+          <td class="tg">0 % → coût 9,09 %</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">✅</div><span class="badge" style="--c: var(--accent3)">Conditions</span></div>
+      <h3>Conditions réserve de liquidation</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Réservée aux <strong>petites sociétés</strong> (Art. 1:24 CSA)</li>
+        <li>Alimentée par l'affectation du <strong>bénéfice comptable après impôt</strong></li>
+        <li>Comptabilisée dans un ou plusieurs <strong>comptes distincts du passif</strong></li>
+        <li>Ne peut servir de base à aucune rémunération ou attribution</li>
+        <li>Cotisation distincte de <strong>10 % due et non récupérable</strong></li>
+        <li>Règle FIFO : réserves les plus anciennes réputées distribuées en premier</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📈</div><span class="badge" style="--c: var(--accent4)">VVPRbis</span></div>
+      <h3>Régime VVPRbis — Art. 269 §2 CIR</h3>
+      <p style="margin-bottom:0.5rem">Apports en <strong>numéraire</strong> dans petites sociétés depuis le 01/07/2013 (actions nominatives).</p>
+      <table style="font-size:0.73rem;margin-top:0.5rem">
+        <tr><th>Apport</th><th>1er exo.</th><th>2ème exo.</th><th>3ème+ exo.</th></tr>
+        <tr><td>Avant 01/01/2026</td><td class="ta">30 %</td><td class="to">20 %</td><td class="tb">15 %</td></tr>
+        <tr><td>À partir 01/01/2026</td><td class="ta">30 %</td><td class="ta">30 %</td><td class="tb">15 %</td></tr>
+        <tr style="background:#fef9f0"><td>Modif. attendues</td><td class="ta">30 %</td><td class="to">20/30 %</td><td class="to">18 %</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚠️</div><span class="badge">Pièges</span></div>
+      <h3>Points critiques à retenir</h3>
+      <ul class="ilist">
+        <li>La cotisation de 10 % est due <strong>même si des pertes surviennent</strong> par la suite → déconseillée aux sociétés en difficulté</li>
+        <li>Condition d'intangibilité : si la réserve est imputée sur des pertes, elle <strong>perd son régime réduit</strong></li>
+        <li>Mesure anti-abus 2026 : le taux 0 % à la liquidation est exclu si l'activité est reprise par une autre société après liquidation</li>
+        <li>Impossibilité de constituer une réserve de liquidation si la société détient des droits dans un "carried interest"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple réserve de liquidation — Réserve constituée en 2020 (avant 01/01/2026)</div>
+    <div class="fline"><span class="flabel">Résultats à affecter (exercice 2020)</span><span class="fval">88.000 €</span></div>
+    <div class="fline"><span class="flabel">Montant max affectable à la réserve (calcul en dedans)</span><span class="fval">80.000 €</span></div>
+    <div class="fline"><span class="flabel">Cotisation distincte 10 % (payée avec l'ISOC)</span><span class="fval">8.000 €</span></div>
+    <div class="fline"><span class="flabel">Distribution en juin 2026 (après 5 ans → taux 5 %)</span><span class="fval">PM = 4.000 €</span></div>
+    <div class="fline total"><span>Dividende net perçu par l'actionnaire</span><span>76.000 €</span></div>
+    <div style="font-size:0.68rem;color:#7a6e5f;margin-top:0.6rem">Taux effectif d'imposition global = (8.000 + 4.000) / 88.000 = <strong>13,64 %</strong></div>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🔢</span><h3>Simulation — Dividende VVPRbis vs Rémunération dirigeant (hypothèse 18 %)</h3></div>
+    <table>
+      <thead><tr><th>Poste</th><th>Indépendant PP</th><th>Via ManCo (VVPRbis 18 %)</th></tr></thead>
+      <tbody>
+        <tr><td>Coût total pour la société</td><td>100.000 €</td><td>100.000 €</td></tr>
+        <tr><td>Rémunération brute perçue</td><td>100.000 €</td><td>50.000 €</td></tr>
+        <tr><td>Cotisations sociales (~27,5 %)</td><td class="ta">– 16.765 €</td><td class="ta">– 8.582 €</td></tr>
+        <tr><td>IPP (estimation)</td><td class="ta">– 33.283 €</td><td class="ta">– 12.205 €</td></tr>
+        <tr><td>Rémunération nette</td><td class="tg">49.952 €</td><td class="tg">29.213 €</td></tr>
+        <tr><td>Dividende brut (ManCo)</td><td>—</td><td>36.400 €</td></tr>
+        <tr><td>PM 18 % (VVPRbis)</td><td>—</td><td class="ta">– 6.552 €</td></tr>
+        <tr><td>Dividende net</td><td>—</td><td class="tg">29.848 €</td></tr>
+        <tr><td><strong>TOTAL NET</strong></td><td class="to"><strong>49.952 €</strong></td><td class="tg"><strong>59.061 €</strong></td></tr>
+        <tr><td>Ratio net/coût</td><td class="to">49,95 %</td><td class="tg">59,06 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 5. EXONÉRATIONS ===== -->
+<div class="section-block" id="s-exo">
+  <div class="section-title">🛡️ Exonérations &amp; Immunités</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Principales exonérations de PM — Art. 21 CIR &amp; Art. 264 CIR</h3></div>
+    <table>
+      <thead><tr><th>Exonération</th><th>Montant / Condition</th><th>Base légale</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Livrets d'épargne réglementés</strong></td><td>Première tranche de <strong>980 €</strong> par contribuable et par an. Au-delà : PM 15 %.</td><td>Art. 21, 5° CIR</td></tr>
+        <tr><td><strong>Première tranche de dividendes</strong></td><td><strong>512,50 €</strong> (812 € indexé EI 2023) par contribuable. Hors dividendes de fonds et constructions juridiques.</td><td>Art. 21, 14° CIR</td></tr>
+        <tr><td><strong>Boni de liquidation résultant d'une réserve de liquidation</strong></td><td>Exonéré lors de la liquidation (PM 0 %) — sous conditions art. 184quater CIR</td><td>Art. 21, 11° CIR</td></tr>
+        <tr><td><strong>Dividendes PRICAF privées</strong></td><td>Dans la mesure où ils proviennent de plus-values sur actions — sous conditions art. 106 §9 AR/CIR</td><td>Art. 106 §9 AR/CIR</td></tr>
+        <tr><td><strong>Dividendes en nature spin-off</strong></td><td>Attribution d'actions dans le cadre d'une scission partielle (spin-off)</td><td>Art. 264, al. 1, 4° CIR</td></tr>
+        <tr><td><strong>Rachat d'actions propres — sociétés cotées</strong></td><td>Exonéré de PM sur le boni d'acquisition</td><td>Art. 264, al. 1, 2°bis CIR</td></tr>
+        <tr><td><strong>Intérêts crowdfunding PME débutantes</strong></td><td>Première tranche de <strong>9.965 €</strong> d'intérêts, plateforme agréée, durée ≥ 4 ans, société ≤ 48 mois</td><td>Art. 21, 13° CIR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">✍️</div><span class="badge" style="--c: var(--accent3)">Droits d'auteur</span></div>
+      <h3>Régime fiscal des droits d'auteur</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Première tranche de <strong>75.360 €</strong> (indexé EI 2026) → PM 15 %</li>
+        <li>Forfait de frais déductibles : <strong>50 %</strong> sur 1ère tranche de 10.000 €, 25 % de 10.000 à 20.000 €, 15 % au-delà</li>
+        <li>Au-delà de 37.500 € (si ratio > 30 %) → requalification en revenus professionnels (Art. 37 CIR)</li>
+        <li>Obligation de déclarer à l'IPP (pas de PM libératoire automatique)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">🌍</div><span class="badge" style="--c: var(--accent4)">Revenus étrangers</span></div>
+      <h3>Revenus mobiliers étrangers encaissés à l'étranger</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Pas soumis au PM belge (impossible de contraindre un débiteur étranger)</li>
+        <li>Doivent être <strong>obligatoirement déclarés</strong> à l'IPP</li>
+        <li>Imposition distincte à un taux équivalent au PM</li>
+        <li>Taxe communale additionnelle s'applique <strong>sauf</strong> pour dividendes et intérêts non professionnels (Art. 466 CIR)</li>
+        <li>Arrêt Dijkman (CJUE, 1/7/2010) : taxe communale additionnelle sur revenus UE = restriction à la libre circulation des capitaux</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">🆚</div><span class="badge" style="--c: var(--accent2)">PM imputable</span></div>
+      <h3>PM imputable vs PM libératoire</h3>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li><strong>Libératoire :</strong> PM = seul impôt. Pas de déclaration requise. Ne peut pas être imputé ni remboursé.</li>
+        <li><strong>Imputable :</strong> Déclaration obligatoire à l'IPP. PM s'impute sur l'IPP. Excédent remboursable.</li>
+        <li>Le PM devient imputable uniquement en cas de <strong>globalisation volontaire</strong> (rare) ou si les revenus doivent être déclarés obligatoirement</li>
+        <li>≠ PrImmo : jamais imputable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Constructions juridiques (Art. 5/1 CIR) :</strong> Les revenus de constructions juridiques (fondations, trusts, structures étrangères opaques dont le fondateur est résident belge) sont en principe transparents fiscalement → imposés directement dans le chef du fondateur. L'exonération "technique" de l'Art. 21, 12° CIR évite la double imposition si les revenus ont déjà subi leur régime d'imposition.</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 6. QUESTIONS EXAMEN ===== -->
+<div class="section-block" id="s-exam">
+  <div class="section-title">🎯 Questions types d'examen</div>
+
+  <div class="tip">💡 Clique sur <strong>"Révéler la réponse"</strong> pour t'auto-évaluer. Ces questions couvrent les formats vrai/faux, QCM, QRM et questions ouvertes de l'examen DROIS3001.</div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1rem 0 0.5rem">— Vrai / Faux —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Le précompte mobilier est toujours libératoire : une fois retenu, les revenus mobiliers ne doivent jamais être mentionnés dans la déclaration à l'IPP.</div>
+    <button class="reveal-btn" onclick="toggle('a1', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a1"><strong>FAUX.</strong> Le PM libératoire est le principe général, mais il existe plusieurs cas de <strong>déclaration obligatoire</strong> : revenus étrangers encaissés directement à l'étranger, droits d'auteur, revenus de location de biens mobiliers, rentes viagères, créances hypothécaires, intérêts crowdfunding PME dépassant la limite. Pour ces revenus, la dispense de déclaration (Art. 313 CIR) ne s'applique pas.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un dividende distribué en violation des statuts sociaux ne peut pas être taxé fiscalement, car il est juridiquement nul.</div>
+    <button class="reveal-btn" onclick="toggle('a2', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a2"><strong>FAUX.</strong> Le droit fiscal <strong>se fonde sur des réalités</strong>, pas sur la licéité. Si un dividende représente un enrichissement effectif pour l'actionnaire, il peut être imposé même s'il est distribué en violation du droit des sociétés ou des statuts. La validité juridique de l'opération est sans importance pour la taxation.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Si une société incorpore ses réserves dans le capital et émet de nouvelles actions gratuites pour ses actionnaires, il s'agit d'un dividende imposable.</div>
+    <button class="reveal-btn" onclick="toggle('a3', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a3"><strong>FAUX.</strong> L'incorporation de réserves au capital et l'émission d'actions représentatives n'est <strong>pas une distribution de dividende</strong>. Il n'y a ni enrichissement de la société (les fonds propres totaux restent identiques) ni enrichissement des actionnaires (la valeur totale de leurs titres reste la même — plus d'actions mais valeur unitaire moindre). En revanche, l'attribution d'actions d'une filiale est, elle, bien assimilée à un dividende imposable.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ La règle de requalification des intérêts en dividendes (Art. 18, 4° CIR) s'applique aux avances consenties par un CEO ou CFO (dirigeants de 2ème catégorie) à leur société.</div>
+    <button class="reveal-btn" onclick="toggle('a4', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a4"><strong>FAUX.</strong> La requalification d'intérêts en dividendes ne vise que les personnes visées à l'<strong>Art. 32, al. 1er, 1° CIR</strong> (1ère catégorie de dirigeants) : administrateurs, gérants, liquidateurs et fonctions analogues. Les <strong>CEO, CFO et autres fonctions dirigeantes</strong> non statutaires (2ème catégorie) ne sont pas visés par cette requalification.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ La cotisation distincte de 10 % sur la réserve de liquidation peut être récupérée si la société enregistre des pertes après sa constitution.</div>
+    <button class="reveal-btn" onclick="toggle('a5', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a5"><strong>FAUX.</strong> La cotisation distincte de 10 % est <strong>définitivement due</strong> et non récupérable, quelle que soit l'évolution ultérieure des réserves ou de la situation financière de la société. C'est précisément pourquoi la constitution d'une réserve de liquidation est déconseillée aux sociétés qui anticipent des pertes importantes — elles paieraient une cotisation irréversible sans pouvoir en bénéficier.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Lors du calcul du revenu net imposable à l'IPP, le précompte mobilier retenu est déduit du montant encaissé.</div>
+    <button class="reveal-btn" onclick="toggle('a6', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a6"><strong>FAUX.</strong> C'est l'inverse ! Selon l'Art. 22 CIR, le revenu net s'entend du montant encaissé <strong>majoré</strong> du précompte mobilier. Le PM est donc <strong>inclus</strong> dans la base imposable, pas déduit. La logique est que la base imposable est le revenu <strong>avant impôt</strong> — le montant net encaissé est en réalité le revenu diminué du PM, donc pour obtenir le revenu brut imposable, on réintègre le PM.</div>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— QCM / QRM —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">QCM</div>
+    <div class="exam-q">❓ Un débiteur belge paie un dividende net de 700 € sans retenir le PM (taux 30 %). L'administration fiscale applique le mécanisme du "brutage" (Art. 268 CIR). Quel est le PM que le débiteur devra verser au Trésor ?<br><br>A) 180 € &nbsp;&nbsp; B) 210 € &nbsp;&nbsp; C) 257,14 € &nbsp;&nbsp; D) 300 €</div>
+    <button class="reveal-btn" onclick="toggle('a7', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a7"><strong>Réponse : D) 300 €</strong><br><br>Revenu brut = 700 / (1 − 0,30) = 700 / 0,70 = <strong>1.000 €</strong><br>PM = 1.000 × 30 % = <strong>300 €</strong><br><br>Le piège classique est de répondre 210 € (30 % × 700 €, sans brutage) ou 257,14 € (erreur de calcul fréquente). Le brutage augmente mécaniquement la base : on considère que le 700 € versé est le <em>net après PM</em>, donc le brut est 1.000 € et le PM est 300 €.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">QRM — plusieurs réponses possibles</div>
+    <div class="exam-q">❓ Parmi les affirmations suivantes relatives au régime de la réserve de liquidation, lesquelles sont CORRECTES ?<br><br>
+    A) Seules les petites sociétés peuvent constituer une réserve de liquidation.<br>
+    B) La cotisation distincte de 10 % est remboursable si des pertes surviennent.<br>
+    C) Les réserves les plus anciennes sont réputées distribuées en premier (FIFO).<br>
+    D) En cas de distribution lors de la liquidation de la société, le PM est de 0 %.<br>
+    E) Pour les réserves constituées avant le 01/01/2026, le taux PM après 5 ans est de 10 %.</div>
+    <button class="reveal-btn" onclick="toggle('a8', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a8"><strong>Réponses correctes : A, C, D</strong><br><br>
+    <strong>A) Vrai</strong> — Art. 184quater CIR : réservé aux petites sociétés (Art. 1:24 CSA).<br>
+    <strong>B) Faux</strong> — La cotisation est définitivement due, non récupérable.<br>
+    <strong>C) Vrai</strong> — Règle FIFO explicitement prévue à l'Art. 184quater CIR.<br>
+    <strong>D) Vrai</strong> — Taux 0 % lors de la liquidation (après paiement initial de 10 %). Taux effectif global = 9,09 %.<br>
+    <strong>E) Faux</strong> — Pour les réserves constituées avant 01/01/2026 et distribuées après 5 ans, le taux PM est de <strong>5 %</strong> (et non 10 %). Le coût fiscal total est alors de 13,64 %.</div>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Questions ouvertes —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Expliquez la différence entre le précompte mobilier "libératoire" et le précompte mobilier "imputable". Donnez un exemple de chaque situation.</div>
+    <button class="reveal-btn" onclick="toggle('a9', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a9">
+      <strong>PM libératoire :</strong><br>
+      C'est la règle générale (Art. 313 CIR). Le PM retenu constitue le <em>seul impôt</em> dû sur ce revenu. Le contribuable n'est pas tenu de le déclarer à l'IPP. Il ne peut pas être imputé ni remboursé.<br>
+      Exemple : dividendes d'origine belge soumis à PM 30 % → contribuable perçoit le net, PM versé au Trésor, fin de la taxation.<br><br>
+      <strong>PM imputable :</strong><br>
+      Dans certains cas, les revenus mobiliers doivent être déclarés à l'IPP (déclaration obligatoire ou globalisation volontaire). Le PM retenu s'impute alors sur l'IPP. Si l'IPP calculé est inférieur au PM, l'excédent est remboursé par l'État.<br>
+      Exemple : globalisation volontaire d'un contribuable à revenus très faibles (revenus globaux sous la quotité exemptée). Le PM de 1.650 € retenu est imputé sur un IPP de 0 € → l'État rembourse les 1.650 €.<br><br>
+      <strong>Distinction fondamentale :</strong> Ne pas confondre avec le PrImmo (cours 2), qui lui n'est <em>jamais</em> imputable ni remboursable sur l'IPP.
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Expliquez pourquoi la requalification d'intérêts en dividendes (Art. 18, 4° CIR) existe et quelles en sont les deux limites déclenchant cette requalification.</div>
+    <button class="reveal-btn" onclick="toggle('a10', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a10">
+      <strong>Raison d'être :</strong><br>
+      Sans cette règle, il serait facile de contourner l'imposition des dividendes en remplaçant les apports en capital par des prêts. Avantage double : (1) les intérêts sont déductibles de la base imposable ISOC (≠ dividendes), (2) historiquement le PM sur intérêts était plus faible que sur dividendes. La règle vise à préserver la base imposable de la société et l'équité fiscale.<br><br>
+      <strong>Limite 1 — Taux excessif (Art. 55 CIR) :</strong><br>
+      Si le taux d'intérêt convenu dépasse un taux de marché normal compte tenu de la situation financière du débiteur et de la durée du prêt → l'excédent de taux est requalifié en dividende.<br><br>
+      <strong>Limite 2 — Sous-capitalisation (ratio 1/1) :</strong><br>
+      Si le montant total des avances productives d'intérêts dépasse la somme des réserves taxées au début de la période imposable + capital libéré à la fin → la partie excédentaire est requalifiée en dividende.<br><br>
+      Dans les deux cas, <strong>seule la partie excédentaire</strong> est requalifiée. La partie en-deçà des limites reste un intérêt déductible soumis au PM 30 %.
+    </div>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Cas pratique —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique</div>
+    <div class="exam-q">❓ Sophie (résidente belge, célibataire) perçoit en 2025 les revenus suivants :<br><br>
+    • 5.000 € de dividendes d'une société belge cotée (PM 30 % retenu par la banque)<br>
+    • 1.500 € d'intérêts sur son livret d'épargne réglementé (banque belge)<br>
+    • 3.000 € de droits d'auteur pour un roman publié (PM 15 % retenu)<br><br>
+    (1) Quels revenus Sophie doit-elle déclarer à l'IPP ?<br>
+    (2) Calculez le revenu net imposable des droits d'auteur.<br>
+    (3) Sophie a-t-elle intérêt à globaliser ses dividendes ? (quotité exemptée = 10.000 €)</div>
+    <button class="reveal-btn" onclick="toggle('a11', this)">Révéler la réponse</button>
+    <div class="exam-a" id="a11">
+      <strong>(1) Quels revenus déclarer ?</strong><br>
+      → <strong>Dividendes :</strong> PM libératoire retenu → dispense de déclaration (Art. 313 CIR). Pas obligatoire mais possible si globalisation avantageuse.<br>
+      → <strong>Livret d'épargne :</strong> Tranche ≤ 980 € exonérée. Tranche 980–1.500 € (520 €) soumise au PM 15 % — PM libératoire → pas de déclaration obligatoire.<br>
+      → <strong>Droits d'auteur :</strong> <strong>Déclaration obligatoire</strong> (Art. 313, 4° CIR). Imposition distincte à 15 %.<br><br>
+
+      <strong>(2) Revenu net imposable — Droits d'auteur :</strong><br>
+      Revenus bruts = 3.000 €<br>
+      Forfait frais déductibles (Art. 4 AR/CIR) : 50 % × 3.000 € (≤ 10.000 €) = 1.500 €<br>
+      → Revenu net = 3.000 – 1.500 = <strong>1.500 €</strong><br>
+      PM dû = 1.500 × 15 % = <strong>225 €</strong> (différence avec PM retenu à reconstituer)<br><br>
+
+      <strong>(3) Intérêt de globaliser les dividendes ?</strong><br>
+      Dividendes bruts = 5.000 €<br>
+      Exonération Art. 21, 14° = 512,50 €<br>
+      Base dividend = 4.487,50 €<br>
+      Ajout droits d'auteur nets = 1.500 €<br>
+      Base totale revenus mobiliers = 5.987,50 €<br>
+      → Bien inférieur à la quotité exemptée (10.000 €). Avec ses seuls revenus mobiliers, IPP = 0 → l'État rembourserait le PM de 1.500 € + PM livret 78 €.<br>
+      <strong>Conclusion :</strong> Si Sophie n'a que ces revenus mobiliers et pas d'autres revenus substantiels, la globalisation est avantageuse. En pratique, si elle a des revenus professionnels conséquents, la globalisation augmentera son taux marginal et sera défavorable.
+    </div>
+  </div>
+
+  <div style="margin-top:1.2rem">
+    <div class="hl">
+      <strong>🎯 Checklist pour l'examen — Revenus mobiliers :</strong><br><br>
+      ✅ Identifier la catégorie de revenu mobilier (Art. 17 CIR — limitative) et le taux PM applicable<br>
+      ✅ Vérifier si PM libératoire ou déclaration obligatoire à l'IPP (cas limitatifs Art. 313 CIR)<br>
+      ✅ Pour les dividendes : vérifier si incorporation de réserves (non imposable) vs attribution d'actions en portefeuille (imposable)<br>
+      ✅ Pour remboursement de capital : appliquer la règle proportionnelle (capital libéré vs réserves)<br>
+      ✅ Requalification intérêts → dividendes : uniquement dirigeants 1ère cat., pas entre 2 sociétés belges, 2 limites (taux + ratio 1/1)<br>
+      ✅ Réserve de liquidation : distinguer avant/après 01/01/2026, retenir les taux et le FIFO<br>
+      ✅ VVPRbis : apport en numéraire petite société, taux progressif selon ancienneté<br>
+      ✅ Brutage Art. 268 CIR : revenu brut = revenu net / (1 − taux PM)<br>
+      ✅ Droits d'auteur : PM 15 %, forfait 50 %/25 %/15 %, déclaration obligatoire<br>
+      ✅ Ne pas confondre PM imputable (imputé sur IPP, excédent remboursé) et PM libératoire (seul impôt dû, non imputable)
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer>DROIS3001 · Patrice Delacroix · PwC Legal · 2025–2026 — Cours 3 : Revenus Mobiliers</footer>
+
+<script>
+function toggle(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  btn.textContent = el.classList.contains('show') ? 'Masquer la réponse' : 'Révéler la réponse';
+}
+</script>
+</body>
+</html>

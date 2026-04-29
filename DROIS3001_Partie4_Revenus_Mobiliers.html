@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DROIS3001 — Partie 4 : Intérêts, Loyers, Rentes, Droits d'auteur, QFIE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #ede6d6;
+  --card: #ffffff;
+  --accent: #c0392b;
+  --accent2: #e67e22;
+  --accent3: #27ae60;
+  --accent4: #2980b9;
+  --text: #1a1208;
+  --muted: #7a6e5f;
+  --border: #d4c9b0;
+  --dark: #2c1810;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+header { background: var(--dark); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: #f5f0e8; font-style: italic; }
+.course-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #7a6e5f; background: rgba(255,255,255,0.08); padding: 0.3rem 0.7rem; border-radius: 20px; }
+
+.hero { background: var(--dark); padding: 2.5rem 2rem 3rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 40px; background: var(--bg); clip-path: ellipse(55% 100% at 50% 100%); }
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 2.8rem); color: #f5f0e8; line-height: 1.1; margin-bottom: 0.5rem; }
+.hero h1 em { color: var(--accent2); font-style: italic; }
+.hero-sub { color: #7a6e5f; font-size: 0.85rem; font-weight: 300; }
+
+.link-banner { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); margin: 1.5rem 2rem; border-radius: 12px; padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.78rem; color: white; font-weight: 500; }
+.link-banner .icon { font-size: 1.2rem; }
+
+.nav-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 2rem 1.5rem; }
+.pill { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 20px; border: 1.5px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; text-decoration: none; transition: all 0.2s; font-family: 'IBM Plex Sans', sans-serif; }
+.pill:hover { background: var(--dark); color: #f5f0e8; border-color: var(--dark); }
+
+.main { padding: 0 1.5rem 4rem; }
+.section-block { animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--dark); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 0.6rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+
+.card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.3rem; position: relative; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--c, var(--accent)); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+.card-icon { font-size: 1.5rem; }
+.badge { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 8px; font-weight: 600; background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); color: var(--c, var(--accent)); }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.25; color: var(--dark); }
+.card p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+.card strong { color: var(--dark); }
+
+.ilist { list-style: none; margin-top: 0.6rem; }
+.ilist li { display: flex; gap: 0.55rem; font-size: 0.78rem; padding: 0.4rem 0; border-bottom: 1px solid #f0ece3; line-height: 1.5; color: var(--text); }
+.ilist li:last-child { border-bottom: none; }
+.ilist li::before { content: '›'; color: var(--c, var(--accent)); font-weight: 700; flex-shrink: 0; }
+
+.tcard { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+.tcard-head { padding: 1rem 1.3rem; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.7rem; }
+.tcard-head h3 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+th { background: var(--surface); color: var(--muted); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.55rem 1rem; text-align: left; font-weight: 600; }
+td { padding: 0.65rem 1rem; border-bottom: 1px solid #f0ece3; color: var(--text); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #faf8f3; }
+.ta { color: var(--accent); font-weight: 600; }
+.tg { color: var(--accent3); font-weight: 600; }
+.tb { color: var(--accent4); font-weight: 600; }
+.to { color: var(--accent2); font-weight: 600; }
+
+.hl { background: #fef9f0; border: 1.5px solid #f0c07a; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.78rem; line-height: 1.65; margin-bottom: 0.8rem; color: var(--text); }
+.hl strong { color: var(--accent2); }
+.warn { background: #fff5f5; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.warn strong { color: var(--accent); }
+.tip { background: #f0faf4; border-left: 3px solid var(--accent3); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.tip strong { color: var(--accent3); }
+.info { background: #f0f6ff; border-left: 3px solid var(--accent4); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.info strong { color: var(--accent4); }
+
+.exam-box { background: var(--dark); border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 0.9rem; }
+.exam-box .exam-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+.exam-box .exam-q { font-size: 0.82rem; color: #f5f0e8; line-height: 1.6; margin-bottom: 0.6rem; }
+.exam-box .exam-a { font-size: 0.78rem; color: #b0a898; line-height: 1.65; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.1); display: none; }
+.exam-box .exam-a.show { display: block; }
+.reveal-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: #b0a898; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; transition: all 0.2s; }
+.reveal-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+.formula { background: #1a1208; color: #f5f0e8; border-radius: 12px; padding: 1.1rem 1.3rem; font-size: 0.8rem; line-height: 1.8; margin-bottom: 0.8rem; }
+.formula .fline { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 0; }
+.formula .fline.total { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.5rem; margin-top: 0.3rem; font-weight: 600; color: var(--accent2); }
+.formula .flabel { color: #b0a898; }
+.formula .fval { color: var(--accent2); font-weight: 600; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
+.stat { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.9rem 0.7rem; text-align: center; }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 0.25rem; }
+.stat-l { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+
+.schema { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.2rem; margin-bottom: 1rem; }
+.schema-title { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+.flow { display: flex; align-items: stretch; gap: 0.4rem; flex-wrap: wrap; }
+.flow-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.73rem; flex: 1; min-width: 100px; line-height: 1.4; }
+.flow-box strong { display: block; color: var(--dark); font-size: 0.75rem; margin-bottom: 0.2rem; }
+.flow-box span { color: var(--muted); font-size: 0.68rem; }
+.flow-arrow { color: var(--muted); font-size: 1.2rem; display: flex; align-items: center; }
+
+footer { background: var(--dark); padding: 1.5rem 2rem; text-align: center; font-size: 0.68rem; color: #7a6e5f; }
+hr.sep { border: none; border-top: 2px solid #d4c9b0; margin: 2rem 0; }
+
+@media (max-width: 600px) {
+  .hero, header { padding-left: 1rem; padding-right: 1rem; }
+  .main { padding-left: 1rem; padding-right: 1rem; }
+  .link-banner, .nav-pills { margin-left: 1rem; margin-right: 1rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .flow { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); justify-content: center; }
+}
+@media print {
+  .reveal-btn { display: none; }
+  .exam-a { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Droit Fiscal — Cours 4</div>
+  <span class="course-tag">DROIS3001 · 2025–2026</span>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Fiches de révision complètes · Partie 4</div>
+  <h1>Revenus Mobiliers :<br><em>Intérêts, Loyers,<br>Rentes &amp; QFIE</em></h1>
+  <p class="hero-sub">Art. 19 · 19bis · 20 · 22 CIR · SICAV · Droits d'auteur · Conventions préventives double imposition</p>
+</div>
+
+<div class="link-banner">
+  <span class="icon">🔗</span>
+  <span><strong>Lien Cours 3 :</strong> Ce cours est la suite directe des revenus mobiliers. Le Cours 3 couvrait les <strong>dividendes, VVPRbis, réserve de liquidation et le PM</strong>. Ce cours couvre les <strong>autres catégories</strong> : intérêts (art. 19 CIR), loyers/redevances (art. 20 CIR), rentes viagères, droits d'auteur et la dimension internationale (QFIE + CPDI).</span>
+</div>
+
+<div class="nav-pills">
+  <a class="pill" href="#s-interets">1. Intérêts</a>
+  <a class="pill" href="#s-depot">2. Dépôts d'épargne</a>
+  <a class="pill" href="#s-titres">3. Titres à revenu fixe</a>
+  <a class="pill" href="#s-sicav">4. SICAV</a>
+  <a class="pill" href="#s-exo">5. Exonérations</a>
+  <a class="pill" href="#s-loyers">6. Loyers & Redevances</a>
+  <a class="pill" href="#s-rentes">7. Rentes viagères</a>
+  <a class="pill" href="#s-da">8. Droits d'auteur</a>
+  <a class="pill" href="#s-qfie">9. QFIE</a>
+  <a class="pill" href="#s-cpdi">10. CPDI</a>
+  <a class="pill" href="#s-exam">🎯 Exam</a>
+</div>
+
+<div class="main">
+
+<!-- ===== 1. INTÉRÊTS — NOTIONS DE BASE ===== -->
+<div class="section-block" id="s-interets">
+  <div class="section-title">💵 Section 1 — Les Intérêts : Notions fondamentales</div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">30%</div><div class="stat-l">PM intérêts standard</div></div>
+    <div class="stat"><div class="stat-n">15%</div><div class="stat-l">PM livrets épargne</div></div>
+    <div class="stat"><div class="stat-n">980€</div><div class="stat-l">Exo. épargne (EI 2024)</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Catégories d'intérêts</div></div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>⚖️</span><h3>Dividendes vs. Intérêts — La distinction fondamentale (Art. 18 vs Art. 19 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Critère</th><th>Intérêts (créance)</th><th>Dividendes (action)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Droit de remboursement</strong></td><td class="tg">✅ Garanti inconditionnellement. Le prêteur peut exiger le remboursement en justice.</td><td class="ta">❌ Aucune créance sur la société. L'actionnaire ne peut pas exiger le remboursement de son apport.</td></tr>
+        <tr><td><strong>Droit au revenu</strong></td><td class="tg">✅ Automatique si contrat en cours</td><td class="ta">❌ Conditionné à (1) un bénéfice ET (2) une décision de l'AG de distribuer</td></tr>
+        <tr><td><strong>En cas de liquidation</strong></td><td class="tg">Remboursé EN PREMIER (créancier)</td><td class="ta">Remboursé EN DERNIER (actionnaire), si solde il y a</td></tr>
+        <tr><td><strong>Unilatéralité</strong></td><td class="tg">L'emprunteur ne peut PAS décider de ne pas rembourser</td><td class="ta">L'AG décide librement du montant et de la distribution</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Pourquoi cette distinction importe-t-elle ?</strong> Elle détermine le régime fiscal applicable (art. 18 vs art. 19 CIR), les taux de PM, et les possibilités de déduction à l'ISOC (les intérêts sont en principe déductibles pour la société débitrice, pas les dividendes).</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Les 3 grandes catégories d'intérêts (Art. 19, §1, 1° CIR)</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Catégorie</th><th>Exemples</th><th>Taux PM</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">1</td><td><strong>Revenus de dépôts d'argent</strong></td><td>Livrets d'épargne, comptes à vue, comptes à terme</td><td class="tb">15 % (épargne réglementée) / 30 % (terme ou condition non remplie)</td></tr>
+        <tr><td class="to">2</td><td><strong>Revenus d'emprunts et créances non représentées par des titres</strong></td><td>Prêts privés entre particuliers, prêts de parents à enfants, avances à sociétés</td><td class="to">30 %</td></tr>
+        <tr><td class="tg">3</td><td><strong>Intérêts et produits de titres</strong></td><td>Obligations, bons de caisse, zero bonds, titres structurés</td><td class="tg">30 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info">ℹ️ <strong>Art. 19, §1, 1° CIR — Définition large :</strong> Peu importe que le revenu soit fixe ou variable, et que la créance soit représentée ou non par un titre. La taxation se fait en principe via PM libératoire.</div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">🔄</div><span class="badge" style="--c: var(--accent2)">Art. 19 §3 CIR</span></div>
+      <h3>Les "faux swaps" — Assimilation à un intérêt</h3>
+      <p>Mécanisme anti-abus : transformer un intérêt imposable en plus-value non imposable.</p>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li>Remise d'argent + engagement de recevoir une somme <strong>supérieure</strong> dans le futur</li>
+        <li>La <strong>différence</strong> est taxée comme un intérêt</li>
+        <li>Condition : <strong>absence de risque</strong> — montant, date et existence de la plus-value tous fixés à l'avance</li>
+        <li>≠ <strong>vrai swap</strong> (produit dérivé avec risque réel de taux ou de change)</li>
+      </ul>
+      <div style="background:#fef9f0;border-radius:8px;padding:0.6rem;margin-top:0.6rem;font-size:0.73rem;line-height:1.5">
+        <strong>Exemple :</strong> M. X "achète" de l'or 20.000 € à une banque. La banque s'engage à le racheter 21.000 € dans 2 ans. → La différence de 1.000 € est un intérêt imposable, pas une plus-value.
+      </div>
+    </div>
+
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">💼</div><span class="badge">Revenus assimilés</span></div>
+      <h3>Autres revenus assimilés à des intérêts</h3>
+      <p style="margin-bottom:0.5rem">Certains revenus qui ne sont pas des intérêts au sens civil sont requalifiés fiscalement.</p>
+      <ul class="ilist">
+        <li><strong>Leasing immobilier</strong> — non couvert dans ce cours</li>
+        <li><strong>Bons d'assurance vie</strong> — non couvert dans ce cours</li>
+        <li><strong>Certains fonds d'investissement</strong> (SICAV obligataires) — couvert section 4</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 2. DÉPÔTS D'ÉPARGNE ===== -->
+<div class="section-block" id="s-depot">
+  <div class="section-title">🏦 Section 2 — Revenus de dépôts d'épargne (Art. 21, 5° CIR)</div>
+
+  <div class="hl">
+    <strong>Définition large :</strong> Toute somme d'argent remboursable déposée en € ou devises, en Belgique ou à l'étranger (depuis 2013 : dans tout l'EEE), auprès d'établissements de crédit ou de toute personne. Englobe les comptes à vue, à terme, à préavis, carnets d'épargne.
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Régime fiscal — Livrets d'épargne réglementés vs autres dépôts</h3></div>
+    <table>
+      <thead><tr><th>Type de dépôt</th><th>Taux PM</th><th>Exonération</th><th>Conditions clés</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Livret d'épargne réglementé</strong></td>
+          <td class="tb">15 % (sur la partie > 980 €)</td>
+          <td class="tg">Première tranche de <strong>980 €</strong> exonérée (EI 2024 ; montant de base : 625 €)</td>
+          <td>Absence de terme/préavis, en euros, conditions spécifiques sur les retraits, structure de rémunération (intérêt de base + prime de fidélité)</td>
+        </tr>
+        <tr>
+          <td><strong>Carnet de dépôt à terme</strong></td>
+          <td class="ta">30 %</td>
+          <td class="ta">Aucune</td>
+          <td>Dépôt avec échéance fixée à l'avance</td>
+        </tr>
+        <tr>
+          <td><strong>Compte à vue / courant</strong></td>
+          <td class="ta">30 %</td>
+          <td class="ta">Aucune (sauf si conditions livret épargne remplies)</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple — Livret d'épargne réglementé (taux 0,3 % sur 500.000 €)</div>
+    <div class="fline"><span class="flabel">Intérêts bruts (500.000 × 0,3 %)</span><span class="fval">1.500 €</span></div>
+    <div class="fline"><span class="flabel">Tranche exonérée (Art. 21, 5° CIR)</span><span class="fval">– 980 €</span></div>
+    <div class="fline"><span class="flabel">Base imposable</span><span class="fval">520 €</span></div>
+    <div class="fline"><span class="flabel">PM 15 %</span><span class="fval">78 €</span></div>
+    <div class="fline total"><span>Intérêts nets perçus</span><span>1.422 €</span></div>
+    <div style="font-size:0.68rem;color:#7a6e5f;margin-top:0.6rem">Si carnet à terme : PM 30 % sur 1.500 € = 450 € (plus d'exonération)</div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Conditions du livret d'épargne réglementé (Art. 2 AR/CIR) — À connaître</h3></div>
+    <table>
+      <thead><tr><th>Condition</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Monnaie</strong></td><td>Obligatoirement en <strong>euros</strong></td></tr>
+        <tr><td><strong>Terme / préavis</strong></td><td><strong>Aucun</strong> terme ou préavis fixé (dépôt à vue en substance)</td></tr>
+        <tr><td><strong>Retraits</strong></td><td>Préavis de 5 jours si retrait > 1.250 €. Maximum 2.500 € par demi-mois.</td></tr>
+        <tr><td><strong>Rémunération</strong></td><td>Intérêt de base (max 3 % ou taux BCE) + prime de fidélité (25 % à 50 % du taux de base). La prime est acquise après 12 mois consécutifs.</td></tr>
+        <tr><td><strong>Vérification</strong></td><td>La banque vérifie le plafond légal (980 €) à chaque attribution d'intérêts</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">💡 <strong>En pratique :</strong> Certains contribuables ouvraient des livrets dans plusieurs banques différentes et omettaient de déclarer les excédents d'intérêts. Cette pratique est irrégulière : l'exonération de 980 € est par contribuable, pas par livret.</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 3. TITRES À REVENUS FIXES ===== -->
+<div class="section-block" id="s-titres">
+  <div class="section-title">📄 Section 3 — Revenus de titres à revenus fixes (Art. 19, §2 CIR)</div>
+
+  <div class="info">ℹ️ <strong>Définition (Art. 2, §1, 8° CIR) :</strong> Obligations, bons de caisse et titres analogues, y compris les titres dont les revenus sont capitalisés et les titres émis avec escompte (zero bonds). Le terme "fixe" ne signifie PAS que le taux est constant — une obligation à taux progressif préétabli reste un titre à revenu fixe.</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Deux sous-catégories — Art. 19, §2 CIR</h3></div>
+    <table>
+      <thead><tr><th>Sous-catégorie</th><th>Fonctionnement</th><th>Base imposable</th><th>PM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Titres avec coupons périodiques</strong><br>(fixe ou variable)</td>
+          <td>Intérêt versé périodiquement. Revenu connu à l'avance (ou lié à un indice). Obligations classiques.</td>
+          <td>Toute somme payée <strong>en sus du prix d'émission</strong>. Imposable <strong>au prorata</strong> de la durée de détention de chaque détenteur successif.</td>
+          <td class="ta">30 %</td>
+        </tr>
+        <tr>
+          <td><strong>Zero bonds / Bons de capitalisation</strong><br>("taux zéro")</td>
+          <td>Aucun coupon périodique. Les intérêts sont <strong>capitalisés</strong>. Remboursement > prix d'émission.</td>
+          <td>Différence entre prix de remboursement et prix d'émission = intérêt imposable.</td>
+          <td class="ta">30 %</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="formula">
+      <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple zero bond — Taux 2 % capitalisé, durée 5 ans</div>
+      <div class="fline"><span class="flabel">Prix d'émission (E)</span><span class="fval">1.000 €</span></div>
+      <div class="fline"><span class="flabel">Prix de remboursement (P) à 5 ans</span><span class="fval">1.104,1 €</span></div>
+      <div class="fline"><span class="flabel">Intérêts imposables (P − E)</span><span class="fval">104,1 €</span></div>
+      <div class="fline total"><span>PM 30 % dû</span><span>31,23 €</span></div>
+    </div>
+
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">🔀</div><span class="badge" style="--c: var(--accent4)">Détenteurs successifs</span></div>
+      <h3>Règle de l'imposition proratisée</h3>
+      <p style="margin-bottom:0.5rem">Si un titre est cédé entre deux porteurs avant l'échéance, comment répartir l'impôt ?</p>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Les revenus sont imposables dans le chef de <strong>chaque détenteur successif</strong> en proportion de sa période de détention</li>
+        <li>Exception : conventions de sûreté réelle ou prêt de titres → revenu imposé chez le <strong>cessionnaire</strong></li>
+        <li>Pratique : le coupon couru (accrued interest) est normalement intégré dans le prix de cession et imposé</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Titres structurés — Circulaire 2013 (Ci.RH.231/532.259)</h3></div>
+    <table>
+      <thead><tr><th>Question</th><th>Réponse</th></tr></thead>
+      <tbody>
+        <tr><td>Un produit structuré lié à un indice boursier est-il un "titre à revenu fixe" ?</td><td class="tg">OUI. Même si le rendement dépend d'un sous-jacent (panier d'actions, indice…), il reste qualifié de titre à revenu fixe pour les besoins fiscaux.</td></tr>
+        <tr><td>Le fait qu'un coupon puisse être nul (rendement minimum zéro) change-t-il la qualification ?</td><td class="tg">NON. L'aléa sur le paiement des intérêts périodiques ne remet pas en cause la qualification de titre à revenu fixe.</td></tr>
+        <tr><td>Quel est le taux PM ?</td><td class="ta">30 % sur la différence entre valeur de remboursement et prix d'émission</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>📋</span><h3>Revenus d'emprunts & créances non représentées par des titres (Art. 19, §1, 1°)</h3></div>
+    <table>
+      <thead><tr><th>Type</th><th>Qualifié d'intérêt ?</th><th>Remarque</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Intérêts privés</strong> (prêts entre particuliers)</td><td class="tg">✅ OUI</td><td>Y compris prêts parents → enfants. Peu connu en pratique.</td></tr>
+        <tr><td><strong>Prêt indexé</strong> — partie excédant le capital</td><td class="tg">✅ OUI</td><td>Cass. 26/10/1937 : tout ce payé au-delà du capital est un intérêt imposable</td></tr>
+        <tr><td><strong>Intérêts de retard</strong></td><td class="ta">❌ NON</td><td>Ne sont dus que si le contrat n'est pas exécuté correctement → caractère indemnitaire</td></tr>
+        <tr><td><strong>Intérêts judiciaires</strong></td><td class="ta">❌ NON</td><td>Même raisonnement indemnitaire</td></tr>
+        <tr><td><strong>Avances à une société</strong> (partie non requalifiée en dividende)</td><td class="tg">✅ OUI</td><td>Lien avec cours 3 sur la requalification Art. 18, 4° CIR</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 4. SICAV ===== -->
+<div class="section-block" id="s-sicav">
+  <div class="section-title">📈 Section 4 — SICAV et fonds d'investissement (Art. 19bis CIR)</div>
+
+  <div class="hl">
+    <strong>C'est quoi une SICAV ?</strong> Société d'Investissement à Capital Variable — un OPC (organisme de placement collectif) qui permet à plusieurs personnes d'investir ensemble dans des titres. Avantage : diversification des risques + gestion professionnelle. Capital variable → les investisseurs sortent en rendant leurs parts à la SICAV (rachat) contre la VNI (valeur nette d'inventaire).
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Les deux types de SICAV — Régime fiscal</h3></div>
+    <table>
+      <thead><tr><th>Type</th><th>Fonctionnement</th><th>Régime fiscal à la sortie</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>SICAV de distribution</strong></td>
+          <td>Distribue des <strong>dividendes périodiques</strong> aux investisseurs</td>
+          <td class="ta">PM 30 % sur les dividendes distribués → imposable chaque année</td>
+        </tr>
+        <tr>
+          <td><strong>SICAV de capitalisation</strong></td>
+          <td>Ne distribue <strong>pas</strong> de dividendes. Les bénéfices sont réinvestis. Plus-value lors du rachat.</td>
+          <td class="tg">En principe <strong>exonéré</strong> (Art. 21, 2° CIR). Sauf deux exceptions (voir ci-dessous).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Exception à l'exonération — Deux cas imposables :</strong></div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">🔒</div><span class="badge">Art. 19 §1, 4° CIR</span></div>
+      <h3>SICAV à rendement garanti</h3>
+      <p>La plus-value à la sortie est imposable si :</p>
+      <ul class="ilist">
+        <li>La SICAV s'est <strong>engagée</strong> auprès de l'investisseur quant au montant de remboursement OU quant au taux de rendement</li>
+        <li>ET cet engagement porte sur une période <strong>≤ 8 ans</strong></li>
+        <li>PM : <strong>30 %</strong> sur la différence (gain)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent2)">
+      <div class="card-top"><div class="card-icon">📊</div><span class="badge" style="--c: var(--accent2)">Art. 19bis CIR</span></div>
+      <h3>SICAV "obligataire" — Taxe Reynders</h3>
+      <p>La composante d'intérêts de la plus-value est imposable si :</p>
+      <ul class="ilist" style="--c: var(--accent2)">
+        <li>La SICAV investit <strong>plus de 10 %</strong> de ses avoirs en créances/obligations</li>
+        <li>ET les statuts ne prévoient <strong>pas la distribution</strong> des revenus nets (capitalisation)</li>
+        <li>PM : <strong>30 %</strong> sur la composante "intérêts" seulement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>⚙️</span><h3>Détails importants — Taxe Reynders (Art. 19bis CIR)</h3></div>
+    <table>
+      <thead><tr><th>Point</th><th>Règle</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seuil historique</strong></td><td>40 % → 25 % → <strong>10 %</strong> actuellement. Presque tous les fonds mixtes sont concernés.</td></tr>
+        <tr><td><strong>Terme "obligataire" trompeur</strong></td><td>Un fonds "actions" peut être visé s'il détient même 10,1 % d'obligations</td></tr>
+        <tr><td><strong>Si information manquante</strong></td><td>À défaut d'information sur le % investi en créances, on présume <strong>100 %</strong></td></tr>
+        <tr><td><strong>Seule exception</strong></td><td>Fonds investissant <strong>exclusivement ou quasi-exclusivement en actions</strong> (< 10 % obligataire)</td></tr>
+        <tr><td><strong>Fait générateur</strong></td><td>Rachat par la SICAV, liquidation, <strong>ou toute cession</strong> (même à un tiers)</td></tr>
+        <tr><td><strong>Ce qui est taxé</strong></td><td>Uniquement la <strong>composante intérêts</strong> de la PV, pas la composante actions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">💡 <strong>Vente à un tiers :</strong> Si l'investisseur vend ses parts à un tiers (rare en pratique), la plus-value n'est en principe pas imposable, pour autant que l'opération relève de la gestion normale du patrimoine privé. C'est une particularité belge unique en Europe — sauf cas particuliers.</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 5. EXONÉRATIONS PM ===== -->
+<div class="section-block" id="s-exo">
+  <div class="section-title">🛡️ Section 5 — Exonérations et renonciations au PM (Art. 21 CIR)</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Intérêts non imposables ou à déclaration obligatoire — Synthèse</h3></div>
+    <table>
+      <thead><tr><th>Exonération / Renonciation</th><th>Montant / Condition</th><th>Base légale</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Livrets d'épargne réglementés</strong></td><td>Première tranche de <strong>980 €</strong> (EI 2024) / 625 € de base. Au-delà : PM 15 %.</td><td>Art. 21, 5° CIR</td></tr>
+        <tr><td><strong>Prêts à start-ups via crowdfunding agréé</strong></td><td>Première tranche de <strong>9.965 €</strong> (15.630 € EI 2023) par an et par contribuable. Conditions multiples.</td><td>Art. 21, 13° CIR</td></tr>
+        <tr><td><strong>Revenus des fonds publics belges</strong> (émis en exemption d'impôts)</td><td>Exonération totale</td><td>Art. 21, 1° CIR</td></tr>
+        <tr><td><strong>Première tranche de 125 €</strong> allouée par une société à finalité sociale</td><td>Sous conditions</td><td>Art. 21, 3° CIR</td></tr>
+        <tr><td><strong>Créances hypothécaires</strong><br>(renonciation au PM mais déclaration)</td><td>PM non perçu mais revenu à déclarer obligatoirement (Art. 313 CIR). Bénéficiaire identifiable par inscription hypothécaire.</td><td>Art. 107 §2, 7° AR/CIR</td></tr>
+        <tr><td><strong>Investisseurs professionnels</strong><br>(renonciation au PM)</td><td>Revenus de créances affectés à leur activité pro → revenus professionnels, pas mobiliers. PM non retenu.</td><td>Art. 107 §2, 9°, c) AR/CIR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">⚠️ <strong>Attention distinction :</strong> "Exonération" = le revenu n'est pas imposé du tout. "Renonciation au PM" = le PM n'est pas retenu à la source, mais le revenu doit obligatoirement être déclaré à l'IPP (Art. 313 CIR) et sera imposé là.</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 6. LOYERS ET REDEVANCES ===== -->
+<div class="section-block" id="s-loyers">
+  <div class="section-title">🏢 Section 6 — Loyers et Redevances (Art. 17, 3° et 20 CIR)</div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📦</div><span class="badge" style="--c: var(--accent4)">Biens corporels</span></div>
+      <h3>Loyers — Revenus de biens mobiliers corporels</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li>Location de <strong>meubles meublant</strong> une habitation</li>
+        <li>Mise à disposition d'un <strong>emplacement</strong></li>
+        <li>Droit de tenir un <strong>débit de boisson</strong> ou restaurant lors d'un festival/exposition</li>
+        <li>Location d'équipement, matériel industriel…</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">💡</div><span class="badge" style="--c: var(--accent3)">Biens incorporels</span></div>
+      <h3>Redevances — Revenus de biens mobiliers incorporels</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Concession d'une <strong>licence</strong></li>
+        <li>Concession d'un <strong>brevet</strong></li>
+        <li>Concession d'une <strong>marque de fabrique</strong></li>
+        <li>Concession d'un <strong>procédé de fabrication</strong></li>
+        <li>Droits d'auteur → régime spécial (section 8)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent)">
+      <div class="card-top"><div class="card-icon">⚠️</div><span class="badge">Art. 37 CIR</span></div>
+      <h3>Exception : affectation professionnelle</h3>
+      <ul class="ilist">
+        <li>Revenus de biens mobiliers obtenus dans le cadre d'une activité professionnelle → requalifiés en <strong>revenus professionnels</strong></li>
+        <li><strong>Exception à l'exception :</strong> les droits d'auteur et droits voisins conservent leur nature mobilière si ≤ 64.070 € (montant indexé EI 2023)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>🧮</span><h3>Détermination du revenu net — Art. 22, §3 CIR + Art. 3-5 AR/CIR</h3></div>
+    <table>
+      <thead><tr><th>Type de revenu</th><th>Forfait frais déductibles</th><th>Base imposable nette</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Règle générale</strong> (loyers, redevances classiques)</td><td class="to">15 % du revenu brut</td><td>85 % du revenu brut</td></tr>
+        <tr><td><strong>Location de biens meubles meublant</strong> un immeuble ou appartement meublé</td><td class="to">50 % du revenu brut</td><td>50 % du revenu brut</td></tr>
+        <tr><td><strong>Concession droit de distribution/projection de films</strong></td><td class="to">85 % du revenu brut</td><td>15 % du revenu brut</td></tr>
+        <tr><td><strong>Si preuve des frais réels</strong></td><td>Frais réels justifiés</td><td>Revenu brut − frais réels</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🏠</span><h3>Cas particulier — Location d'immeubles meublés</h3></div>
+    <table>
+      <thead><tr><th>Situation</th><th>Règle de ventilation</th><th>Revenu mobilier net</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Contrat de bail enregistré avec ventilation explicite</strong></td>
+          <td>On applique la ventilation prévue au contrat entre part "immeuble" (revenu immobilier) et part "meubles" (revenu mobilier)</td>
+          <td>Revenu mobilier brut × 50 % (forfait frais)</td>
+        </tr>
+        <tr>
+          <td><strong>Pas de contrat enregistré ou sans ventilation</strong></td>
+          <td class="to">40 % du loyer global = revenu brut mobilier (Art. 4, 2°, b AR/CIR)</td>
+          <td class="tg"><strong>20 % du loyer global</strong> (= 40 % × 50 % charges)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple — Appartement meublé, loyer global 1.500 €/mois, sans contrat ventilé</div>
+    <div class="fline"><span class="flabel">Loyer global annuel</span><span class="fval">18.000 €</span></div>
+    <div class="fline"><span class="flabel">Part mobilière brute (40 %)</span><span class="fval">7.200 €</span></div>
+    <div class="fline"><span class="flabel">– Forfait charges (50 %)</span><span class="fval">– 3.600 €</span></div>
+    <div class="fline"><span class="flabel">Revenu mobilier net imposable (= 20 % du global)</span><span class="fval">3.600 €</span></div>
+    <div class="fline"><span class="flabel">Part immobilière (60 %) → imposée comme revenu immobilier (RC)</span><span class="fval">10.800 €</span></div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 7. RENTES VIAGÈRES ===== -->
+<div class="section-block" id="s-rentes">
+  <div class="section-title">👴 Section 7 — Rentes viagères ou temporaires (Art. 17, 4° et 20 CIR)</div>
+
+  <div class="grid">
+    <div class="card" style="--c: var(--accent4)">
+      <div class="card-top"><div class="card-icon">📅</div><span class="badge" style="--c: var(--accent4)">Définitions</span></div>
+      <h3>Rente = revenu périodique déterminé à l'avance</h3>
+      <ul class="ilist" style="--c: var(--accent4)">
+        <li><strong>Rente temporaire :</strong> fixée pour une durée déterminée</li>
+        <li><strong>Rente viagère :</strong> fixée pour le reste de la vie d'une personne</li>
+        <li>Ne pas confondre avec les <strong>pensions</strong> (régime fiscal différent)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c: var(--accent3)">
+      <div class="card-top"><div class="card-icon">📖</div><span class="badge" style="--c: var(--accent3)">Exemple type</span></div>
+      <h3>Vente d'immeuble contre rente viagère</h3>
+      <ul class="ilist" style="--c: var(--accent3)">
+        <li>Le vendeur cède son immeuble à un acheteur</li>
+        <li>Au lieu d'un prix unique, l'acheteur paie des mensualités jusqu'au décès du vendeur</li>
+        <li>Il s'agit d'une rente viagère constituée sur la tête du vendeur</li>
+        <li>La composante "intérêts" (3 % du capital) est mobilière et imposable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Conditions de qualification en revenu mobilier (Art. 17, 4° CIR)</h3></div>
+    <table>
+      <thead><tr><th>Condition</th><th>Requis</th></tr></thead>
+      <tbody>
+        <tr><td><strong>À titre onéreux</strong></td><td class="tg">✅ OUI — la rente doit être la contrepartie d'une prestation (vente, apport…)</td></tr>
+        <tr><td><strong>Constituée après le 1er janvier 1962</strong></td><td class="tg">✅ OUI</td></tr>
+        <tr><td><strong>À charge d'une personne morale ou entreprise</strong></td><td class="tg">✅ OUI</td></tr>
+        <tr><td><strong>Ne pas être une pension au sens fiscal</strong></td><td class="tg">✅ OUI — les pensions ont un autre régime</td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:1px">
+      <thead><tr><th colspan="2" style="background:#fff5f5;color:var(--accent)">❌ EXCLUS — non imposables comme revenus mobiliers</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rentes à titre gratuit</strong></td><td>Ex. : rente constituée par donation</td></tr>
+        <tr><td><strong>Rentes constituées avant 1962</strong></td><td>—</td></tr>
+        <tr><td><strong>Rentes à charge d'un particulier en dehors de toute activité pro</strong></td><td>Ex. : vente d'immeuble PP → PP, sans entreprise</td></tr>
+        <tr><td><strong>Rentes ayant le caractère d'une pension</strong></td><td>Retraite, invalidité → revenus professionnels</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🧮</span><h3>Base imposable et déclaration — Art. 20 CIR</h3></div>
+    <table>
+      <thead><tr><th>Point</th><th>Règle</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Base imposable</strong></td><td class="to">3 % de la valeur du capital abandonné (ou valeur retenue pour la perception du droit d'enregistrement)</td></tr>
+        <tr><td><strong>Comment calculer la "valeur" ?</strong></td><td>En principe : prix stipulé dans l'acte + charges. Si la valeur vénale de l'immeuble est supérieure → on prend la valeur vénale.</td></tr>
+        <tr><td><strong>Déclaration</strong></td><td>Via la <strong>déclaration IPP chaque année</strong>. Le débiteur ne retient PAS de PM (Art. 112 AR/CIR — renonciation au PM).</td></tr>
+        <tr><td><strong>Fiche obligatoire</strong></td><td>Le débiteur doit établir une fiche <strong>281.40</strong> (avis aux débiteurs de rentes viagères/temporaires)</td></tr>
+        <tr><td><strong>Pro rata temporis</strong></td><td>Si la rente n'est perçue qu'une partie de l'année → on déclare au prorata des mois perçus</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple — Vente d'immeuble (valeur 1.100.000 €) contre rente viagère</div>
+    <div class="fline"><span class="flabel">Valeur retenue pour droit d'enregistrement</span><span class="fval">1.100.000 €</span></div>
+    <div class="fline"><span class="flabel">Revenus mobiliers annuels imposables (3 %)</span><span class="fval">33.000 €</span></div>
+    <div class="fline"><span class="flabel">Si rente perçue de juillet à décembre (6 mois)</span><span class="fval">6/12 × 33.000 = 16.500 €</span></div>
+    <div class="fline total"><span>Montant à déclarer à l'IPP pour l'année</span><span>16.500 €</span></div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 8. DROITS D'AUTEUR ===== -->
+<div class="section-block" id="s-da">
+  <div class="section-title">✍️ Section 8 — Droits d'auteur (Art. 17, 5° CIR)</div>
+
+  <div class="hl">
+    <strong>Principe général :</strong> Les revenus de la <em>cession ou de l'octroi d'une licence</em> de droits d'auteur sont des revenus mobiliers, imposés au PM de <strong>15 %</strong>, jusqu'à un plafond de <strong>37.500 € indexés</strong> (= 75.360 € pour l'EI 2026). Cette qualification est maintenue même si les droits sont affectés à l'activité professionnelle — particularité unique en droit fiscal belge (Art. 37, al. 2 CIR).
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>4 conditions cumulatives — Réforme 2023 (Loi-programme 26/12/2022)</h3></div>
+    <table>
+      <thead><tr><th>#</th><th>Condition</th><th>Détail important</th></tr></thead>
+      <tbody>
+        <tr><td class="tb">1</td><td><strong>Cession/licence de droits visés au Livre XI, Titre 5 du CDE</strong></td><td>Droit d'auteur et droits voisins stricto sensu. Exclut les titres 6 (logiciels) et 7 (bases de données) sauf si conditions remplies.</td></tr>
+        <tr><td class="tb">2</td><td><strong>Œuvre littéraire ou artistique originale (Art. XI.165 CDE)</strong></td><td>Les logiciels sont assimilés à des œuvres littéraires (Art. XI.294 CDE) mais ne sont plus visés explicitement depuis 2023.</td></tr>
+        <tr><td class="tb">3</td><td><strong>Exploitation ou utilisation effective</strong></td><td>Il doit y avoir une intention réelle d'utiliser l'œuvre, sauf circonstance indépendante des parties.</td></tr>
+        <tr><td class="tb">4</td><td><strong>Attestation "travail des arts" OU cession pour communication au public</strong></td><td>Soit l'auteur détient une attestation officielle (artiste reconnu), soit l'œuvre est cédée pour être diffusée à un public indéterminé et suffisamment large.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>💰</span><h3>3 plafonds à respecter CUMULATIVEMENT</h3></div>
+    <table>
+      <thead><tr><th>Plafond</th><th>Montant</th><th>Conséquence si dépassé</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Plafond 1 — Absolu</strong></td><td class="to">37.500 € indexés (= <strong>75.360 €</strong> pour EI 2026)</td><td class="ta">Au-delà et si affectés à l'activité pro → revenus professionnels soumis au taux progressif</td></tr>
+        <tr><td><strong>Plafond 2 — Ratio</strong></td><td class="to">Maximum <strong>30 %</strong> de la rémunération totale</td><td class="ta">La part excédant 30 % → revenus professionnels</td></tr>
+        <tr><td><strong>Plafond 3 — Moyenne glissante</strong></td><td class="to">Moyenne des 4 dernières années ≤ 37.500 € (indexé)</td><td class="ta">Si dépassé → <strong>0 € de droits d'auteur</strong> pour la 5ème année !</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🧮</span><h3>Forfait de frais déductibles (Art. 4, 1° AR/CIR)</h3></div>
+    <table>
+      <thead><tr><th>Tranche de revenus bruts</th><th>Taux forfaitaire frais</th><th>EI 2026 (montants indexés)</th></tr></thead>
+      <tbody>
+        <tr><td>Jusqu'à 10.000 €</td><td class="to">50 %</td><td>Jusqu'à 20.100 €</td></tr>
+        <tr><td>De 10.000 € à 20.000 €</td><td class="to">25 %</td><td>De 20.100 € à 40.190 €</td></tr>
+        <tr><td>Au-delà de 20.000 €</td><td class="to">15 %</td><td>Au-delà de 40.190 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple droits d'auteur — Revenus bruts : 15.000 € (EI en dehors de l'indexation pour simplifier)</div>
+    <div class="fline"><span class="flabel">Tranche 0–10.000 € : forfait 50 %</span><span class="fval">– 5.000 €</span></div>
+    <div class="fline"><span class="flabel">Tranche 10.000–15.000 € : forfait 25 %</span><span class="fval">– 1.250 €</span></div>
+    <div class="fline"><span class="flabel">Total frais forfaitaires</span><span class="fval">6.250 €</span></div>
+    <div class="fline"><span class="flabel">Revenu net imposable</span><span class="fval">8.750 €</span></div>
+    <div class="fline total"><span>PM 15 % dû (par le débiteur) sur 8.750 €</span><span>1.312,50 €</span></div>
+    <div style="font-size:0.68rem;color:#7a6e5f;margin-top:0.6rem">Taux effectif d'imposition sur le brut = 1.312,50 / 15.000 = 8,75 % — très favorable vs taux progressif IPP (jusqu'à 50 %)</div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Déclaration obligatoire :</strong> Bien que le PM soit retenu à la source, les droits d'auteur doivent être déclarés à l'IPP (Art. 313, 4° CIR). Le taux distinct de <strong>15 %</strong> est alors appliqué sur le revenu net, majoré de la taxe communale additionnelle (Art. 171, 2°bis CIR).</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 9. QFIE ===== -->
+<div class="section-block" id="s-qfie">
+  <div class="section-title">🌍 Section 9 — La Quotité Forfaitaire d'Impôt Étranger (QFIE)</div>
+
+  <div class="hl">
+    <strong>Problème :</strong> Si une banque en pays A verse des intérêts à un résident en pays B, les deux pays peuvent vouloir imposer. → <strong>Double imposition.</strong><br>
+    <strong>Solution belge pour les revenus PROFESSIONNELS :</strong> La QFIE (Art. 285–291 CIR) est un crédit d'impôt forfaitaire imputé sur l'IPP (ou l'ISOC) à raison de l'impôt étranger payé sur ces revenus.<br>
+    <strong>Limite cruciale :</strong> La QFIE n'est applicable qu'à condition que les capitaux productifs des revenus soient <strong>affectés à l'exercice d'une activité professionnelle</strong> → quasi inapplicable à l'IPP des particuliers !
+  </div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📊</span><h3>Conditions d'application de la QFIE (Art. 285 CIR)</h3></div>
+    <table>
+      <thead><tr><th>Condition</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Revenus concernés</strong></td><td>Revenus de capitaux et biens mobiliers (intérêts, loyers, redevances). <span class="ta">PAS les dividendes</span> — sauf dividendes de SICAV.</td></tr>
+        <tr><td><strong>Impôt étranger</strong></td><td>Revenu soumis à l'étranger à un impôt analogue à l'IPP, l'ISOC ou l'INR</td></tr>
+        <tr><td><strong>Affectation professionnelle</strong></td><td>Les capitaux doivent être affectés en Belgique à l'exercice d'une activité professionnelle. <span class="ta">Particulier privé = exclu en pratique.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tcard" style="margin-top:1rem">
+    <div class="tcard-head"><span>🧮</span><h3>Formules de calcul — Art. 286–287 CIR</h3></div>
+    <table>
+      <thead><tr><th>Type de revenu</th><th>Formule QFIE</th><th>Plafond impôt étranger</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Intérêts</strong></td>
+          <td class="to">QFIE = Revenu net frontière × [Impôt étranger % / (100 − impôt étranger %)]</td>
+          <td>Impôt étranger plafonné à <strong>15 %</strong> du revenu brut</td>
+        </tr>
+        <tr>
+          <td><strong>Loyers et redevances</strong></td>
+          <td class="to">QFIE = Revenu net avant PM belge × <strong>15/85</strong></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="formula">
+      <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple 1 — RAS étrangère = 15 % (correspond exactement au plafond)</div>
+      <div class="fline"><span class="flabel">Intérêt brut</span><span class="fval">100 €</span></div>
+      <div class="fline"><span class="flabel">RAS étrangère (15 %)</span><span class="fval">– 15 €</span></div>
+      <div class="fline"><span class="flabel">Revenu net frontière</span><span class="fval">85 €</span></div>
+      <div class="fline"><span class="flabel">QFIE = 85 × 15/85</span><span class="fval">15 €</span></div>
+      <div class="fline"><span class="flabel">IPP belge brut (30 % × 100)</span><span class="fval">30 €</span></div>
+      <div class="fline"><span class="flabel">– QFIE</span><span class="fval">– 15 €</span></div>
+      <div class="fline total"><span>IPP belge net dû</span><span>15 € (impôt total = 30 %)</span></div>
+    </div>
+
+    <div class="formula">
+      <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple 2 — RAS étrangère = 20 % (dépasse le plafond → plafonnement à 15 %)</div>
+      <div class="fline"><span class="flabel">Intérêt brut</span><span class="fval">1.000 €</span></div>
+      <div class="fline"><span class="flabel">RAS étrangère (20 %)</span><span class="fval">– 200 €</span></div>
+      <div class="fline"><span class="flabel">Revenu net frontière</span><span class="fval">800 €</span></div>
+      <div class="fline"><span class="flabel">Impôt étranger plafonné : min(20%, 15%) = 15 %</span><span class="fval">—</span></div>
+      <div class="fline"><span class="flabel">QFIE = 800 × 15/85</span><span class="fval">141 €</span></div>
+      <div class="fline"><span class="flabel">IPP belge brut (30 % × 1.000)</span><span class="fval">300 €</span></div>
+      <div class="fline"><span class="flabel">– QFIE</span><span class="fval">– 141 €</span></div>
+      <div class="fline total"><span>IPP belge net → taux effectif = 35,9 % (double imposition partielle)</span><span>159 €</span></div>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>La QFIE n'est PAS remboursable</strong> (Art. 290 CIR). Si l'IPP est insuffisant pour absorber la QFIE, l'excédent est perdu. En pratique : la QFIE n'est donc pertinente que pour les sociétés (ISOC) et pour les revenus professionnels de type intérêts ou redevances. Pour un particulier investisseur privé → quasi inutilisable.</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== 10. CPDI ===== -->
+<div class="section-block" id="s-cpdi">
+  <div class="section-title">🤝 Section 10 — Revenus mobiliers et Conventions Préventives de Double Imposition (CPDI)</div>
+
+  <div class="info">ℹ️ <strong>Principe :</strong> Les CPDI répartissent le pouvoir d'imposition entre deux États. Le modèle OCDE et le modèle belge servent de canevas. Chaque convention est unique — toujours lire le texte applicable !</div>
+
+  <div class="tcard">
+    <div class="tcard-head"><span>📋</span><h3>Régime CPDI par catégorie de revenu mobilier — Synthèse modèle belge</h3></div>
+    <table>
+      <thead><tr><th>Revenu</th><th>Article modèle OCDE</th><th>Qui peut imposer ?</th><th>RAS max à la source</th><th>Remède double imposition</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Dividendes</strong></td>
+          <td>Art. 10</td>
+          <td>Les <strong>deux États</strong> peuvent imposer</td>
+          <td class="to">15 % (général) / exonéré si participation substantielle</td>
+          <td class="ta">En principe : <strong>AUCUN crédit d'impôt</strong> pour particuliers (QFIE exclue sur dividendes). Exception : <strong>France</strong> (arrêts Cass. 2017 et 2020 → crédit de min. 15 % sur revenu net frontière)</td>
+        </tr>
+        <tr>
+          <td><strong>Intérêts</strong></td>
+          <td>Art. 11</td>
+          <td>Les <strong>deux États</strong> peuvent imposer</td>
+          <td class="to">10 % (général) / souvent 0 % entre entreprises</td>
+          <td class="ta">QFIE applicable en théorie mais <strong>inapplicable aux particuliers</strong> (exige affectation pro) → double imposition institutionnalisée pour les particuliers !</td>
+        </tr>
+        <tr>
+          <td><strong>Redevances</strong></td>
+          <td>Art. 12</td>
+          <td>En principe : <strong>État de résidence UNIQUEMENT</strong></td>
+          <td class="tg">0 % (modèle belge récent)</td>
+          <td class="tg">Pas de double imposition possible si la convention suit le modèle récent. Mais nombreuses conventions anciennes prévoient encore une RAS possible à la source.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="formula">
+      <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple dividende LUXEMBOURG — Pas de QFIE pour particuliers</div>
+      <div class="fline"><span class="flabel">Dividende brut</span><span class="fval">1.000 €</span></div>
+      <div class="fline"><span class="flabel">RAS luxembourgeoise (CPDI : 15 %)</span><span class="fval">– 150 €</span></div>
+      <div class="fline"><span class="flabel">Revenu net frontière</span><span class="fval">850 €</span></div>
+      <div class="fline"><span class="flabel">PM belge sur 850 € (30 %)</span><span class="fval">255 €</span></div>
+      <div class="fline"><span class="flabel">Crédit d'impôt imputé</span><span class="fval">0 €</span></div>
+      <div class="fline total"><span>Impôt total = 150 + 255 = 405 € → TEI = 40,5 % vs 30 % domestique</span><span class="ta">Double imposition !</span></div>
+    </div>
+
+    <div class="formula">
+      <div style="font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#7a6e5f;margin-bottom:0.8rem">Exemple dividende FRANCE — Crédit d'impôt minimum 15 % (exception)</div>
+      <div class="fline"><span class="flabel">Dividende brut</span><span class="fval">1.000 €</span></div>
+      <div class="fline"><span class="flabel">RAS française (CPDI Bel-France : 15 %)</span><span class="fval">– 150 €</span></div>
+      <div class="fline"><span class="flabel">Revenu net frontière</span><span class="fval">850 €</span></div>
+      <div class="fline"><span class="flabel">IPP belge brut (30 % × 1.000)</span><span class="fval">300 €</span></div>
+      <div class="fline"><span class="flabel">– Crédit d'impôt (15 % × 850 — CPDI France)</span><span class="fval">– 127,5 €</span></div>
+      <div class="fline total"><span>Impôt total = 150 + 172,5 = 322,5 € → TEI = 32,25 %</span><span class="tg">Quasi neutre</span></div>
+    </div>
+  </div>
+
+  <div class="tip">💡 <strong>À retenir :</strong> La convention-modèle belge ne prévoit plus de QFIE pour les dividendes. Pour les intérêts, la QFIE est théoriquement possible mais quasi inapplicable aux particuliers. Pour les redevances, le modèle récent attribue l'exclusivité à l'État de résidence (pas de RAS possible). Toujours vérifier la convention spécifique applicable !</div>
+</div>
+
+<hr class="sep">
+
+<!-- ===== EXAM ===== -->
+<div class="section-block" id="s-exam">
+  <div class="section-title">🎯 Questions types d'examen</div>
+
+  <div class="tip">💡 Toutes les questions ci-dessous sont basées sur les formats réels de l'examen DROIS3001 (Patrice Delacroix). Clique sur "Révéler la réponse" pour t'auto-évaluer.</div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1rem 0 0.5rem">— Vrai / Faux —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ La différence fondamentale entre un intérêt et un dividende est que le titulaire d'une obligation peut toujours exiger le remboursement de la somme prêtée, tandis que l'actionnaire ne peut jamais l'exiger.</div>
+    <button class="reveal-btn" onclick="toggle('q1', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q1"><strong>VRAI.</strong> C'est la distinction fondamentale (Art. 18 vs Art. 19 CIR). L'intérêt rémunère une créance dont le remboursement est garanti inconditionnellement. L'emprunteur ne peut pas décider unilatéralement de ne pas rembourser. En revanche, l'actionnaire ne possède aucune créance sur la société — il ne peut exiger ni le remboursement de son apport ni la distribution d'un dividende (qui dépend d'un bénéfice et d'une décision de l'AG).</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un livret d'épargne à terme de 5 ans bénéficie de l'exonération de la première tranche de 980 € d'intérêts (Art. 21, 5° CIR) et d'un taux PM de 15 %.</div>
+    <button class="reveal-btn" onclick="toggle('q2', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q2"><strong>FAUX.</strong> Un dépôt à terme (avec une échéance fixée à l'avance) ne remplit pas les conditions du "dépôt d'épargne réglementé" qui requiert notamment l'absence de terme ou de préavis. Un carnet de dépôt à terme est donc soumis au taux standard de <strong>30 %</strong> et ne bénéficie d'aucune exonération de tranche. Seuls les livrets d'épargne répondant aux conditions strictes de l'Art. 21, 5° CIR et de l'Art. 2 AR/CIR bénéficient du taux de 15 % et de l'exonération de 980 €.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un zero bond acheté 1.000 € et remboursé 1.200 € cinq ans plus tard génère une plus-value non imposable pour l'investisseur personne physique belge.</div>
+    <button class="reveal-btn" onclick="toggle('q3', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q3"><strong>FAUX.</strong> La différence entre le prix de remboursement et le prix d'émission d'un titre à revenu fixe constitue un revenu mobilier imposable (Art. 19, §2 CIR). Toute somme payée <strong>en sus du prix d'émission</strong> est imposable à titre d'intérêt. Dans l'exemple : 200 € sont imposables au PM de <strong>30 %</strong>, soit un PM de 60 €. La plus-value n'est pas non imposable ici — c'est le cas uniquement des vraies plus-values sur actions (hors exceptions type SICAV obligataire).</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ La Taxe Reynders (Art. 19bis CIR) ne s'applique qu'aux SICAV investissant plus de 50 % de leurs avoirs en obligations (d'où le nom "obligataires").</div>
+    <button class="reveal-btn" onclick="toggle('q4', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q4"><strong>FAUX.</strong> Le seuil est actuellement de <strong>10 %</strong> (et non 50 %). Il a été progressivement abaissé de 40 % à 25 % puis à 10 %, ce qui fait que quasi tous les fonds mixtes sont concernés. Le terme "obligataire" est d'ailleurs considéré comme trompeur dans les notes de cours. Seuls les fonds investissant exclusivement ou quasi-exclusivement en actions (< 10 % d'obligations) échappent à la Taxe Reynders.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Les revenus de rentes viagères à titre onéreux versées par une personne physique (non commerçante) à une autre personne physique sont imposables comme revenus mobiliers (Art. 17, 4° CIR).</div>
+    <button class="reveal-btn" onclick="toggle('q5', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q5"><strong>FAUX.</strong> L'Art. 17, 4° CIR exige que les rentes soient <strong>à charge de personnes morales ou d'entreprises quelconques</strong>. Les rentes à titre onéreux à charge d'un particulier personne physique en dehors de toute activité professionnelle sont expressément exclues du régime d'imposition comme revenus mobiliers. Exemple typique : vente d'immeuble par une PP à une autre PP avec rente viagère → les rentes ne sont pas imposables comme revenus mobiliers.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ La QFIE (quotité forfaitaire d'impôt étranger) permet à tout investisseur belge de compenser l'impôt étranger subi sur ses dividendes de source étrangère.</div>
+    <button class="reveal-btn" onclick="toggle('q6', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q6"><strong>FAUX.</strong> La QFIE est conditionnée à l'affectation des capitaux à l'exercice d'une activité professionnelle (Art. 285 CIR). Pour un particulier investisseur privé, cette condition n'est quasi jamais remplie. De plus, même si applicable, <strong>la QFIE ne couvre pas les dividendes</strong> (sauf cas exceptionnels de SICAV). En pratique, la QFIE n'est utile qu'à l'ISOC pour les intérêts et redevances. Exception : dividendes de source française où la Cour de cassation a accordé un crédit d'impôt minimum sur base de la CPDI belgo-française.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Vrai / Faux</div>
+    <div class="exam-q">❓ Un auteur de logiciels qui cède ses droits d'auteur à son employeur peut toujours bénéficier du régime fiscal favorable des droits d'auteur (PM 15 %) depuis la réforme de 2023.</div>
+    <button class="reveal-btn" onclick="toggle('q7', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q7"><strong>FAUX (ou du moins : plus automatiquement).</strong> Depuis la réforme 2023 (loi-programme du 26/12/2022), les conditions sont plus strictes. La cession doit porter sur des droits visés au Livre XI, Titre 5 du CDE (droit d'auteur et droits voisins). Or, les logiciels sont régis par le Titre 6 (programmes d'ordinateur) et ne sont plus visés explicitement à l'Art. XI.165 (œuvres littéraires/artistiques). L'auteur doit en outre remplir des conditions supplémentaires (attestation travail des arts OU cession pour communication au public). Le régime est donc nettement plus restreint qu'avant 2023 pour les développeurs IT.</div>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— QCM —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">QCM</div>
+    <div class="exam-q">❓ M. Dupont cède pour 1.000 € d'or à une banque. La banque s'engage à racheter cet or pour 1.150 € dans 3 ans. L'opération ne comporte aucun risque (prix de rachat garanti). Quelle est la qualification fiscale correcte ?<br><br>
+    A) Plus-value non imposable (gestion normale du patrimoine privé)<br>
+    B) Intérêt imposable de 150 € au PM de 30 % (Art. 19, §3 CIR)<br>
+    C) Dividende de 150 € au PM de 30 %<br>
+    D) Revenu divers de 150 € imposable au taux de 33 %</div>
+    <button class="reveal-btn" onclick="toggle('q8', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q8"><strong>Réponse : B)</strong><br><br>Il s'agit d'un "faux swap" visé par l'Art. 19, §3 CIR. La remise d'une somme d'argent moyennant l'engagement de recevoir une somme supérieure, SANS risque (montant, date et existence de la PV fixés à l'avance), est assimilée à un intérêt imposable. La différence de 150 € est donc un intérêt imposable au PM de 30 %. L'objectif de cette disposition est précisément de combattre les mécanismes qui transforment des revenus mobiliers imposables en plus-values non imposables.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">QCM</div>
+    <div class="exam-q">❓ Mme Martin loue son appartement meublé pour 1.200 €/mois. Le bail n'est pas enregistré et ne précise aucune ventilation. Quel est son revenu mobilier net annuel imposable ?<br><br>
+    A) 14.400 € (loyer brut annuel)<br>
+    B) 8.640 € (72 % du loyer brut)<br>
+    C) 2.880 € (20 % du loyer brut)<br>
+    D) 5.760 € (40 % du loyer brut)</div>
+    <button class="reveal-btn" onclick="toggle('q9', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q9"><strong>Réponse : C) 2.880 €</strong><br><br>
+    Loyer brut annuel = 1.200 × 12 = 14.400 €<br>
+    En l'absence de bail enregistré avec ventilation explicite, l'Art. 4, 2°, b) AR/CIR prévoit que <strong>40 %</strong> du loyer global représente le revenu brut mobilier (part "meubles").<br>
+    → Revenu brut mobilier = 14.400 × 40 % = 5.760 €<br>
+    Les charges forfaitaires sont de <strong>50 %</strong> (location de meubles meublants).<br>
+    → Revenu net mobilier = 5.760 × 50 % = <strong>2.880 €</strong><br>
+    Soit exactement 20 % du loyer global (40 % × 50 % = 20 %).</div>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— QRM (plusieurs réponses possibles) —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">QRM — plusieurs réponses possibles</div>
+    <div class="exam-q">❓ Parmi les affirmations suivantes relatives à la SICAV de capitalisation, lesquelles sont CORRECTES ?<br><br>
+    A) En principe, la plus-value réalisée lors du rachat de parts est exonérée (Art. 21, 2° CIR).<br>
+    B) La plus-value est toujours imposable comme revenu mobilier, quoi qu'il arrive.<br>
+    C) Si la SICAV garantit un rendement minimum sur ≤ 8 ans, la plus-value est imposable (Art. 19, §1, 4° CIR).<br>
+    D) Si la SICAV investit 12 % en obligations (et capitalise), la composante intérêts de la PV est imposable (Art. 19bis CIR).<br>
+    E) Si l'investisseur vend ses parts à un tiers dans le cadre de la gestion normale de son patrimoine, la PV est en principe non imposable.</div>
+    <button class="reveal-btn" onclick="toggle('q10', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q10"><strong>Réponses correctes : A, C, D, E</strong><br><br>
+    <strong>A) Vrai</strong> — Art. 21, 2° CIR : exonération de principe lors du rachat.<br>
+    <strong>B) Faux</strong> — Ce n'est pas toujours imposable. Il y a des exceptions (A, C, D), mais le principe est l'exonération.<br>
+    <strong>C) Vrai</strong> — SICAV à rendement garanti : la PV est imposable si engagement de rendement/remboursement sur période ≤ 8 ans.<br>
+    <strong>D) Vrai</strong> — SICAV "obligataire" : 12 % > seuil de 10 % → Taxe Reynders applicable. La composante intérêts de la PV est imposable à 30 %.<br>
+    <strong>E) Vrai</strong> — En cas de vente à un tiers (rare), la PV n'est pas imposable si gestion normale du patrimoine privé. C'est une particularité belge unique en Europe.</div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">QRM — plusieurs réponses possibles</div>
+    <div class="exam-q">❓ Parmi les affirmations suivantes sur les droits d'auteur (après réforme 2023), lesquelles sont CORRECTES ?<br><br>
+    A) Le taux PM applicable est de 30 %.<br>
+    B) Les droits d'auteur doivent obligatoirement être déclarés à l'IPP même si le PM a été retenu.<br>
+    C) Le forfait de frais est de 50 % sur la première tranche de 10.000 € de revenus bruts.<br>
+    D) La moyenne des droits d'auteur des 4 dernières années ne peut dépasser 37.500 € indexés, sinon pas de régime favorable la 5ème année.<br>
+    E) Un auteur peut percevoir autant de droits d'auteur qu'il veut au taux de 15 %, sans plafond.</div>
+    <button class="reveal-btn" onclick="toggle('q11', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q11"><strong>Réponses correctes : B, C, D</strong><br><br>
+    <strong>A) Faux</strong> — Le taux PM est de <strong>15 %</strong> (pas 30 %) sur la tranche ≤ 37.500 € indexés (75.360 € EI 2026).<br>
+    <strong>B) Vrai</strong> — Déclaration obligatoire à l'IPP (Art. 313, 4° CIR). Imposition distincte à 15 % + taxe communale additionnelle.<br>
+    <strong>C) Vrai</strong> — 50 % sur la 1ère tranche de 10.000 € (indexé EI 2026 : 20.100 €), 25 % de 10.000 à 20.000 €, 15 % au-delà.<br>
+    <strong>D) Vrai</strong> — 3ème plafond (plafond de la moyenne glissante). Si dépassé → 0 € de droits d'auteur pour l'année suivante.<br>
+    <strong>E) Faux</strong> — Triple plafonnement : (1) max 37.500 € indexés, (2) max 30 % de la rémunération totale, (3) moyenne 4 ans.</div>
+  </div>
+
+  <div style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin:1.2rem 0 0.5rem">— Question ouverte —</div>
+
+  <div class="exam-box">
+    <div class="exam-label">Question ouverte</div>
+    <div class="exam-q">❓ Expliquez le mécanisme de la Taxe Reynders et justifiez son existence dans le système fiscal belge.</div>
+    <button class="reveal-btn" onclick="toggle('q12', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q12">
+      <strong>Pourquoi la Taxe Reynders existe-t-elle ?</strong><br>
+      Sans ce mécanisme, un investisseur pouvait facilement éviter la taxation des intérêts de ses obligations en passant par une SICAV de capitalisation. Logique : la SICAV reçoit des intérêts d'obligations, les capitalise (ne distribue pas), et l'investisseur récupère le tout à la sortie sous forme de "plus-value" théoriquement exonérée. L'Art. 19bis CIR est donc une mesure anti-abus qui vise à maintenir la neutralité fiscale entre détention directe d'obligations (PM 30 % sur intérêts) et détention via SICAV (taxation de la composante intérêts de la PV).<br><br>
+      <strong>Mécanisme :</strong><br>
+      1. La SICAV investit > 10 % de ses avoirs en créances/obligations ET ne prévoit pas de distribution (capitalisation).<br>
+      2. Lors d'un rachat, liquidation ou cession : la <strong>composante "intérêts"</strong> de la plus-value réalisée est qualifiée d'intérêt mobilier imposable au PM de 30 %.<br>
+      3. Seule la composante "intérêts" est imposée — la composante "actions" de la PV reste exonérée.<br>
+      4. À défaut d'information sur le % obligataire, on présume 100 % → pénalise l'opacité des fonds.<br><br>
+      <strong>Évolution :</strong> Le seuil a été progressivement abaissé (40 % → 25 % → 10 %), ce qui a élargi considérablement le champ. Aujourd'hui quasi tous les fonds mixtes sont touchés.
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-label">Cas pratique</div>
+    <div class="exam-q">❓ Pierre (résident belge, revenus professionnels importants) perçoit en 2025 :<br><br>
+    • 3.200 € d'intérêts sur son livret d'épargne réglementé (Beobank)<br>
+    • 5.000 € d'une rente viagère versée par une société pour la vente d'un immeuble il y a 3 ans (valeur retenue au moment de la vente : 450.000 €)<br>
+    • 1.800 € de redevances pour la licence d'un brevet qu'il a développé en dehors de toute activité pro<br><br>
+    (1) Quels sont les revenus qui font l'objet d'un PM libératoire ? Lesquels doivent être déclarés à l'IPP ?<br>
+    (2) Calculez l'impôt total sur les intérêts du livret.<br>
+    (3) Quelle est la base imposable de la rente viagère ?<br>
+    (4) Quel est le revenu net imposable de la redevance de brevet ?</div>
+    <button class="reveal-btn" onclick="toggle('q13', this)">Révéler la réponse</button>
+    <div class="exam-a" id="q13">
+      <strong>(1) PM libératoire ou déclaration obligatoire ?</strong><br>
+      → <strong>Intérêts livret d'épargne</strong> : PM libératoire pour la partie > 980 €. Pas de déclaration obligatoire.<br>
+      → <strong>Rente viagère</strong> : PAS de PM retenu (Art. 112 AR/CIR — renonciation au PM). Déclaration <strong>obligatoire</strong> à l'IPP. La société doit établir une fiche 281.40.<br>
+      → <strong>Redevance de brevet</strong> : PM libératoire en principe. Déclaration obligatoire car c'est un loyer/redevance de bien mobilier incorporel (Art. 313 CIR).<br><br>
+
+      <strong>(2) Impôt sur les intérêts du livret :</strong><br>
+      Intérêts bruts : 3.200 €<br>
+      Exonération Art. 21, 5° : 980 €<br>
+      Base imposable : 3.200 − 980 = 2.220 €<br>
+      PM 15 % : 2.220 × 15 % = <strong>333 €</strong><br>
+      (PM libératoire — pas de déclaration IPP requise)<br><br>
+
+      <strong>(3) Base imposable de la rente viagère :</strong><br>
+      3 % de la valeur du capital abandonné = 3 % × 450.000 € = <strong>13.500 €</strong> à déclarer chaque année à l'IPP.<br>
+      Pierre reçoit 5.000 €/an de rente, mais c'est 13.500 € qui est imposable comme revenu mobilier (composante financière forfaitaire). → ⚠️ La base imposable fiscale peut donc DÉPASSER les sommes effectivement reçues.<br><br>
+
+      <strong>(4) Revenu net de la redevance de brevet :</strong><br>
+      Revenu brut : 1.800 €<br>
+      Forfait frais (règle générale) : 15 % de 1.800 = 270 €<br>
+      → Revenu net imposable : 1.800 − 270 = <strong>1.530 €</strong><br>
+      PM standard : 30 % sur 1.530 € = 459 €<br>
+      (ou taux d'imposition distincte à la déclaration = 30 %)
+    </div>
+  </div>
+
+  <div style="margin-top:1.2rem">
+    <div class="hl">
+      <strong>🎯 Checklist examen — Partie 4 :</strong><br><br>
+      ✅ Distinguer intérêt vs dividende : droit de remboursement garanti (intérêt) vs incertain (dividende)<br>
+      ✅ 3 catégories d'intérêts : dépôts (15 %/30 %), créances non titrées (30 %), titres à revenu fixe (30 %)<br>
+      ✅ Livret d'épargne réglementé : exo 980 €, taux 15 %, conditions (pas de terme, euros, prime fidélité...)<br>
+      ✅ Zero bond : tout ce qui dépasse le prix d'émission = intérêt imposable (Art. 19, §2)<br>
+      ✅ Faux swap : placement sans risque garanti → différence = intérêt (Art. 19, §3)<br>
+      ✅ SICAV capitalisation : exonérée SAUF rendement garanti (≤ 8 ans) OU obligataire (> 10 %)<br>
+      ✅ Taxe Reynders : composante intérêts de la PV taxée à 30 %, seuil 10 %, présomption 100 % si opaque<br>
+      ✅ Rente viagère : 3 % du capital abandonné = base imposable, déclaration IPP, fiche 281.40, pas de PM<br>
+      ✅ Loyers/redevances : forfait 15 % (général), 50 % (meubles meublants), 85 % (films). Immeuble meublé = 40 %/20 %<br>
+      ✅ Droits d'auteur : PM 15 %, 3 plafonds cumulatifs (75.360 €, 30 %, moyenne 4 ans), déclaration obligatoire<br>
+      ✅ QFIE : uniquement si affectation professionnelle → inapplicable aux particuliers privés pour dividendes<br>
+      ✅ CPDI : dividendes → en principe pas de QFIE (sauf France par arrêt Cass.) ; intérêts → double imposition institutionnalisée en pratique ; redevances → exclusivité État résidence (modèle récent)
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer>DROIS3001 · Patrice Delacroix · PwC Legal · 2025–2026 — Partie 4 : Intérêts, Loyers, Rentes, Droits d'auteur, QFIE &amp; CPDI</footer>
+
+<script>
+function toggle(id, btn) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  btn.textContent = el.classList.contains('show') ? 'Masquer la réponse' : 'Révéler la réponse';
+}
+</script>
+</body>
+</html>
